@@ -247,22 +247,22 @@ class Client:
     def __repr__(self):
         return "Client(%r, %r)" % (self.endpoint, self.model)
 
-    def body(self, msgs, schema):
+    def body(self, msgs, schema, name="look_options"):
         b = {"model": self.model, "messages": msgs, "max_tokens": self.max_tokens,
-             "provider": {"require_parameters": True}}
+             "provider": {"require_parameters": True}, "usage": {"include": True}}
         if self.data_collection:
             b["provider"]["data_collection"] = self.data_collection
         if self.reasoning:
             b["reasoning"] = {"effort": self.reasoning, "exclude": True}
         if self.structured and schema:
-            b["response_format"] = {"type": "json_schema", "json_schema": {"name": "look_options", "strict": True, "schema": schema}}
+            b["response_format"] = {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}
         return b
 
-    def complete(self, msgs, schema=None):
+    def complete(self, msgs, schema=None, name="look_options"):
         """Returns {"content", "tokens_in", "tokens_out", "usd", "seconds", "model"} or raises AssistError."""
         if not self._key:
             raise AssistError("no_key")
-        data = json.dumps(self.body(msgs, schema)).encode("utf-8")
+        data = json.dumps(self.body(msgs, schema, name)).encode("utf-8")
         req = urllib.request.Request(self.endpoint + "/chat/completions", data=data, method="POST", headers={
             "Authorization": "Bearer " + self._key, "Content-Type": "application/json",
             "HTTP-Referer": "https://tenthdaylabs.com", "X-Title": "SheetZero"})
@@ -316,7 +316,7 @@ class FakeClient:
     def __init__(self, answers, model="test/fake-model", usd=0.0001):
         self.answers, self.model, self.usd, self.calls = list(answers), model, usd, []
 
-    def complete(self, msgs, schema=None):
+    def complete(self, msgs, schema=None, name=None):
         self.calls.append({"messages": copy.deepcopy(msgs), "schema": schema})
         if not self.answers:
             raise AssistError("unreadable", "no recorded answer left")

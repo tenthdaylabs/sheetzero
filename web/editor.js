@@ -4,6 +4,7 @@
 // and gives the view the new model when the server answers.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { updateSetting } from "./setting.js";
 
 // Brand colours for the selection. The model's own colours come with each solid (shared/solids.py works them out
 // from the spec), so this file knows no colour rules. No red and no yellow.
@@ -279,6 +280,23 @@ export function openEditor(el, opt = {}) {
     ctl.update();
   }
 
+  // The road side, seen from a little above eye level, the whole building in frame. side is the spec's plot.road:
+  // front is the y = 0 side; three.js z is -y, so front looks from +z.
+  function viewFrom(side = "front") {
+    if (!frame) return;
+    const { c, r, minY } = frame;
+    const dir = { front: [0, 1], rear: [0, -1], left: [-1, 0], right: [1, 0] }[side] || [0, 1];
+    const perp = [dir[1], -dir[0]];
+    const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
+    const half = THREE.MathUtils.degToRad(cam.fov / 2), halfH = Math.atan(Math.tan(half) * aspect);
+    const dist = r / Math.sin(Math.min(half, halfH)) * 0.92;
+    const eye = minY + 1.7 + r * 0.32;
+    cam.position.set(c.x + dir[0] * dist + perp[0] * dist * 0.38, eye, c.z + dir[1] * dist + perp[1] * dist * 0.38);
+    ctl.target.set(c.x, c.y * 0.9 + minY * 0.1, c.z);
+    cam.near = r / 200; cam.far = r * 60; cam.updateProjectionMatrix();
+    ctl.update();
+  }
+
   // ------------------------------------------------ storeys above a cut are hidden, with the roof
   function applyCut() {
     for (const m of meshes) m.visible = m.userData.kind === "context" || m.userData.minZ < cutZ - 1e-4;
@@ -465,12 +483,13 @@ export function openEditor(el, opt = {}) {
       model = m; spec = s;
       if (first || !keepView) fitFrame();
       build();
+      updateSetting({ el, scene, sun, ground, frame, spec, model });   // the setting, for the picture only (web/setting.js)
       if (sel && !byElement.has(sel.element)) select(null);
       if (first) reset();
     },
     select(s) { select(s, true); },
     selected: () => sel,
-    setCut, reset, revert,
+    setCut, reset, revert, viewFrom,
     get dragging() { return !!drag; },
     // where a part, or a point in spec coordinates, is on screen (used by browser checks)
     screenOf(element) {

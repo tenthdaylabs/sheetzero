@@ -1,0 +1,1109 @@
+{
+ "kind": "building",
+ "name": "Brief T20 (checked layout from the brief-to-layout experiment)",
+ "units": "m",
+ "footprint": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   8.1,
+   0.0
+  ],
+  [
+   8.1,
+   10.2
+  ],
+  [
+   0.0,
+   10.2
+  ]
+ ],
+ "storeys": [
+  {
+   "name": "GF",
+   "elevation": 0.45,
+   "height": 3.0,
+   "slab_thickness": 0.15
+  },
+  {
+   "name": "F1",
+   "elevation": 3.45,
+   "height": 3.0,
+   "slab_thickness": 0.15
+  }
+ ],
+ "walls": [
+  {
+   "id": "GF_S",
+   "storey": "GF",
+   "start": [
+    0.0,
+    0.0
+   ],
+   "end": [
+    8.1,
+    0.0
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "GF_E",
+   "storey": "GF",
+   "start": [
+    8.1,
+    0.0
+   ],
+   "end": [
+    8.1,
+    10.2
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "GF_N",
+   "storey": "GF",
+   "start": [
+    8.1,
+    10.2
+   ],
+   "end": [
+    0.0,
+    10.2
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "GF_W",
+   "storey": "GF",
+   "start": [
+    0.0,
+    10.2
+   ],
+   "end": [
+    0.0,
+    0.0
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "GF_p1",
+   "storey": "GF",
+   "start": [
+    2.4,
+    0.0
+   ],
+   "end": [
+    2.4,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p2",
+   "storey": "GF",
+   "start": [
+    0.0,
+    3.1
+   ],
+   "end": [
+    2.4,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p3",
+   "storey": "GF",
+   "start": [
+    5.3,
+    0.0
+   ],
+   "end": [
+    5.3,
+    5.4
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p4",
+   "storey": "GF",
+   "start": [
+    2.4,
+    3.1
+   ],
+   "end": [
+    2.4,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p5",
+   "storey": "GF",
+   "start": [
+    5.3,
+    5.4
+   ],
+   "end": [
+    5.3,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p6",
+   "storey": "GF",
+   "start": [
+    2.4,
+    6.8
+   ],
+   "end": [
+    3.4,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p7",
+   "storey": "GF",
+   "start": [
+    3.4,
+    6.8
+   ],
+   "end": [
+    5.3,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p8",
+   "storey": "GF",
+   "start": [
+    5.3,
+    5.4
+   ],
+   "end": [
+    8.1,
+    5.4
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p9",
+   "storey": "GF",
+   "start": [
+    0.0,
+    6.8
+   ],
+   "end": [
+    2.4,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p10",
+   "storey": "GF",
+   "start": [
+    5.3,
+    6.8
+   ],
+   "end": [
+    6.7,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p11",
+   "storey": "GF",
+   "start": [
+    6.7,
+    6.8
+   ],
+   "end": [
+    8.1,
+    6.8
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p12",
+   "storey": "GF",
+   "start": [
+    3.4,
+    6.8
+   ],
+   "end": [
+    3.4,
+    10.2
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "GF_p13",
+   "storey": "GF",
+   "start": [
+    6.7,
+    6.8
+   ],
+   "end": [
+    6.7,
+    10.2
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_S",
+   "storey": "F1",
+   "start": [
+    0.0,
+    0.0
+   ],
+   "end": [
+    8.1,
+    0.0
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "F1_E",
+   "storey": "F1",
+   "start": [
+    8.1,
+    0.0
+   ],
+   "end": [
+    8.1,
+    10.2
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "F1_N",
+   "storey": "F1",
+   "start": [
+    8.1,
+    10.2
+   ],
+   "end": [
+    0.0,
+    10.2
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "F1_W",
+   "storey": "F1",
+   "start": [
+    0.0,
+    10.2
+   ],
+   "end": [
+    0.0,
+    0.0
+   ],
+   "type": "ext",
+   "thickness": 0.23
+  },
+  {
+   "id": "F1_p1",
+   "storey": "F1",
+   "start": [
+    2.4,
+    0.0
+   ],
+   "end": [
+    2.4,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p2",
+   "storey": "F1",
+   "start": [
+    0.0,
+    3.1
+   ],
+   "end": [
+    2.4,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p3",
+   "storey": "F1",
+   "start": [
+    2.4,
+    3.1
+   ],
+   "end": [
+    4.1,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p4",
+   "storey": "F1",
+   "start": [
+    4.1,
+    3.1
+   ],
+   "end": [
+    8.1,
+    3.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p5",
+   "storey": "F1",
+   "start": [
+    4.1,
+    3.1
+   ],
+   "end": [
+    4.1,
+    7.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p6",
+   "storey": "F1",
+   "start": [
+    0.0,
+    7.1
+   ],
+   "end": [
+    4.1,
+    7.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p7",
+   "storey": "F1",
+   "start": [
+    4.1,
+    7.1
+   ],
+   "end": [
+    5.2,
+    7.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p8",
+   "storey": "F1",
+   "start": [
+    5.2,
+    7.1
+   ],
+   "end": [
+    8.1,
+    7.1
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p9",
+   "storey": "F1",
+   "start": [
+    5.2,
+    7.1
+   ],
+   "end": [
+    5.2,
+    8.7
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p10",
+   "storey": "F1",
+   "start": [
+    5.2,
+    8.7
+   ],
+   "end": [
+    5.2,
+    10.2
+   ],
+   "type": "int",
+   "thickness": 0.115
+  },
+  {
+   "id": "F1_p11",
+   "storey": "F1",
+   "start": [
+    5.2,
+    8.7
+   ],
+   "end": [
+    8.1,
+    8.7
+   ],
+   "type": "int",
+   "thickness": 0.115
+  }
+ ],
+ "openings": [
+  {
+   "wall": "GF_p3",
+   "offset": 2.335,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p5",
+   "offset": 0.305,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p1",
+   "offset": 1.235,
+   "width": 0.7,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p9",
+   "offset": 0.835,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p6",
+   "offset": 0.105,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p12",
+   "offset": 1.275,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_p13",
+   "offset": 1.305,
+   "width": 0.75,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_S",
+   "offset": 3.355,
+   "width": 1.0,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door",
+    "main": true
+   }
+  },
+  {
+   "wall": "GF_S",
+   "offset": 5.385,
+   "width": 2.58,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "GF_W",
+   "offset": 8.165,
+   "width": 0.9,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_S",
+   "offset": 2.475,
+   "width": 0.77,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_W",
+   "offset": 4.795,
+   "width": 0.9,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_E",
+   "offset": 5.655,
+   "width": 0.9,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_N",
+   "offset": 5.865,
+   "width": 1.0,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_N",
+   "offset": 2.545,
+   "width": 1.0,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "GF_E",
+   "offset": 8.175,
+   "width": 0.6,
+   "height": 0.6,
+   "sill": 1.5,
+   "fill": {
+    "type": "vent"
+   }
+  },
+  {
+   "wall": "F1_p2",
+   "offset": 0.885,
+   "width": 0.7,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_p3",
+   "offset": 0.455,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_p5",
+   "offset": 1.605,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_p8",
+   "offset": 1.055,
+   "width": 0.75,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_p6",
+   "offset": 1.685,
+   "width": 0.8,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_p10",
+   "offset": 0.355,
+   "width": 0.75,
+   "height": 2.1,
+   "sill": 0,
+   "fill": {
+    "type": "door"
+   }
+  },
+  {
+   "wall": "F1_W",
+   "offset": 8.165,
+   "width": 0.9,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "F1_W",
+   "offset": 4.395,
+   "width": 1.4,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "F1_E",
+   "offset": 4.405,
+   "width": 1.4,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "F1_N",
+   "offset": 4.765,
+   "width": 1.4,
+   "height": 1.2,
+   "sill": 0.9,
+   "fill": {
+    "type": "window"
+   }
+  },
+  {
+   "wall": "F1_E",
+   "offset": 7.605,
+   "width": 0.6,
+   "height": 0.6,
+   "sill": 1.5,
+   "fill": {
+    "type": "vent"
+   }
+  },
+  {
+   "wall": "F1_N",
+   "offset": 1.175,
+   "width": 0.6,
+   "height": 0.6,
+   "sill": 1.5,
+   "fill": {
+    "type": "vent"
+   }
+  }
+ ],
+ "rooms": [
+  {
+   "storey": "GF",
+   "name": "Living Room",
+   "usage": "habitable",
+   "polygon": [
+    [
+     2.4,
+     0.0
+    ],
+    [
+     5.3,
+     0.0
+    ],
+    [
+     5.3,
+     6.8
+    ],
+    [
+     2.4,
+     6.8
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Parking",
+   "usage": "other",
+   "polygon": [
+    [
+     5.3,
+     0.0
+    ],
+    [
+     8.1,
+     0.0
+    ],
+    [
+     8.1,
+     5.4
+    ],
+    [
+     5.3,
+     5.4
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Kitchen",
+   "usage": "kitchen",
+   "polygon": [
+    [
+     0.0,
+     3.1
+    ],
+    [
+     2.4,
+     3.1
+    ],
+    [
+     2.4,
+     6.8
+    ],
+    [
+     0.0,
+     6.8
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Pooja",
+   "usage": "other",
+   "polygon": [
+    [
+     5.3,
+     5.4
+    ],
+    [
+     8.1,
+     5.4
+    ],
+    [
+     8.1,
+     6.8
+    ],
+    [
+     5.3,
+     6.8
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Dining Room",
+   "usage": "habitable",
+   "polygon": [
+    [
+     0.0,
+     6.8
+    ],
+    [
+     3.4,
+     6.8
+    ],
+    [
+     3.4,
+     10.2
+    ],
+    [
+     0.0,
+     10.2
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Ground Bedroom",
+   "usage": "habitable",
+   "polygon": [
+    [
+     3.4,
+     6.8
+    ],
+    [
+     6.7,
+     6.8
+    ],
+    [
+     6.7,
+     10.2
+    ],
+    [
+     3.4,
+     10.2
+    ]
+   ]
+  },
+  {
+   "storey": "GF",
+   "name": "Ground Toilet",
+   "usage": "wet",
+   "polygon": [
+    [
+     6.7,
+     6.8
+    ],
+    [
+     8.1,
+     6.8
+    ],
+    [
+     8.1,
+     10.2
+    ],
+    [
+     6.7,
+     10.2
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "Terrace",
+   "usage": "other",
+   "polygon": [
+    [
+     2.4,
+     0.0
+    ],
+    [
+     8.1,
+     0.0
+    ],
+    [
+     8.1,
+     3.1
+    ],
+    [
+     2.4,
+     3.1
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "Family Lounge",
+   "usage": "habitable",
+   "polygon": [
+    [
+     0.0,
+     3.1
+    ],
+    [
+     4.1,
+     3.1
+    ],
+    [
+     4.1,
+     7.1
+    ],
+    [
+     0.0,
+     7.1
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "First Bedroom 1",
+   "usage": "habitable",
+   "polygon": [
+    [
+     4.1,
+     3.1
+    ],
+    [
+     8.1,
+     3.1
+    ],
+    [
+     8.1,
+     7.1
+    ],
+    [
+     4.1,
+     7.1
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "First Bedroom 2",
+   "usage": "habitable",
+   "polygon": [
+    [
+     0.0,
+     7.1
+    ],
+    [
+     5.2,
+     7.1
+    ],
+    [
+     5.2,
+     10.2
+    ],
+    [
+     0.0,
+     10.2
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "First Toilet 1",
+   "usage": "wet",
+   "polygon": [
+    [
+     5.2,
+     7.1
+    ],
+    [
+     8.1,
+     7.1
+    ],
+    [
+     8.1,
+     8.7
+    ],
+    [
+     5.2,
+     8.7
+    ]
+   ]
+  },
+  {
+   "storey": "F1",
+   "name": "First Toilet 2",
+   "usage": "wet",
+   "polygon": [
+    [
+     5.2,
+     8.7
+    ],
+    [
+     8.1,
+     8.7
+    ],
+    [
+     8.1,
+     10.2
+    ],
+    [
+     5.2,
+     10.2
+    ]
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "storey": "GF",
+   "type": "dogleg",
+   "origin": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.4,
+    3.1
+   ],
+   "riser": 0.1875
+  }
+ ],
+ "roof": {
+  "type": "flat",
+  "parapet_height": 1.0
+ },
+ "plot": {
+  "width": 9.144,
+  "depth": 15.24,
+  "origin": [
+   -0.815,
+   -1.015
+  ],
+  "setbacks": {
+   "front": 0.9,
+   "rear": 0.7,
+   "left": 0.7,
+   "right": 0.0
+  },
+  "road": "front",
+  "limits": {
+   "coverage": null,
+   "fsi": null
+  }
+ }
+}

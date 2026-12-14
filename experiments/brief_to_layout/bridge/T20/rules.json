@@ -1,0 +1,44 @@
+[
+ {
+  "level": "error",
+  "code": "opening_overlap",
+  "msg": "Two openings overlap on wall GF_S.",
+  "where": "opening 10 on GF_S"
+ },
+ {
+  "level": "warn",
+  "code": "room_area",
+  "msg": "8.6 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+  "where": "Ground Bedroom (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "room_area",
+  "msg": "8.2 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+  "where": "First Bedroom 2 (F1)"
+ },
+ {
+  "level": "warn",
+  "code": "room_width",
+  "msg": "2.33 m clear width is under the 2.4 m guideline.",
+  "where": "First Bedroom 2 (F1)"
+ },
+ {
+  "level": "error",
+  "code": "setback_left",
+  "msg": "The building crosses the left setback line by 0.12 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_right",
+  "msg": "The building crosses the right setback line by 0.07 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_front",
+  "msg": "The building crosses the front setback line by 0.12 m.",
+  "where": "plot"
+ }
+]

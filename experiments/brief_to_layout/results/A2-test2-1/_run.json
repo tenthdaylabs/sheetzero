@@ -1,0 +1,7 @@
+{
+ "route": "A",
+ "model": "google/gemini-3.5-flash-lite",
+ "set": "test2",
+ "limit_per_floor": 10,
+ "started": "2026-12-14"
+}

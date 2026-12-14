@@ -1,0 +1,26 @@
+{
+  "id": "karnataka_bengaluru",
+  "name": "Bengaluru (RMP 2015 Zonal Regulations Table 8 as substituted 5 Jan 2026, buildings up to 12 m)",
+  "kind": "region",
+  "verified": false,
+  "status": "not verified against the official text",
+  "sources": {
+    "S1": {"title": "Studio Matrx, Bengaluru setbacks (secondary; cites UDD 235 MNJ 2025(E) of 5 Jan 2026)",
+           "url": "https://www.studiomatrx.org/india/bengaluru/setbacks", "checked_by_source": "2026-11-27", "level": "secondary"}
+  },
+  "how_to_read": "Rows are tried in order; the first row whose every condition holds is used. A range [lo, hi] means lo < value <= hi; null means open. Road width plays no part up to 12 m height. sides_m lists the allowed (left, right) pairs as seen from the road.",
+  "setbacks": [
+    {"when": {"plot_area_m2": [null, 60], "height_m": [null, 12]}, "front_m": 0.75, "rear_m": 0, "sides_m": [[0.6, 0], [0, 0.6]],
+     "source": "S1", "clause": "Table 8, up to 60 m2 (0.60 m on any one side)", "verified": false},
+    {"when": {"plot_area_m2": [60, 150], "height_m": [null, 12]}, "front_m": 0.9, "rear_m": 0.7, "sides_m": [[0.7, 0], [0, 0.7]],
+     "source": "S1", "clause": "Table 8, 60-150 m2 (0.70 m on any one side)", "verified": false},
+    {"when": {"plot_area_m2": [150, 250], "height_m": [null, 12]}, "front_m": 1.0, "rear_m": 0.8, "sides_m": [[0.8, 0.8]],
+     "source": "S1", "clause": "Table 8, 150-250 m2", "verified": false},
+    {"when": {"plot_area_m2": [250, 4000], "height_m": [null, 12]},
+     "front_m": {"pct_of": "plot_depth_m", "pct": 12}, "rear_m": {"pct_of": "plot_depth_m", "pct": 8},
+     "sides_m": [[{"pct_of": "plot_width_m", "pct": 8}, {"pct_of": "plot_width_m", "pct": 8}]],
+     "source": "S1", "clause": "Table 8, 250-4000 m2 (percent of depth and width)", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "S1", "note": "Table 10 ground coverage not obtained.", "verified": false},
+  "height_max_m": {"value": 12, "source": "S1", "note": "Excluding a stilt floor.", "verified": false}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "none",
+  "name": "No setbacks (the whole plot may be built on)",
+  "kind": "not a region",
+  "verified": false,
+  "status": "no rule applies; nothing here is a regional rule",
+  "sources": {"NONE": {"title": "no rule", "level": "user"}},
+  "setbacks": [
+    {"when": {}, "front_m": 0, "rear_m": 0, "sides_m": [[0, 0]], "source": "NONE", "clause": "none", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "NONE", "verified": false},
+  "height_max_m": {"value": null, "source": "NONE", "verified": false}
+}

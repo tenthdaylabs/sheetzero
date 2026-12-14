@@ -2,11 +2,14 @@
 
 # SheetZero
 
+**New in 0.6.0: [describe your house](#describe-your-house) and get up to three checked plans.**
+Write one sentence (this needs an access key) or fill in a few fields (no key needed). Pick a plan and you are standing in its 3D model, with drawings, quantities and colours. This is now the first thing SheetZero does.
+
 > **Draftworks is now SheetZero.** Same project, same code, a new name since 10 December 2026. The old address, github.com/tenthdaylabs/draftworks, forwards here. If you used it under the old name: the command is now `sheetzero.py`, and the settings are `SHEETZERO_BLENDER`, `SHEETZERO_PROJECTS` and `SHEETZERO_PORT` (the old `DRAFTWORKS_` names still work). To point an old clone at the new address: `git remote set-url origin https://github.com/tenthdaylabs/sheetzero.git`
 
 **Concept 3D design of buildings and bridges, from a checked spec.** Type a few sizes in the browser. SheetZero checks them against building and road rules, draws dimensioned plans and elevations, works out rough quantities, then has Blender build the 3D model and renders. It measures the built model against what you asked for.
 
-By [Tenth Day Labs](https://tenthdaylabs.com). MIT licence. Runs on your own computer, with no account and no internet. The one exception is AI options, which are off until you save an access key: then the app calls the model service, and only that.
+By [Tenth Day Labs](https://tenthdaylabs.com). MIT licence (the `engine/` folder is GPL v3 or later, see Licence). Runs on your own computer, with no account and no internet. Designing a house from the fields with the standard room list needs no key and no internet. Three things use a model service, and all three are off until you save an access key: reading your sentence, the AI room list, and AI options. Then the app calls the model service for those, and only for those.
 
 > These are **concept models**, for explaining an idea and comparing options. They are not construction drawings, not a structural design and not a sanctioned plan. A real building or bridge needs an architect and a structural engineer, and your city's rules decide what you may build.
 
@@ -126,6 +129,52 @@ The Drawings tab has the front, rear, left and right elevations of a building ne
 - The DXF has the elevation lines on layers of their own (walls, roof, trim, steps, openings, ground, levels), in metres, with closed outlines as closed polylines.
 - Buildings only: a bridge keeps its side elevation. How the hidden parts are worked out is in [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md#elevations).
 
+## Describe your house
+
+<p align="center"><img src="docs/img/describe-flow.gif" alt="Typing a sentence about a house, the stages running with their times, three plans, and the chosen plan opening in the live 3D model with its starting look" width="720"></p>
+
+New in 0.6.0. Type a sentence such as "30 by 40 feet plot facing east, ground plus one, 3 bedrooms, parking for one car, a pooja room" and press Design. SheetZero shows the brief back as fields you can correct, checks that the rooms can fit on the plot, writes a room list, places the rooms with a constraint solver and checks every plan against the rules listed. You get up to three plans. "Use this plan" opens one as a normal project with the live 3D model, plans, elevations, quantities and colours.
+
+- Rooms come from the **standard room list**, written by code from the fields, with or without a key. The sentence needs an access key (test credits: write to hello@tenthdaylabs.com); without one you fill in the fields.
+- An **AI room list** can be chosen instead. It is experimental: on small plots it often does not fit yet, and SheetZero then falls back to the standard list and says so. It needs the key.
+- Each plan card shows every floor and a Plot tab with the setbacks and the road, drawn with the app's own plan drawing.
+- Rule sets: Telangana, Bengaluru, Tamil Nadu and Maharashtra (UDCPR) setbacks, your own setbacks, or none. A sentence or brief that names no region gets no setbacks, so the house may fill the plot: pick a region or type your own setbacks before you press Design. Region values are not verified against the official text. A new region is one data file.
+- Walls count: every minimum size is checked clear of the walls, and the outside wall faces stay inside the setbacks.
+- If the rooms cannot fit, it says why with the numbers and offers ways out: add a floor, drop a room, use your own setbacks, or switch minimum sizes off.
+- It needs the layout solver: `python -m pip install -r requirements-design.txt`. Everything else works without it.
+- "Use this plan" gives the house a starting look you can change or undo step by step: a ready palette, the ground floor of the road side a shade deeper, floor bands, sunshades and a door canopy. The parking is an open car porch and an upstairs balcony is drawn with open sides.
+
+<table>
+<tr>
+<td><img src="docs/img/describe-plans-desktop.png" alt="Plans to pick from, each with a floor plan, clear room sizes, plain facts and the checks"></td>
+<td><img src="docs/img/describe-model-desktop.png" alt="The chosen plan in the live 3D model, seen from the road side, with its starting look and the palette quick picks"></td>
+</tr>
+<tr><td colspan="2">Below: plan 1 of the example sentence, made with "Use this plan" and rendered by Blender (14 Dec 2026): the view from the road at standard quality, the front view at draft quality.</td></tr>
+<tr>
+<td><img src="docs/img/describe-blender-hero.jpg" alt="The designed house rendered by Blender, with its starting look, the open car porch, the road and a tree"></td>
+<td><img src="docs/img/describe-blender-front.jpg" alt="Front view of the Blender render: road-side windows on both floors, the ground floor a shade deeper, the door canopy and the open car porch"></td>
+</tr>
+</table>
+
+### What it cannot do yet
+
+- Rooms are rectangles on a rectangular plot. No L-shaped rooms, no corner plots.
+- At most ground plus one.
+- One stair type: a dog-leg stair.
+- A balcony is drawn covered, with open sides. Terraces open to the sky are not drawn, and a sit-out is drawn as a closed room.
+- The region setback values are not verified against the official text.
+- Some briefs give one or two plans instead of three: on a narrow plot only one or two arrangements may fit.
+- The AI room list is experimental and often does not fit on small plots yet. SheetZero then uses the standard room list and says so.
+- Plans are simple: rectangular rooms, and the second and third plan can have a narrow living room.
+- An upstairs toilet may not sit over a toilet below. The plan card says so when it happens.
+- A big house is slow. A four-bedroom house with a study, a store, a pooja room and parking on a 50 x 80 ft plot was not decided within the minute in three runs out of three on a two-core computer; the same with fewer extra rooms on 40 x 60 ft gave two plans in 57 seconds.
+- The same brief can give different plans on different runs or computers, because the search stops on a clock.
+- The three plans can be close variants of one arrangement, for example all three with the living room on the left and the parking on the right.
+- The first-floor plan shows the stair well without a stair symbol.
+- Concept only, not for construction.
+
+How it works, the checks, the measured numbers and the limits: [docs/DESIGN-BY-BRIEF.md](docs/DESIGN-BY-BRIEF.md).
+
 ## AI options
 
 Type the look you want, for example "warm stone walls with a deep green band and a bigger canopy". An AI model (google/gemini-3.5-flash-lite by default) proposes up to three options, and SheetZero checks every change in them with its own rules before you see it.
@@ -164,7 +213,7 @@ All on one Linux machine (2 CPUs, no GPU) with the Blender 5.2.5 Python module (
 - **Bad inputs:** 36 deliberately broken specs (missing fields, text where numbers belong, crossing footprints, overlapping openings, walls out of order, a building bigger than its plot, negative spans and more). The rules stopped all 36, and the engine refused all 36 when run directly.
 - **Quantities against the model:** every build compares the mesh volume of walls and slabs (or the deck) with the quantities worked out in Python. They have to agree within 1 percent. Across the 94 volume checks in that run the largest gap was 0.005 cubic metres (0.0015 percent). The quantity formulas are also tested against hand arithmetic on simple shapes (`tests/test_quantities.py`).
 - **Full builds with renders** (draft quality, 960 x 540, four stills and a GLB, on the CPU): all 7 starting points passed, 75 to 107 seconds each (median 99.8 s). Houses take about 100 s, bridges about 78 s.
-- **Test suite:** 419 tests pass with `bpy` installed (Python 3.13), counted on 11 December 2026 after the elevations, 93 of them for the elevations and 73 for AI options. On Python 3.10 without Blender, 406 pass and the 13 engine tests are skipped. No test calls the network. (On 8 December it was 130 tests, and 119 without Blender.)
+- **Test suite:** 775 tests pass with `bpy`, the layout solver and `ezdxf` installed (Python 3.13), counted on 14 December 2026. On Python 3.10 with only the test requirements (no Blender, no solver), 721 pass and 33 are skipped. No test calls the network. (On 11 December it was 419 tests, and 130 on 8 December.)
 - **Elevations:** every elevation of every building starting point and the L-shaped example, in both styles, looked at as pictures. A test checks hidden parts by brute force: at points along every drawn line, no face that covers the point is nearer than the line.
 - **Render colours:** six wall colours rendered and the sunlit front wall measured against the picked colour, on 11 December 2026: within 10 degrees of hue (9.5 for a near-grey stone, at most 2.3 for the other five) and 0.04 of lightness.
 - **DXF:** every drawing of every starting point, elevations included, is read back with ezdxf and audited with no errors. I have not opened them in AutoCAD or LibreCAD myself.
@@ -215,3 +264,5 @@ The app's server uses only the Python standard library. It listens on 127.0.0.1 
 ## Licence
 
 MIT. Copyright (c) 2026 Tenth Day Labs. See [LICENSE](LICENSE).
+
+The one exception is the `engine/` folder, which is GPL v3 or later (see [engine/LICENSE](engine/LICENSE)). Its scripts run inside Blender and use Blender's Python API, and Blender asks that such scripts be shared under the GPL. Everything else stays MIT.

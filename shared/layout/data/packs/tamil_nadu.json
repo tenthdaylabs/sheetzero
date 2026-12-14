@@ -1,0 +1,31 @@
+{
+  "id": "tamil_nadu",
+  "name": "Tamil Nadu (TNCDBR 2019 rule 35(1)(a), as amended by G.O. Ms. 16/2020 and 69/2024), other areas",
+  "kind": "region",
+  "verified": false,
+  "status": "not verified against the official text",
+  "sources": {
+    "S1": {"title": "Studio Matrx, Chennai setbacks (secondary)", "url": "https://www.studiomatrx.org/india/chennai/setbacks",
+           "checked_by_source": "2026-11-27", "level": "secondary"}
+  },
+  "how_to_read": "Rows are tried in order; the first row whose every condition holds is used. A range [lo, hi] means lo < value <= hi; null means open. sides_m lists the allowed (left, right) pairs as seen from the road.",
+  "setbacks": [
+    {"when": {"height_m": [null, 7], "plot_width_m": [null, 9]},
+     "front_m": {"by": "road_width_m", "steps": [[9, 1.5], [18, 3.0], [30.5, 4.5], [null, 6.0]]},
+     "rear_m": 0, "sides_m": [[1, 0], [0, 1]], "source": "S1", "clause": "Rule 35(1)(a); side and rear up to 7 m, plot width up to 9 m", "verified": false},
+    {"when": {"height_m": [null, 7], "plot_width_m": [9, null]},
+     "front_m": {"by": "road_width_m", "steps": [[9, 1.5], [18, 3.0], [30.5, 4.5], [null, 6.0]]},
+     "rear_m": 0, "sides_m": [[1, 1], [2, 0], [0, 2]], "source": "S1", "clause": "Rule 35(1)(a); up to 7 m, plot width over 9 m", "verified": false},
+    {"when": {"height_m": [7, 14], "plot_width_m": [null, 6]},
+     "front_m": {"by": "road_width_m", "steps": [[9, 1.5], [18, 3.0], [30.5, 4.5], [null, 6.0]]},
+     "rear_m": 1.5, "sides_m": [[1, 0], [0, 1]], "source": "S1", "clause": "Rule 35(1)(a); 7-14 m, plot width up to 6 m", "verified": false},
+    {"when": {"height_m": [7, 14], "plot_width_m": [6, 9]},
+     "front_m": {"by": "road_width_m", "steps": [[9, 1.5], [18, 3.0], [30.5, 4.5], [null, 6.0]]},
+     "rear_m": 1.5, "sides_m": [[1.5, 0], [0, 1.5]], "source": "S1", "clause": "Rule 35(1)(a); 7-14 m, plot width 6-9 m", "verified": false},
+    {"when": {"height_m": [7, 14], "plot_width_m": [9, null]},
+     "front_m": {"by": "road_width_m", "steps": [[9, 1.5], [18, 3.0], [30.5, 4.5], [null, 6.0]]},
+     "rear_m": 1.5, "sides_m": [[1.5, 1.5], [3, 0], [0, 3]], "source": "S1", "clause": "Rule 35(1)(a); 7-14 m, plot width over 9 m", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "S1", "note": "General plot coverage not obtained (40% applies only in aquifer recharge areas).", "verified": false},
+  "height_max_m": {"value": 14, "source": "S1", "note": "Highest band in the rows above.", "verified": false}
+}

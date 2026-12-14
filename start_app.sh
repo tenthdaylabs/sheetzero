@@ -11,4 +11,8 @@ if [ -z "$PY" ]; then
   echo "SheetZero needs Python 3.10 or newer. Install it from https://www.python.org/downloads/ or your package manager."
   exit 1
 fi
+if ! "$PY" -c 'import ortools' >/dev/null 2>&1; then
+  echo "Note: design by brief needs the layout solver. Install it with:  $PY -m pip install -r requirements-design.txt"
+  echo "Everything else works without it."
+fi
 exec "$PY" "server/server.py" "$@"

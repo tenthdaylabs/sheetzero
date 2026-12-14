@@ -1,0 +1,34 @@
+{
+  "id": "telangana",
+  "name": "Telangana (Telangana Building Rules 2012, Rule 5 Table III)",
+  "kind": "region",
+  "verified": false,
+  "status": "not verified against the official text",
+  "sources": {
+    "S1": {"title": "Studio Matrx, Hyderabad setbacks (secondary; states it was read against G.O.Ms.No.168 of 7 Apr 2012 as amended to G.O.Ms.No.95 of 21 Mar 2026)",
+           "url": "https://www.studiomatrx.org/india/hyderabad/setbacks", "checked_by_source": "2026-11-27", "level": "secondary"}
+  },
+  "how_to_read": "Rows are tried in order; the first row whose every condition holds is used. A range [lo, hi] means lo < value <= hi; null means open. Front is looked up by road width: the first step whose upper limit is >= the road width (null = any larger). sides_m lists the allowed (left, right) pairs as seen from the road.",
+  "setbacks": [
+    {"when": {"plot_area_m2": [null, 50], "height_m": [null, 7]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 1.5], [18, 1.5], [24, 3], [30, 3], [null, 3]]},
+     "rear_m": 0, "sides_m": [[0, 0]], "source": "S1", "clause": "Rule 5 Table III, plots under 50 m2", "verified": false},
+    {"when": {"plot_area_m2": [50, 100], "height_m": [null, 7]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 1.5], [18, 1.5], [24, 3], [30, 3], [null, 3]]},
+     "rear_m": 0, "sides_m": [[0, 0]], "source": "S1", "clause": "Rule 5 Table III, 50-100 m2 up to 7 m", "verified": false},
+    {"when": {"plot_area_m2": [50, 100], "height_m": [7, 10]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 1.5], [18, 1.5], [24, 3], [30, 3], [null, 3]]},
+     "rear_m": 0.5, "sides_m": [[0.5, 0.5]], "source": "S1", "clause": "Rule 5 Table III, 50-100 m2 up to 10 m", "verified": false},
+    {"when": {"plot_area_m2": [100, 200], "height_m": [null, 10]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 1.5], [18, 1.5], [24, 3], [30, 3], [null, 3]]},
+     "rear_m": 1.0, "sides_m": [[1.0, 1.0]], "source": "S1", "clause": "Rule 5 Table III, 100-200 m2 up to 10 m", "verified": false},
+    {"when": {"plot_area_m2": [200, 300], "height_m": [null, 7]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 2], [18, 3], [24, 3], [30, 4], [null, 5]]},
+     "rear_m": 1.0, "sides_m": [[1.0, 1.0]], "source": "S1", "clause": "Rule 5 Table III, 200-300 m2 up to 7 m", "verified": false},
+    {"when": {"plot_area_m2": [200, 300], "height_m": [7, 10]},
+     "front_m": {"by": "road_width_m", "steps": [[12, 2], [18, 3], [24, 3], [30, 5], [null, 6]]},
+     "rear_m": 1.5, "sides_m": [[1.5, 1.5]], "source": "S1", "clause": "Rule 5 Table III, 200-300 m2 up to 10 m", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "S1", "note": "Not obtained: the source says Telangana sets no FAR for these plots; coverage follows from setbacks.", "verified": false},
+  "height_max_m": {"value": 10, "source": "S1", "note": "Highest band in the rows above.", "verified": false}
+}

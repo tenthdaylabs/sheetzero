@@ -1,0 +1,502 @@
+[
+ {
+  "text": "30 by 40 feet plot facing east, ground plus one, 3 bedrooms, parking for one car, a pooja room",
+  "fields_right": 6,
+  "fields": 6,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0012418,
+  "seconds": 2.0,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 30,
+    "depth": 40,
+    "unit": "ft"
+   },
+   "facing": "E",
+   "road_width": "9m",
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja",
+     "count": 1,
+     "name": "pooja room"
+    }
+   ],
+   "stair": "inside",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "30 by 40 feet plot facing east, ground plus one, 3 bedrooms, parking for one car, a pooja room"
+  }
+ },
+ {
+  "text": "2BHK on a 20x30 plot, road on the north side, ground floor only",
+  "fields_right": 4,
+  "fields": 4,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0009675,
+  "seconds": 1.57,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 20,
+    "depth": 30,
+    "unit": "ft"
+   },
+   "facing": "N",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [],
+   "stair": "none",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "Ground floor only 2BHK on 20x30 plot facing north."
+  }
+ },
+ {
+  "text": "We have a 40 x 60 site in Hyderabad, west facing, want a duplex with 4 bedrooms, a study and two car parking",
+  "fields_right": 7,
+  "fields": 7,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed."
+  ],
+  "usd": 0.0012502,
+  "seconds": 1.81,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 40.0,
+    "depth": 60.0,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "floors": 2,
+   "bedrooms": 4,
+   "toilets": 4,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 2
+    },
+    {
+     "type": "study",
+     "count": 1,
+     "name": "study"
+    }
+   ],
+   "stair": "inside",
+   "rules": {
+    "pack": "telangana"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "Site is in Hyderabad, applying Telangana rules implicitly."
+  }
+ },
+ {
+  "text": "12 m by 18 m plot, south facing, single storey, two bedrooms, home office and a utility room, no vastu",
+  "fields_right": 7,
+  "fields": 7,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0012468,
+  "seconds": 1.87,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 12,
+    "depth": 18,
+    "unit": "m"
+   },
+   "facing": "S",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "office",
+     "count": 1,
+     "name": "home office"
+    },
+    {
+     "type": "utility",
+     "count": 1,
+     "name": "utility room"
+    }
+   ],
+   "stair": "none",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": ""
+  }
+ },
+ {
+  "text": "30x50 east facing house in Bengaluru, G+1, 3 BHK with sit out and pooja, strict vastu",
+  "fields_right": 8,
+  "fields": 8,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed."
+  ],
+  "usd": 0.0013765,
+  "seconds": 2.14,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 30.0,
+    "depth": 50.0,
+    "unit": "ft"
+   },
+   "facing": "E",
+   "road_width": "9m",
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "sitout",
+     "count": 1,
+     "name": "sit out"
+    },
+    {
+     "type": "pooja",
+     "count": 1,
+     "name": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "rules": {
+    "pack": "karnataka_bengaluru"
+   },
+   "vastu": "strict",
+   "min_sizes": "national",
+   "notes": "30x50 east facing house in Bengaluru, G+1, 3 BHK with sit out and pooja, strict vastu"
+  }
+ },
+ {
+  "text": "Small house on a 25 by 40 feet plot in Chennai, road on the south, 2 bedrooms, 2 toilets, a car",
+  "fields_right": 6,
+  "fields": 6,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "The number of floors was not said or is more than two; ground only is assumed."
+  ],
+  "usd": 0.0009852,
+  "seconds": 1.64,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 25,
+    "depth": 40,
+    "unit": "ft"
+   },
+   "facing": "S",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    }
+   ],
+   "stair": "none",
+   "rules": {
+    "pack": "tamil_nadu"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "Chennai location implies Tamil Nadu rule set."
+  }
+ },
+ {
+  "text": "Pune plot 30 x 60 ft, north road 9 m wide, ground and first floor, three bedrooms and a dining room",
+  "fields_right": 6,
+  "fields": 6,
+  "wrong": [],
+  "unsure": [],
+  "usd": 0.0012846,
+  "seconds": 1.78,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 30.0,
+    "depth": 60.0,
+    "unit": "ft"
+   },
+   "facing": "N",
+   "road_width": "9m",
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "dining",
+     "count": 1,
+     "name": "dining room"
+    }
+   ],
+   "stair": "inside",
+   "rules": {
+    "pack": "maharashtra_udcpr"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "Location is Pune, Maharashtra, so Maharashtra UDCPR rule set is applied."
+  }
+ },
+ {
+  "text": "9 x 20 metre terraced plot with no setbacks, two floors, two bedrooms, storage and a studio",
+  "fields_right": 5,
+  "fields": 6,
+  "wrong": [
+   "has:office"
+  ],
+  "unsure": [
+   "Which side the road is on was not said; north is assumed.",
+   "The road width was not said; 9 m is assumed."
+  ],
+  "usd": 0.0010428,
+  "seconds": 1.91,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 9,
+    "depth": 20,
+    "unit": "m"
+   },
+   "facing": "N",
+   "road_width": "9m",
+   "floors": 2,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "store",
+     "count": 1,
+     "name": "storage"
+    },
+    {
+     "type": "study",
+     "count": 1,
+     "name": "studio"
+    }
+   ],
+   "stair": "inside",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": "Terraced plot"
+  }
+ },
+ {
+  "text": "3 bedroom house, east facing, 40 by 40",
+  "fields_right": 3,
+  "fields": 3,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "The number of floors was not said or is more than two; ground only is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0010826,
+  "seconds": 1.8,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 40.0,
+    "depth": 40.0,
+    "unit": "ft"
+   },
+   "facing": "E",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [],
+   "stair": "none",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": ""
+  }
+ },
+ {
+  "text": "1BHK for my parents on a 20 by 30 plot facing west with a small pooja room, vastu if possible",
+  "fields_right": 5,
+  "fields": 5,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0011643,
+  "seconds": 1.69,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 20,
+    "depth": 30,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 1,
+   "toilets": 1,
+   "rooms": [
+    {
+     "type": "pooja",
+     "count": 1,
+     "name": "pooja room"
+    }
+   ],
+   "stair": "none",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "prefer",
+   "min_sizes": "national",
+   "notes": ""
+  }
+ },
+ {
+  "text": "Plot 15 m x 15 m, my own setbacks 4 m front, 3 m rear and 2 m on each side, 3 bedrooms, a family room and a double carport",
+  "fields_right": 5,
+  "fields": 5,
+  "wrong": [],
+  "unsure": [
+   "Which side the road is on was not said; north is assumed.",
+   "The road width was not said; 9 m is assumed.",
+   "The number of floors was not said or is more than two; ground only is assumed."
+  ],
+  "usd": 0.0012435,
+  "seconds": 2.0,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 15.0,
+    "depth": 15.0,
+    "unit": "m"
+   },
+   "facing": "N",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 2
+    },
+    {
+     "type": "family",
+     "count": 1,
+     "name": "family room"
+    }
+   ],
+   "stair": "none",
+   "rules": {
+    "pack": "custom",
+    "setbacks": {
+     "front": "4m",
+     "rear": "3m",
+     "left": "2m",
+     "right": "2m"
+    }
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "notes": ""
+  }
+ },
+ {
+  "text": "50 x 80 feet south facing bungalow, ground floor only, 3 bedrooms, guest room, study, two cars, 200 mm block walls",
+  "fields_right": 8,
+  "fields": 8,
+  "wrong": [],
+  "unsure": [
+   "The road width was not said; 9 m is assumed.",
+   "No place or rule set was named; no setbacks are applied. Choose a rule set to apply setbacks."
+  ],
+  "usd": 0.0011211,
+  "seconds": 1.6,
+  "brief": {
+   "id": "brief",
+   "plot": {
+    "width": 50.0,
+    "depth": 80.0,
+    "unit": "ft"
+   },
+   "facing": "S",
+   "road_width": "9m",
+   "floors": 1,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 2
+    },
+    {
+     "type": "guest",
+     "count": 1,
+     "name": "guest room"
+    },
+    {
+     "type": "study",
+     "count": 1,
+     "name": "study"
+    }
+   ],
+   "stair": "none",
+   "rules": {
+    "pack": "none"
+   },
+   "vastu": "none",
+   "min_sizes": "national",
+   "walls": {
+    "outer": "200mm",
+    "inner": "200mm"
+   },
+   "notes": "unknown"
+  }
+ }
+]

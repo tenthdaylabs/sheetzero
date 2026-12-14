@@ -1,0 +1,14 @@
+[
+ {
+  "level": "warn",
+  "code": "room_area",
+  "msg": "8.2 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+  "where": "Home office (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "room_area",
+  "msg": "9.3 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+  "where": "Bedroom 2 (GF)"
+ }
+]

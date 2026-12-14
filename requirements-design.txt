@@ -1,0 +1,3 @@
+# Only for design by brief (the "Describe your house" page). Everything else in SheetZero needs nothing beyond Python 3.10+ and Blender.
+# OR-Tools is Apache-2.0. Install with:  python -m pip install -r requirements-design.txt
+ortools>=9.15

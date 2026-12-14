@@ -38,6 +38,8 @@ def mat(name, color=None):
     if m:
         return m
     hexc, rough, metal, trans = MATS[name]
+    if name == "glass":
+        return glass_material(key, color or hexc)
     m = bpy.data.materials.new(key)
     m.use_nodes = True
     b = m.node_tree.nodes.get("Principled BSDF")
@@ -200,14 +202,77 @@ def ground(radius, z=0.0, material="grass"):
 # Daylight that keeps the picked colours. A sunlit wall gets about 1.0 of light in all (the sun about three quarters,
 # the sky the rest), so with the Standard view transform it renders close to its own colour; walls turned away from
 # the sun get the sky light only and read as shaded. The sky texture is strongly blue, so it is taken mostly grey,
-# or every wall would turn cool. The sun is a touch warm against the green bounce from the grass. The camera does not
-# see the sky texture: under the Standard view it would show a dark band below the horizon.
-# Measured on six wall colours, see CHANGELOG.
+# or every wall would turn cool. The sun is a touch warm against the bounce from the ground.
+# What the camera sees is a separate, plain gradient (SKY_CAMERA): pale haze at the horizon to a soft blue overhead,
+# and the haze colour below the horizon too, so there is no dark band. It only reaches camera rays, so it does not
+# change the light on the building. The sun's disc is 4 degrees wide for soft shadow edges.
+# Measured on six wall colours, see CHANGELOG; the sunlit wall colour against the picked colour is measured again
+# for the setting, see docs/HOW-IT-WORKS.md.
 SUN_ENERGY = 2.7
 SUN_COLOUR = (1.0, 0.92, 0.93)
+SUN_ANGLE = 4.0          # degrees
 SKY_SATURATION = 0.2
 SKY_LIGHT = 0.085        # strength of the sky as light on the building
-BACKDROP = "#E9EEF2"     # what the camera sees where there is no ground: a pale haze, plain, with no dark band at the horizon
+HORIZON = "#DCE5EC"      # the sky at the horizon, and the far ground fades into it
+SKY_CAMERA = ((0.0, HORIZON), (0.12, "#C3D6E6"), (0.45, "#97B8D8"), (1.0, "#7EA4CB"))   # height of the view ray, colour
+
+
+def sky_gradient(nt):
+    """The sky the camera sees: a colour by the height of the view ray, haze at and below the horizon."""
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    while len(els) < len(SKY_CAMERA):
+        els.new(0.5)
+    for el, (pos, col) in zip(els, SKY_CAMERA):
+        el.position = pos
+        el.color = hex_rgba(col)
+    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    return ramp.outputs["Color"]
+
+
+def glass_material(key, colour):
+    """Window glass that reads as glass without a room behind it: a dark tinted pane that mirrors a soft sky
+    (light above, darker below), more so at a slant. Its own light, so it looks the same on a sunny or a shaded wall."""
+    m = bpy.data.materials.new(key)
+    m.diffuse_color = hex_rgba(colour)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tint = hex_rgba(colour)
+    b.inputs["Base Color"].default_value = [0.06 + 0.25 * c for c in tint[:3]] + [1]
+    b.inputs["Roughness"].default_value = 0.05
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Reflection"], sep.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.42, [0.06, 0.075, 0.08, 1]
+    els[1].position, els[1].color = 0.62, [0.55, 0.66, 0.76, 1]
+    mid = els.new(0.5)
+    mid.color = [0.22, 0.26, 0.28, 1]
+    half = nt.nodes.new("ShaderNodeMath")          # reflection z from -1..1 to 0..1
+    half.operation = "MULTIPLY_ADD"
+    half.inputs[1].default_value = 0.5
+    half.inputs[2].default_value = 0.5
+    nt.links.new(sep.outputs["Z"], half.inputs[0])
+    nt.links.new(half.outputs[0], ramp.inputs["Fac"])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Strength"].default_value = 0.85
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.35
+    mf = nt.nodes.new("ShaderNodeMapRange")
+    mf.inputs["To Min"].default_value, mf.inputs["To Max"].default_value = 0.45, 0.9
+    nt.links.new(lw.outputs["Fresnel"], mf.inputs["Value"])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mf.outputs["Result"], mix.inputs[0])
+    nt.links.new(b.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes.get("Material Output").inputs["Surface"])
+    return m
 
 
 def setup_light(sc, sun_az=-35.0, sun_el=38.0):
@@ -233,7 +298,7 @@ def setup_light(sc, sun_az=-35.0, sun_el=38.0):
     grey = nt.nodes.new("ShaderNodeHueSaturation")
     grey.inputs["Saturation"].default_value = SKY_SATURATION
     nt.links.new(sky.outputs[0], grey.inputs["Color"])
-    bg.inputs[0].default_value = hex_rgba(BACKDROP)
+    nt.links.new(sky_gradient(nt), bg.inputs[0])
     bg.inputs[1].default_value = 1.0
     lit = nt.nodes.new("ShaderNodeBackground")
     lit.inputs[1].default_value = SKY_LIGHT
@@ -242,12 +307,12 @@ def setup_light(sc, sun_az=-35.0, sun_el=38.0):
     mix = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(path.outputs["Is Camera Ray"], mix.inputs[0])
     nt.links.new(lit.outputs[0], mix.inputs[1])          # every other ray: the sky as light on the building
-    nt.links.new(bg.outputs[0], mix.inputs[2])           # camera rays: the backdrop
+    nt.links.new(bg.outputs[0], mix.inputs[2])           # camera rays: the sky gradient
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
     sd = bpy.data.lights.new("sun", "SUN")
     sd.energy = SUN_ENERGY
     sd.color = SUN_COLOUR
-    sd.angle = math.radians(1.5)
+    sd.angle = math.radians(SUN_ANGLE)
     so = bpy.data.objects.new("sun", sd)
     sc.collection.objects.link(so)
     az, el = math.radians(sun_az), math.radians(sun_el)
@@ -330,6 +395,8 @@ def frame_view(sc, direction, lo, hi, ortho=False, lens=35.0, margin=1.05, targe
     half_h = max(abs(p.y) for p in pts)
     depth = max(abs(p.z) for p in pts)
     cam.data.clip_end = 20000
+    cam.data.shift_x = cam.data.shift_y = 0.0
+    cam.data.sensor_fit = "AUTO"
     if ortho:
         cam.data.type = "ORTHO"
         cam.data.ortho_scale = 2 * max(half_w, half_h * aspect) * margin
@@ -341,6 +408,20 @@ def frame_view(sc, direction, lo, hi, ortho=False, lens=35.0, margin=1.05, targe
         tv = math.atan(math.tan(th) / aspect)
         dist = max(half_w / math.tan(th), half_h / math.tan(tv)) * margin + depth * 0.55
         cam.location = c + d * dist
+    return cam
+
+
+def level_view(sc, c):
+    """Put the camera where shared/setting.py hero_camera() says: level, with lens shift, so upright walls stay upright."""
+    cam = camera(sc)
+    cam.data.type = "PERSP"
+    cam.data.lens = c["lens"]
+    cam.data.sensor_fit = "HORIZONTAL"
+    cam.data.sensor_width = c["sensor"]
+    cam.data.shift_x, cam.data.shift_y = c["shift_x"], c["shift_y"]
+    cam.data.clip_end = 20000
+    cam.location = c["location"]
+    cam.rotation_euler = (math.pi / 2, 0.0, math.atan2(-c["look"][0], c["look"][1]))
     return cam
 
 

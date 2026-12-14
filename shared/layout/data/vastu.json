@@ -1,0 +1,21 @@
+{
+  "id": "vastu_common",
+  "verified": false,
+  "status": "practice guides that disagree in places; used only as soft preferences, and as hard rules only at level strict",
+  "sources": {
+    "S1": {"title": "Studio Matrx, Vastu for modern homes", "url": "https://www.studiomatrx.org/guides/vastu-modern-homes", "level": "secondary"},
+    "S2": {"title": "Bajaj Finserv, House plan as per Vastu", "url": "https://www.bajajfinserv.in/house-plan-as-per-vastu", "level": "secondary"}
+  },
+  "prefer": [
+    {"type": "kitchen", "which": "all", "zone": "SE", "weight": 6, "source": "S1,S2"},
+    {"type": "bedroom", "which": "largest", "zone": "SW", "weight": 5, "source": "S1,S2"},
+    {"type": "pooja", "which": "all", "zone": "NE", "weight": 4, "source": "S1,S2"},
+    {"type": "stair", "which": "all", "zone": "SW", "weight": 2, "source": "S1"}
+  ],
+  "avoid": [
+    {"type": "toilet", "which": "all", "zone": "NE", "weight": 6, "source": "S1,S2", "strict_hard": true},
+    {"type": "kitchen", "which": "all", "zone": "NE", "weight": 6, "source": "S2", "strict_hard": true},
+    {"type": "stair", "which": "all", "zone": "NE", "weight": 4, "source": "S2", "strict_hard": true}
+  ],
+  "how_to_read": "Zones are the four quadrants of the footprint (NE, SE, SW, NW) judged by the room's centre, after turning the plan to the compass from the road side. 'prefer' adds a penalty when the room's centre is not in the zone; 'avoid' adds one when it is. At level strict, rows with strict_hard become hard requirements."
+}

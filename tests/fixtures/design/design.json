@@ -1,0 +1,976 @@
+{
+ "options": {
+  "rule_sets": [
+   {
+    "id": "telangana",
+    "name": "Telangana",
+    "status": "not verified against the official text",
+    "note": "Setbacks by plot size and road width."
+   },
+   {
+    "id": "karnataka_bengaluru",
+    "name": "Karnataka, Bengaluru",
+    "status": "not verified against the official text",
+    "note": "Setbacks by plot size and road width."
+   },
+   {
+    "id": "tamil_nadu",
+    "name": "Tamil Nadu",
+    "status": "not verified against the official text",
+    "note": "Setbacks by plot size and road width."
+   },
+   {
+    "id": "maharashtra_udcpr",
+    "name": "Maharashtra, UDCPR",
+    "status": "not verified against the official text",
+    "note": "Setbacks by plot size and road width."
+   },
+   {
+    "id": "custom",
+    "name": "My own setbacks",
+    "status": "values you type",
+    "note": "Type the four setbacks from your plot papers."
+   },
+   {
+    "id": "none",
+    "name": "None",
+    "status": "no setbacks",
+    "note": "The whole plot may be built on."
+   }
+  ],
+  "walls": {
+   "outer_mm": 230,
+   "inner_mm": 115
+  },
+  "min_sizes": {
+   "name": "National minimum room sizes",
+   "note": "Bedrooms, kitchen and toilets at or above the listed minimum clear sizes."
+  },
+  "room_types": [
+   "parking",
+   "pooja",
+   "sitout",
+   "study",
+   "office",
+   "utility",
+   "store",
+   "dining",
+   "family",
+   "guest"
+  ],
+  "vastu": [
+   {
+    "id": "none",
+    "name": "Off"
+   },
+   {
+    "id": "prefer",
+    "name": "Prefer"
+   },
+   {
+    "id": "strict",
+    "name": "Strict"
+   }
+  ],
+  "key": true,
+  "solver": true,
+  "install_hint": null,
+  "model": "google/gemini-3.5-flash-lite"
+ },
+ "understand": {
+  "brief": {
+   "plot": {
+    "width": 30,
+    "depth": 50,
+    "unit": "ft"
+   },
+   "facing": "S",
+   "road_width": {
+    "value": 18,
+    "unit": "m"
+   },
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national",
+   "walls": {
+    "outer": 230,
+    "inner": 115,
+    "unit": "mm"
+   },
+   "notes": ""
+  },
+  "understood": [
+   {
+    "field": "plot",
+    "label": "Plot",
+    "value": "30 x 50 ft"
+   },
+   {
+    "field": "facing",
+    "label": "Road on the",
+    "value": "South"
+   },
+   {
+    "field": "floors",
+    "label": "Floors",
+    "value": "Ground plus one"
+   },
+   {
+    "field": "bedrooms",
+    "label": "Bedrooms",
+    "value": "2"
+   },
+   {
+    "field": "rooms",
+    "label": "Also",
+    "value": "parking for 1 car, pooja room"
+   }
+  ],
+  "unsure": [
+   "Road width was not given, so 18 m is used. Change it if your road is narrower."
+  ],
+  "usd": 0.00041,
+  "seconds": 1.4,
+  "model": "google/gemini-3.5-flash-lite"
+ },
+ "plans": {
+  "status": "plans",
+  "plans": [
+   {
+    "id": "p1",
+    "title": "Plan 1, wide living room",
+    "floors": [
+     {
+      "level": 0,
+      "label": "Ground floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 634\" width=\"559\" height=\"634\" role=\"img\" aria-label=\"GF floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,442.9 147.7,442.9 147.7,304.9 83.3,304.9\" fill=\"#E4EEF3\"/><polygon points=\"147.7,442.9 271.9,442.9 271.9,203.7 147.7,203.7\" fill=\"#FBFCFD\"/><polygon points=\"271.9,442.9 396.1,442.9 396.1,203.7 271.9,203.7\" fill=\"#FBFCFD\"/><polygon points=\"83.3,304.9 147.7,304.9 147.7,203.7 83.3,203.7\" fill=\"#FBFCFD\"/><polygon points=\"225.9,203.7 396.1,203.7 396.1,93.3 225.9,93.3\" fill=\"#E8F3EE\"/><g stroke=\"#14213D\" stroke-width=\"1\" fill=\"none\"><rect x=\"83.3\" y=\"93.3\" width=\"142.6\" height=\"110.4\"/><line x1=\"83.3\" y1=\"203.7\" x2=\"152.3\" y2=\"203.7\"/><line x1=\"156.9\" y1=\"203.7\" x2=\"225.9\" y2=\"203.7\"/><line x1=\"83.3\" y1=\"193.8\" x2=\"152.3\" y2=\"193.8\"/><line x1=\"156.9\" y1=\"193.8\" x2=\"225.9\" y2=\"193.8\"/><line x1=\"83.3\" y1=\"184.0\" x2=\"152.3\" y2=\"184.0\"/><line x1=\"156.9\" y1=\"184.0\" x2=\"225.9\" y2=\"184.0\"/><line x1=\"83.3\" y1=\"174.1\" x2=\"152.3\" y2=\"174.1\"/><line x1=\"156.9\" y1=\"174.1\" x2=\"225.9\" y2=\"174.1\"/><line x1=\"83.3\" y1=\"164.3\" x2=\"152.3\" y2=\"164.3\"/><line x1=\"156.9\" y1=\"164.3\" x2=\"225.9\" y2=\"164.3\"/><line x1=\"83.3\" y1=\"154.4\" x2=\"152.3\" y2=\"154.4\"/><line x1=\"156.9\" y1=\"154.4\" x2=\"225.9\" y2=\"154.4\"/><line x1=\"83.3\" y1=\"144.5\" x2=\"152.3\" y2=\"144.5\"/><line x1=\"156.9\" y1=\"144.5\" x2=\"225.9\" y2=\"144.5\"/><line x1=\"83.3\" y1=\"134.7\" x2=\"152.3\" y2=\"134.7\"/><line x1=\"156.9\" y1=\"134.7\" x2=\"225.9\" y2=\"134.7\"/><line x1=\"117.8\" y1=\"199.1\" x2=\"117.8\" y2=\"134.7\" stroke=\"#0B5D4B\" stroke-width=\"1.4\"/></g><text x=\"117.8\" y=\"213.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#0B5D4B\" text-anchor=\"middle\">up</text><polygon points=\"78.0,437.6 401.4,437.6 401.4,448.2 78.0,448.2\" fill=\"#14213D\"/><polygon points=\"390.8,448.2 390.8,88.0 401.4,88.0 401.4,448.2\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,448.2 78.0,448.2 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"145.0,442.9 145.0,304.9 150.3,304.9 150.3,442.9\" fill=\"#14213D\"/><polygon points=\"83.3,302.2 147.7,302.2 147.7,307.5 83.3,307.5\" fill=\"#14213D\"/><polygon points=\"269.2,442.9 269.2,203.7 274.5,203.7 274.5,442.9\" fill=\"#14213D\"/><polygon points=\"145.0,304.9 145.0,203.7 150.3,203.7 150.3,304.9\" fill=\"#14213D\"/><polygon points=\"147.7,201.0 225.9,201.0 225.9,206.3 147.7,206.3\" fill=\"#14213D\"/><polygon points=\"225.9,201.0 271.9,201.0 271.9,206.3 225.9,206.3\" fill=\"#14213D\"/><polygon points=\"271.9,201.0 396.1,201.0 396.1,206.3 271.9,206.3\" fill=\"#14213D\"/><polygon points=\"83.3,201.0 147.7,201.0 147.7,206.3 83.3,206.3\" fill=\"#14213D\"/><polygon points=\"223.2,203.7 223.2,93.3 228.5,93.3 228.5,203.7\" fill=\"#14213D\"/><polygon points=\"268.8,340.1 268.8,303.3 275.0,303.3 275.0,340.1\" fill=\"#FBFCFD\"/><line x1=\"271.9\" y1=\"340.1\" x2=\"235.1\" y2=\"340.1\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 235.1 340.1 A 36.8 36.8 0 0 1 271.9 303.3\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"144.6,272.5 144.6,235.7 150.8,235.7 150.8,272.5\" fill=\"#FBFCFD\"/><line x1=\"147.7\" y1=\"272.5\" x2=\"110.9\" y2=\"272.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 110.9 272.5 A 36.8 36.8 0 0 1 147.7 235.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"170.9,200.6 203.1,200.6 203.1,206.8 170.9,206.8\" fill=\"#FBFCFD\"/><line x1=\"170.9\" y1=\"203.7\" x2=\"170.9\" y2=\"171.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 170.9 171.5 A 32.2 32.2 0 0 1 203.1 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"144.6,389.8 144.6,355.3 150.8,355.3 150.8,389.8\" fill=\"#FBFCFD\"/><line x1=\"147.7\" y1=\"389.8\" x2=\"113.2\" y2=\"389.8\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 113.2 389.8 A 34.5 34.5 0 0 1 147.7 355.3\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"230.7,200.6 267.5,200.6 267.5,206.8 230.7,206.8\" fill=\"#FBFCFD\"/><line x1=\"230.7\" y1=\"203.7\" x2=\"230.7\" y2=\"166.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 230.7 166.9 A 36.8 36.8 0 0 1 267.5 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"187.0,437.1 233.0,437.1 233.0,448.6 187.0,448.6\" fill=\"#FBFCFD\"/><line x1=\"187.0\" y1=\"442.9\" x2=\"187.0\" y2=\"396.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 187.0 396.9 A 46.0 46.0 0 0 1 233.0 442.9\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"275.8,437.1 389.9,437.1 389.9,448.6 275.8,448.6\" fill=\"#FBFCFD\"/><line x1=\"275.8\" y1=\"442.9\" x2=\"275.8\" y2=\"328.8\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 275.8 328.8 A 114.1 114.1 0 0 1 389.9 442.9\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"89.0,358.5 89.0,386.1 77.5,386.1 77.5,358.5\" fill=\"#FBFCFD\"/><line x1=\"81.5\" y1=\"358.5\" x2=\"81.5\" y2=\"386.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"85.1\" y1=\"358.5\" x2=\"85.1\" y2=\"386.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"151.1,437.1 182.0,437.1 182.0,448.6 151.1,448.6\" fill=\"#FBFCFD\"/><line x1=\"151.1\" y1=\"444.7\" x2=\"182.0\" y2=\"444.7\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"151.1\" y1=\"441.1\" x2=\"182.0\" y2=\"441.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"89.0,233.4 89.0,274.8 77.5,274.8 77.5,233.4\" fill=\"#FBFCFD\"/><line x1=\"81.5\" y1=\"233.4\" x2=\"81.5\" y2=\"274.8\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"85.1\" y1=\"233.4\" x2=\"85.1\" y2=\"274.8\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"176.9,99.0 135.5,99.0 135.5,87.5 176.9,87.5\" fill=\"#FBFCFD\"/><line x1=\"176.9\" y1=\"91.5\" x2=\"135.5\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"176.9\" y1=\"95.1\" x2=\"135.5\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"330.5,99.0 289.1,99.0 289.1,87.5 330.5,87.5\" fill=\"#FBFCFD\"/><line x1=\"330.5\" y1=\"91.5\" x2=\"289.1\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"330.5\" y1=\"95.1\" x2=\"289.1\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"115.5\" y=\"367.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Ground Toilet</text><text x=\"115.5\" y=\"382.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">3.5 sq m</text><text x=\"115.5\" y=\"394.4\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 2.83 m</text><text x=\"209.8\" y=\"317.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Living Room</text><text x=\"209.8\" y=\"332.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">13.4 sq m</text><text x=\"209.8\" y=\"346.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.64 x 5.08 m</text><text x=\"334.0\" y=\"317.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Parking</text><text x=\"334.0\" y=\"332.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">12.7 sq m</text><text x=\"334.0\" y=\"346.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.53 x 5.03 m</text><text x=\"115.5\" y=\"248.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.7\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Pooja Room</text><text x=\"115.5\" y=\"263.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">2.6 sq m</text><text x=\"115.5\" y=\"274.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 2.08 m</text><text x=\"311.0\" y=\"142.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Kitchen</text><text x=\"311.0\" y=\"157.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">8.1 sq m</text><text x=\"311.0\" y=\"172.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.53 x 2.29 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"482.2\" x2=\"401.4\" y2=\"482.2\"/><line x1=\"75.9\" y1=\"475.0\" x2=\"80.1\" y2=\"489.3\"/><line x1=\"399.3\" y1=\"475.0\" x2=\"403.5\" y2=\"489.3\"/></g><text x=\"239.7\" y=\"476.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 482.2)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"448.2\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"450.3\" x2=\"51.2\" y2=\"446.1\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"262.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 268.1)\">7.83 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">GF plan, floor level +0.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"532\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"562\" x2=\"549\" y2=\"562\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"593\" x2=\"549\" y2=\"593\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"562\" x2=\"322\" y2=\"593\" stroke=\"#14213D\"/><text x=\"165\" y=\"553\" font-size=\"15\" font-weight=\"600\">Plan 1, wide living room</text><text x=\"165\" y=\"573\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"587\" font-size=\"12\">GF floor plan</text><text x=\"330\" y=\"573\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"587\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"611\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"603\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"611\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "Ground Toilet",
+        "type": "toilet",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 2828,
+        "clear_area_m2": 3.47
+       },
+       {
+        "name": "Living Room",
+        "type": "living",
+        "clear_w_mm": 2585,
+        "clear_d_mm": 5028,
+        "clear_area_m2": 13.0
+       },
+       {
+        "name": "Parking",
+        "type": "parking",
+        "clear_w_mm": 2528,
+        "clear_d_mm": 5028,
+        "clear_area_m2": 12.71
+       },
+       {
+        "name": "Pooja Room",
+        "type": "pooja",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 2085,
+        "clear_area_m2": 2.56
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       },
+       {
+        "name": "Kitchen",
+        "type": "kitchen",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 7.86
+       }
+      ]
+     },
+     {
+      "level": 1,
+      "label": "First floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 634\" width=\"559\" height=\"634\" role=\"img\" aria-label=\"F1 floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,442.9 170.7,442.9 170.7,355.5 83.3,355.5\" fill=\"#E4EEF3\"/><polygon points=\"170.7,442.9 225.9,442.9 225.9,203.7 170.7,203.7\" fill=\"#EEF1F4\"/><polygon points=\"225.9,442.9 396.1,442.9 396.1,272.7 225.9,272.7\" fill=\"#FBFCFD\"/><polygon points=\"83.3,355.5 170.7,355.5 170.7,203.7 83.3,203.7\" fill=\"#FBFCFD\"/><polygon points=\"225.9,272.7 396.1,272.7 396.1,93.3 225.9,93.3\" fill=\"#FBFCFD\"/><polygon points=\"78.0,437.6 401.4,437.6 401.4,448.2 78.0,448.2\" fill=\"#14213D\"/><polygon points=\"390.8,448.2 390.8,88.0 401.4,88.0 401.4,448.2\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,448.2 78.0,448.2 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"168.0,442.9 168.0,355.5 173.3,355.5 173.3,442.9\" fill=\"#14213D\"/><polygon points=\"83.3,352.8 170.7,352.8 170.7,358.1 83.3,358.1\" fill=\"#14213D\"/><polygon points=\"223.2,442.9 223.2,272.7 228.5,272.7 228.5,442.9\" fill=\"#14213D\"/><polygon points=\"168.0,355.5 168.0,203.7 173.3,203.7 173.3,355.5\" fill=\"#14213D\"/><polygon points=\"223.2,272.7 223.2,203.7 228.5,203.7 228.5,272.7\" fill=\"#14213D\"/><polygon points=\"170.7,201.0 225.9,201.0 225.9,206.3 170.7,206.3\" fill=\"#14213D\"/><polygon points=\"225.9,270.0 396.1,270.0 396.1,275.3 225.9,275.3\" fill=\"#14213D\"/><polygon points=\"83.3,201.0 170.7,201.0 170.7,206.3 83.3,206.3\" fill=\"#14213D\"/><polygon points=\"223.2,203.7 223.2,93.3 228.5,93.3 228.5,203.7\" fill=\"#14213D\"/><polygon points=\"222.8,256.4 222.8,219.6 229.0,219.6 229.0,256.4\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"256.4\" x2=\"189.1\" y2=\"256.4\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 189.1 256.4 A 36.8 36.8 0 0 1 225.9 219.6\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"222.8,165.7 222.8,133.5 229.0,133.5 229.0,165.7\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"165.7\" x2=\"193.7\" y2=\"165.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 193.7 165.7 A 32.2 32.2 0 0 1 225.9 133.5\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"222.8,374.6 222.8,337.8 229.0,337.8 229.0,374.6\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"374.6\" x2=\"189.1\" y2=\"374.6\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 189.1 374.6 A 36.8 36.8 0 0 1 225.9 337.8\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"167.6,297.8 167.6,261.0 173.8,261.0 173.8,297.8\" fill=\"#FBFCFD\"/><line x1=\"170.7\" y1=\"297.8\" x2=\"133.9\" y2=\"297.8\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 133.9 297.8 A 36.8 36.8 0 0 1 170.7 261.0\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"167.6,415.1 167.6,380.6 173.8,380.6 173.8,415.1\" fill=\"#FBFCFD\"/><line x1=\"170.7\" y1=\"415.1\" x2=\"136.2\" y2=\"415.1\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 136.2 415.1 A 34.5 34.5 0 0 1 170.7 380.6\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"114.8,437.1 142.4,437.1 142.4,448.6 114.8,448.6\" fill=\"#FBFCFD\"/><line x1=\"114.8\" y1=\"444.7\" x2=\"142.4\" y2=\"444.7\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"114.8\" y1=\"441.1\" x2=\"142.4\" y2=\"441.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"282.2,437.1 337.4,437.1 337.4,448.6 282.2,448.6\" fill=\"#FBFCFD\"/><line x1=\"282.2\" y1=\"444.7\" x2=\"337.4\" y2=\"444.7\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"282.2\" y1=\"441.1\" x2=\"337.4\" y2=\"441.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"390.3,214.0 390.3,154.2 401.8,154.2 401.8,214.0\" fill=\"#FBFCFD\"/><line x1=\"397.9\" y1=\"214.0\" x2=\"397.9\" y2=\"154.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"394.2\" y1=\"214.0\" x2=\"394.2\" y2=\"154.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"176.9,99.0 135.5,99.0 135.5,87.5 176.9,87.5\" fill=\"#FBFCFD\"/><line x1=\"176.9\" y1=\"91.5\" x2=\"135.5\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"176.9\" y1=\"95.1\" x2=\"135.5\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"127.0\" y=\"393.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Toilet</text><text x=\"127.0\" y=\"408.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">3.0 sq m</text><text x=\"127.0\" y=\"419.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.73 x 1.73 m</text><text x=\"198.3\" y=\"409.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Passage</text><text x=\"198.3\" y=\"424.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">6.0 sq m</text><text x=\"198.3\" y=\"435.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.20 x 5.03 m</text><text x=\"311.0\" y=\"351.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Second Bedroom</text><text x=\"311.0\" y=\"366.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">12.4 sq m</text><text x=\"311.0\" y=\"381.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.53 x 3.53 m</text><text x=\"127.0\" y=\"273.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.4\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Open Terrace</text><text x=\"127.0\" y=\"288.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">5.5 sq m</text><text x=\"127.0\" y=\"300.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.73 x 3.19 m</text><text x=\"311.0\" y=\"177.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Master Bedroom</text><text x=\"311.0\" y=\"192.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">13.4 sq m</text><text x=\"311.0\" y=\"206.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.58 x 3.73 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"482.2\" x2=\"401.4\" y2=\"482.2\"/><line x1=\"75.9\" y1=\"475.0\" x2=\"80.1\" y2=\"489.3\"/><line x1=\"399.3\" y1=\"475.0\" x2=\"403.5\" y2=\"489.3\"/></g><text x=\"239.7\" y=\"476.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 482.2)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"448.2\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"450.3\" x2=\"51.2\" y2=\"446.1\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"262.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 268.1)\">7.83 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">F1 plan, floor level +3.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"532\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"562\" x2=\"549\" y2=\"562\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"593\" x2=\"549\" y2=\"593\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"562\" x2=\"322\" y2=\"593\" stroke=\"#14213D\"/><text x=\"165\" y=\"553\" font-size=\"15\" font-weight=\"600\">Plan 1, wide living room</text><text x=\"165\" y=\"573\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"587\" font-size=\"12\">F1 floor plan</text><text x=\"330\" y=\"573\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"587\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"611\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"603\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"611\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "First Floor Toilet",
+        "type": "toilet",
+        "clear_w_mm": 1728,
+        "clear_d_mm": 1728,
+        "clear_area_m2": 2.98
+       },
+       {
+        "name": "First Floor Passage",
+        "type": "passage",
+        "clear_w_mm": 1085,
+        "clear_d_mm": 5028,
+        "clear_area_m2": 5.45
+       },
+       {
+        "name": "Second Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 3528,
+        "clear_area_m2": 12.44
+       },
+       {
+        "name": "Open Terrace",
+        "type": "terrace",
+        "clear_w_mm": 1728,
+        "clear_d_mm": 3185,
+        "clear_area_m2": 5.5
+       },
+       {
+        "name": "Master Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 3728,
+        "clear_area_m2": 13.15
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       }
+      ]
+     }
+    ],
+    "facts": [
+     "Passage 14% of the floor",
+     "Every bedroom has an outside window",
+     "The main door opens into the living room",
+     "The upstairs toilet sits over the one below",
+     "Second Bedroom is reached through another room"
+    ],
+    "checks": {
+     "count": 15,
+     "failures": 0,
+     "list": [
+      {
+       "id": "wall_convention",
+       "label": "Walls drawn at the thickness asked for",
+       "pass": true,
+       "detail": "plan drawn on wall centre lines with 230 mm outside and 115 mm inside walls, as the brief asks"
+      },
+      {
+       "id": "rooms_present",
+       "label": "Every room asked for is there",
+       "pass": true,
+       "detail": "all requested rooms present"
+      },
+      {
+       "id": "no_overlap",
+       "label": "No rooms overlap",
+       "pass": true,
+       "detail": "no rooms overlap"
+      },
+      {
+       "id": "no_gap",
+       "label": "Rooms fill the floor",
+       "pass": true,
+       "detail": "rooms fill the footprint on every floor"
+      },
+      {
+       "id": "inside_buildable",
+       "label": "Building stays inside the setbacks",
+       "pass": true,
+       "detail": "outer wall faces 7.03 x 7.83 m at (1.00, 1.50) inside plot 9.14 x 15.24 m minus setbacks (Rule 5 Table III, 100-200 m2 up to 10 m)"
+      },
+      {
+       "id": "reachable",
+       "label": "Every room can be reached from the main door",
+       "pass": true,
+       "detail": "every room reached from the main door"
+      },
+      {
+       "id": "doors_on_walls",
+       "label": "Every door sits on a shared wall",
+       "pass": true,
+       "detail": "every door sits on a wall its rooms share"
+      },
+      {
+       "id": "toilet_door",
+       "label": "No toilet opens into the kitchen or dining room",
+       "pass": true,
+       "detail": "no toilet opens into a kitchen or dining room"
+      },
+      {
+       "id": "outside_wall",
+       "label": "Living rooms, kitchen and toilets touch an outside wall",
+       "pass": true,
+       "detail": "habitable rooms, kitchen and toilets touch an outside wall for at least 0.9 m"
+      },
+      {
+       "id": "min_sizes",
+       "label": "Rooms at or above the minimum sizes listed",
+       "pass": true,
+       "detail": "all rooms at or above the national minimums listed, measured clear of the walls"
+      },
+      {
+       "id": "stair",
+       "label": "Stair risers and treads in range",
+       "pass": true,
+       "detail": "dog-leg, 16 risers of 188 mm, 7 treads of 250 mm per flight, flights 1.00 m wide: needs 2.00 x 2.75 m"
+      },
+      {
+       "id": "toilets_stacked",
+       "label": "Upper toilets sit over lower toilets",
+       "pass": true,
+       "detail": "every upper toilet sits over a ground floor toilet (at least 1 m2), none over the pooja room"
+      },
+      {
+       "id": "parking_road_side",
+       "label": "Parking on the road side",
+       "pass": true,
+       "detail": "parking touches the road side"
+      },
+      {
+       "id": "no_sliver",
+       "label": "No long thin rooms",
+       "pass": true,
+       "detail": "no room longer than 2.5 times its width (passages at least 1.0 m wide clear)"
+      },
+      {
+       "id": "openings_fit",
+       "label": "Every door and window fits its wall",
+       "pass": true,
+       "detail": "every door and window fits its wall, clear of the crossing walls, and none overlap"
+      }
+     ]
+    },
+    "relaxed": false,
+    "solver_seconds": 4.3,
+    "footprint_m": [
+     6.8,
+     7.6
+    ],
+    "built_up_m2": 103.4
+   },
+   {
+    "id": "p2",
+    "title": "Plan 2, short passage",
+    "floors": [
+     {
+      "level": 0,
+      "label": "Ground floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 647\" width=\"559\" height=\"647\" role=\"img\" aria-label=\"GF floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,456.7 147.7,456.7 147.7,355.5 83.3,355.5\" fill=\"#FBFCFD\"/><polygon points=\"147.7,456.7 271.9,456.7 271.9,203.7 147.7,203.7\" fill=\"#FBFCFD\"/><polygon points=\"271.9,456.7 396.1,456.7 396.1,203.7 271.9,203.7\" fill=\"#FBFCFD\"/><polygon points=\"83.3,355.5 147.7,355.5 147.7,203.7 83.3,203.7\" fill=\"#E4EEF3\"/><polygon points=\"225.9,203.7 396.1,203.7 396.1,93.3 225.9,93.3\" fill=\"#E8F3EE\"/><g stroke=\"#14213D\" stroke-width=\"1\" fill=\"none\"><rect x=\"83.3\" y=\"93.3\" width=\"142.6\" height=\"110.4\"/><line x1=\"83.3\" y1=\"203.7\" x2=\"152.3\" y2=\"203.7\"/><line x1=\"156.9\" y1=\"203.7\" x2=\"225.9\" y2=\"203.7\"/><line x1=\"83.3\" y1=\"193.8\" x2=\"152.3\" y2=\"193.8\"/><line x1=\"156.9\" y1=\"193.8\" x2=\"225.9\" y2=\"193.8\"/><line x1=\"83.3\" y1=\"184.0\" x2=\"152.3\" y2=\"184.0\"/><line x1=\"156.9\" y1=\"184.0\" x2=\"225.9\" y2=\"184.0\"/><line x1=\"83.3\" y1=\"174.1\" x2=\"152.3\" y2=\"174.1\"/><line x1=\"156.9\" y1=\"174.1\" x2=\"225.9\" y2=\"174.1\"/><line x1=\"83.3\" y1=\"164.3\" x2=\"152.3\" y2=\"164.3\"/><line x1=\"156.9\" y1=\"164.3\" x2=\"225.9\" y2=\"164.3\"/><line x1=\"83.3\" y1=\"154.4\" x2=\"152.3\" y2=\"154.4\"/><line x1=\"156.9\" y1=\"154.4\" x2=\"225.9\" y2=\"154.4\"/><line x1=\"83.3\" y1=\"144.5\" x2=\"152.3\" y2=\"144.5\"/><line x1=\"156.9\" y1=\"144.5\" x2=\"225.9\" y2=\"144.5\"/><line x1=\"83.3\" y1=\"134.7\" x2=\"152.3\" y2=\"134.7\"/><line x1=\"156.9\" y1=\"134.7\" x2=\"225.9\" y2=\"134.7\"/><line x1=\"117.8\" y1=\"199.1\" x2=\"117.8\" y2=\"134.7\" stroke=\"#0B5D4B\" stroke-width=\"1.4\"/></g><text x=\"117.8\" y=\"213.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#0B5D4B\" text-anchor=\"middle\">up</text><polygon points=\"78.0,451.4 401.4,451.4 401.4,462.0 78.0,462.0\" fill=\"#14213D\"/><polygon points=\"390.8,462.0 390.8,88.0 401.4,88.0 401.4,462.0\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,462.0 78.0,462.0 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"145.0,456.7 145.0,355.5 150.3,355.5 150.3,456.7\" fill=\"#14213D\"/><polygon points=\"83.3,352.8 147.7,352.8 147.7,358.1 83.3,358.1\" fill=\"#14213D\"/><polygon points=\"269.2,456.7 269.2,203.7 274.5,203.7 274.5,456.7\" fill=\"#14213D\"/><polygon points=\"145.0,355.5 145.0,203.7 150.3,203.7 150.3,355.5\" fill=\"#14213D\"/><polygon points=\"147.7,201.0 225.9,201.0 225.9,206.3 147.7,206.3\" fill=\"#14213D\"/><polygon points=\"225.9,201.0 271.9,201.0 271.9,206.3 225.9,206.3\" fill=\"#14213D\"/><polygon points=\"271.9,201.0 396.1,201.0 396.1,206.3 271.9,206.3\" fill=\"#14213D\"/><polygon points=\"83.3,201.0 147.7,201.0 147.7,206.3 83.3,206.3\" fill=\"#14213D\"/><polygon points=\"223.2,203.7 223.2,93.3 228.5,93.3 228.5,203.7\" fill=\"#14213D\"/><polygon points=\"268.8,347.0 268.8,310.2 275.0,310.2 275.0,347.0\" fill=\"#FBFCFD\"/><line x1=\"271.9\" y1=\"347.0\" x2=\"235.1\" y2=\"347.0\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 235.1 347.0 A 36.8 36.8 0 0 1 271.9 310.2\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"144.6,422.9 144.6,386.1 150.8,386.1 150.8,422.9\" fill=\"#FBFCFD\"/><line x1=\"147.7\" y1=\"422.9\" x2=\"110.9\" y2=\"422.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 110.9 422.9 A 36.8 36.8 0 0 1 147.7 386.1\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"170.9,200.6 203.1,200.6 203.1,206.8 170.9,206.8\" fill=\"#FBFCFD\"/><line x1=\"170.9\" y1=\"203.7\" x2=\"170.9\" y2=\"171.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 170.9 171.5 A 32.2 32.2 0 0 1 203.1 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"144.6,296.8 144.6,262.3 150.8,262.3 150.8,296.8\" fill=\"#FBFCFD\"/><line x1=\"147.7\" y1=\"296.8\" x2=\"113.2\" y2=\"296.8\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 113.2 296.8 A 34.5 34.5 0 0 1 147.7 262.3\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"230.7,200.6 267.5,200.6 267.5,206.8 230.7,206.8\" fill=\"#FBFCFD\"/><line x1=\"230.7\" y1=\"203.7\" x2=\"230.7\" y2=\"166.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 230.7 166.9 A 36.8 36.8 0 0 1 267.5 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"187.0,450.9 233.0,450.9 233.0,462.4 187.0,462.4\" fill=\"#FBFCFD\"/><line x1=\"187.0\" y1=\"456.7\" x2=\"187.0\" y2=\"410.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 187.0 410.7 A 46.0 46.0 0 0 1 233.0 456.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"275.8,450.9 389.9,450.9 389.9,462.4 275.8,462.4\" fill=\"#FBFCFD\"/><line x1=\"275.8\" y1=\"456.7\" x2=\"275.8\" y2=\"342.6\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 275.8 342.6 A 114.1 114.1 0 0 1 389.9 456.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"89.0,383.8 89.0,425.2 77.5,425.2 77.5,383.8\" fill=\"#FBFCFD\"/><line x1=\"81.5\" y1=\"383.8\" x2=\"81.5\" y2=\"425.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"85.1\" y1=\"383.8\" x2=\"85.1\" y2=\"425.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"151.1,450.9 182.0,450.9 182.0,462.4 151.1,462.4\" fill=\"#FBFCFD\"/><line x1=\"151.1\" y1=\"458.5\" x2=\"182.0\" y2=\"458.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"151.1\" y1=\"454.9\" x2=\"182.0\" y2=\"454.9\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"89.0,265.6 89.0,293.2 77.5,293.2 77.5,265.6\" fill=\"#FBFCFD\"/><line x1=\"81.5\" y1=\"265.6\" x2=\"81.5\" y2=\"293.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"85.1\" y1=\"265.6\" x2=\"85.1\" y2=\"293.2\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"176.9,99.0 135.5,99.0 135.5,87.5 176.9,87.5\" fill=\"#FBFCFD\"/><line x1=\"176.9\" y1=\"91.5\" x2=\"135.5\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"176.9\" y1=\"95.1\" x2=\"135.5\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"330.5,99.0 289.1,99.0 289.1,87.5 330.5,87.5\" fill=\"#FBFCFD\"/><line x1=\"330.5\" y1=\"91.5\" x2=\"289.1\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"330.5\" y1=\"95.1\" x2=\"289.1\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"115.5\" y=\"400.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.7\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Pooja Room</text><text x=\"115.5\" y=\"415.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">2.5 sq m</text><text x=\"115.5\" y=\"426.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 2.03 m</text><text x=\"209.8\" y=\"324.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Living Room</text><text x=\"209.8\" y=\"339.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">14.2 sq m</text><text x=\"209.8\" y=\"353.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.64 x 5.38 m</text><text x=\"334.0\" y=\"324.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Parking</text><text x=\"334.0\" y=\"339.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">13.5 sq m</text><text x=\"334.0\" y=\"353.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.53 x 5.33 m</text><text x=\"115.5\" y=\"273.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Ground Toilet</text><text x=\"115.5\" y=\"288.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">3.9 sq m</text><text x=\"115.5\" y=\"300.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 3.19 m</text><text x=\"311.0\" y=\"142.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Kitchen</text><text x=\"311.0\" y=\"157.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">8.1 sq m</text><text x=\"311.0\" y=\"172.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.53 x 2.29 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"496.0\" x2=\"401.4\" y2=\"496.0\"/><line x1=\"75.9\" y1=\"488.8\" x2=\"80.1\" y2=\"503.1\"/><line x1=\"399.3\" y1=\"488.8\" x2=\"403.5\" y2=\"503.1\"/></g><text x=\"239.7\" y=\"490.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 496.0)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"462.0\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"464.1\" x2=\"51.2\" y2=\"459.9\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"269.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 275.0)\">8.13 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">GF plan, floor level +0.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"545\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"575\" x2=\"549\" y2=\"575\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"606\" x2=\"549\" y2=\"606\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"575\" x2=\"322\" y2=\"606\" stroke=\"#14213D\"/><text x=\"165\" y=\"566\" font-size=\"15\" font-weight=\"600\">Plan 2, short passage</text><text x=\"165\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"600\" font-size=\"12\">GF floor plan</text><text x=\"330\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"600\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"624\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"616\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"624\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "Pooja Room",
+        "type": "pooja",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 2028,
+        "clear_area_m2": 2.49
+       },
+       {
+        "name": "Living Room",
+        "type": "living",
+        "clear_w_mm": 2585,
+        "clear_d_mm": 5328,
+        "clear_area_m2": 13.77
+       },
+       {
+        "name": "Parking",
+        "type": "parking",
+        "clear_w_mm": 2528,
+        "clear_d_mm": 5328,
+        "clear_area_m2": 13.47
+       },
+       {
+        "name": "Ground Toilet",
+        "type": "toilet",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 3185,
+        "clear_area_m2": 3.91
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       },
+       {
+        "name": "Kitchen",
+        "type": "kitchen",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 7.86
+       }
+      ]
+     },
+     {
+      "level": 1,
+      "label": "First floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 647\" width=\"559\" height=\"647\" role=\"img\" aria-label=\"F1 floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,456.7 225.9,456.7 225.9,332.5 83.3,332.5\" fill=\"#FBFCFD\"/><polygon points=\"225.9,456.7 396.1,456.7 396.1,286.5 225.9,286.5\" fill=\"#FBFCFD\"/><polygon points=\"83.3,332.5 147.7,332.5 147.7,203.7 83.3,203.7\" fill=\"#E4EEF3\"/><polygon points=\"147.7,332.5 225.9,332.5 225.9,203.7 147.7,203.7\" fill=\"#EEF1F4\"/><polygon points=\"225.9,286.5 396.1,286.5 396.1,93.3 225.9,93.3\" fill=\"#FBFCFD\"/><polygon points=\"78.0,451.4 401.4,451.4 401.4,462.0 78.0,462.0\" fill=\"#14213D\"/><polygon points=\"390.8,462.0 390.8,88.0 401.4,88.0 401.4,462.0\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,462.0 78.0,462.0 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"223.2,456.7 223.2,332.5 228.5,332.5 228.5,456.7\" fill=\"#14213D\"/><polygon points=\"83.3,329.8 147.7,329.8 147.7,335.1 83.3,335.1\" fill=\"#14213D\"/><polygon points=\"147.7,329.8 225.9,329.8 225.9,335.1 147.7,335.1\" fill=\"#14213D\"/><polygon points=\"223.2,332.5 223.2,286.5 228.5,286.5 228.5,332.5\" fill=\"#14213D\"/><polygon points=\"225.9,283.8 396.1,283.8 396.1,289.1 225.9,289.1\" fill=\"#14213D\"/><polygon points=\"145.0,332.5 145.0,203.7 150.3,203.7 150.3,332.5\" fill=\"#14213D\"/><polygon points=\"83.3,201.0 147.7,201.0 147.7,206.3 83.3,206.3\" fill=\"#14213D\"/><polygon points=\"223.2,286.5 223.2,203.7 228.5,203.7 228.5,286.5\" fill=\"#14213D\"/><polygon points=\"147.7,201.0 225.9,201.0 225.9,206.3 147.7,206.3\" fill=\"#14213D\"/><polygon points=\"223.2,203.7 223.2,93.3 228.5,93.3 228.5,203.7\" fill=\"#14213D\"/><polygon points=\"222.8,263.3 222.8,226.5 229.0,226.5 229.0,263.3\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"263.3\" x2=\"189.1\" y2=\"263.3\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 189.1 263.3 A 36.8 36.8 0 0 1 225.9 226.5\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"222.8,165.7 222.8,133.5 229.0,133.5 229.0,165.7\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"165.7\" x2=\"193.7\" y2=\"165.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 193.7 165.7 A 32.2 32.2 0 0 1 225.9 133.5\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"222.8,327.7 222.8,290.9 229.0,290.9 229.0,327.7\" fill=\"#FBFCFD\"/><line x1=\"225.9\" y1=\"327.7\" x2=\"189.1\" y2=\"327.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 189.1 327.7 A 36.8 36.8 0 0 1 225.9 290.9\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"168.6,329.4 205.4,329.4 205.4,335.6 168.6,335.6\" fill=\"#FBFCFD\"/><line x1=\"168.6\" y1=\"332.5\" x2=\"168.6\" y2=\"295.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 168.6 295.7 A 36.8 36.8 0 0 1 205.4 332.5\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"144.6,285.3 144.6,250.8 150.8,250.8 150.8,285.3\" fill=\"#FBFCFD\"/><line x1=\"147.7\" y1=\"285.3\" x2=\"113.2\" y2=\"285.3\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 113.2 285.3 A 34.5 34.5 0 0 1 147.7 250.8\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"282.2,450.9 337.4,450.9 337.4,462.4 282.2,462.4\" fill=\"#FBFCFD\"/><line x1=\"282.2\" y1=\"458.5\" x2=\"337.4\" y2=\"458.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"282.2\" y1=\"454.9\" x2=\"337.4\" y2=\"454.9\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"89.0,254.1 89.0,281.7 77.5,281.7 77.5,254.1\" fill=\"#FBFCFD\"/><line x1=\"81.5\" y1=\"254.1\" x2=\"81.5\" y2=\"281.7\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"85.1\" y1=\"254.1\" x2=\"85.1\" y2=\"281.7\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"390.3,220.9 390.3,161.1 401.8,161.1 401.8,220.9\" fill=\"#FBFCFD\"/><line x1=\"397.9\" y1=\"220.9\" x2=\"397.9\" y2=\"161.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"394.2\" y1=\"220.9\" x2=\"394.2\" y2=\"161.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"176.9,99.0 135.5,99.0 135.5,87.5 176.9,87.5\" fill=\"#FBFCFD\"/><line x1=\"176.9\" y1=\"91.5\" x2=\"135.5\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"176.9\" y1=\"95.1\" x2=\"135.5\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"154.6\" y=\"388.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Open Terrace</text><text x=\"154.6\" y=\"403.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">7.6 sq m</text><text x=\"154.6\" y=\"418.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.93 x 2.58 m</text><text x=\"311.0\" y=\"365.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Second Bedroom</text><text x=\"311.0\" y=\"380.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">12.6 sq m</text><text x=\"311.0\" y=\"395.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.58 x 3.53 m</text><text x=\"115.5\" y=\"262.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Toilet</text><text x=\"115.5\" y=\"277.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">3.3 sq m</text><text x=\"115.5\" y=\"288.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 2.69 m</text><text x=\"186.8\" y=\"298.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Passage</text><text x=\"186.8\" y=\"313.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">4.4 sq m</text><text x=\"186.8\" y=\"325.4\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.64 x 2.69 m</text><text x=\"311.0\" y=\"183.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Master Bedroom</text><text x=\"311.0\" y=\"198.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">14.4 sq m</text><text x=\"311.0\" y=\"213.4\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.58 x 4.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"496.0\" x2=\"401.4\" y2=\"496.0\"/><line x1=\"75.9\" y1=\"488.8\" x2=\"80.1\" y2=\"503.1\"/><line x1=\"399.3\" y1=\"488.8\" x2=\"403.5\" y2=\"503.1\"/></g><text x=\"239.7\" y=\"490.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 496.0)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"462.0\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"464.1\" x2=\"51.2\" y2=\"459.9\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"269.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 275.0)\">8.13 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">F1 plan, floor level +3.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"545\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"575\" x2=\"549\" y2=\"575\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"606\" x2=\"549\" y2=\"606\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"575\" x2=\"322\" y2=\"606\" stroke=\"#14213D\"/><text x=\"165\" y=\"566\" font-size=\"15\" font-weight=\"600\">Plan 2, short passage</text><text x=\"165\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"600\" font-size=\"12\">F1 floor plan</text><text x=\"330\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"600\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"624\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"616\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"624\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "Open Terrace",
+        "type": "terrace",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2528,
+        "clear_area_m2": 7.4
+       },
+       {
+        "name": "Second Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 3528,
+        "clear_area_m2": 12.44
+       },
+       {
+        "name": "First Floor Toilet",
+        "type": "toilet",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 2685,
+        "clear_area_m2": 3.3
+       },
+       {
+        "name": "First Floor Passage",
+        "type": "passage",
+        "clear_w_mm": 1585,
+        "clear_d_mm": 2685,
+        "clear_area_m2": 4.26
+       },
+       {
+        "name": "Master Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 4028,
+        "clear_area_m2": 14.21
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       }
+      ]
+     }
+    ],
+    "facts": [
+     "Passage 10% of the floor",
+     "Every bedroom has an outside window",
+     "The main door opens into the living room",
+     "The upstairs toilet sits over the one below",
+     "Second Bedroom is reached through another room"
+    ],
+    "checks": {
+     "count": 15,
+     "failures": 0,
+     "list": [
+      {
+       "id": "wall_convention",
+       "label": "Walls drawn at the thickness asked for",
+       "pass": true,
+       "detail": "plan drawn on wall centre lines with 230 mm outside and 115 mm inside walls, as the brief asks"
+      },
+      {
+       "id": "rooms_present",
+       "label": "Every room asked for is there",
+       "pass": true,
+       "detail": "all requested rooms present"
+      },
+      {
+       "id": "no_overlap",
+       "label": "No rooms overlap",
+       "pass": true,
+       "detail": "no rooms overlap"
+      },
+      {
+       "id": "no_gap",
+       "label": "Rooms fill the floor",
+       "pass": true,
+       "detail": "rooms fill the footprint on every floor"
+      },
+      {
+       "id": "inside_buildable",
+       "label": "Building stays inside the setbacks",
+       "pass": true,
+       "detail": "outer wall faces 7.03 x 8.13 m at (1.00, 1.50) inside plot 9.14 x 15.24 m minus setbacks (Rule 5 Table III, 100-200 m2 up to 10 m)"
+      },
+      {
+       "id": "reachable",
+       "label": "Every room can be reached from the main door",
+       "pass": true,
+       "detail": "every room reached from the main door"
+      },
+      {
+       "id": "doors_on_walls",
+       "label": "Every door sits on a shared wall",
+       "pass": true,
+       "detail": "every door sits on a wall its rooms share"
+      },
+      {
+       "id": "toilet_door",
+       "label": "No toilet opens into the kitchen or dining room",
+       "pass": true,
+       "detail": "no toilet opens into a kitchen or dining room"
+      },
+      {
+       "id": "outside_wall",
+       "label": "Living rooms, kitchen and toilets touch an outside wall",
+       "pass": true,
+       "detail": "habitable rooms, kitchen and toilets touch an outside wall for at least 0.9 m"
+      },
+      {
+       "id": "min_sizes",
+       "label": "Rooms at or above the minimum sizes listed",
+       "pass": true,
+       "detail": "all rooms at or above the national minimums listed, measured clear of the walls"
+      },
+      {
+       "id": "stair",
+       "label": "Stair risers and treads in range",
+       "pass": true,
+       "detail": "dog-leg, 16 risers of 188 mm, 7 treads of 250 mm per flight, flights 1.00 m wide: needs 2.00 x 2.75 m"
+      },
+      {
+       "id": "toilets_stacked",
+       "label": "Upper toilets sit over lower toilets",
+       "pass": true,
+       "detail": "every upper toilet sits over a ground floor toilet (at least 1 m2), none over the pooja room"
+      },
+      {
+       "id": "parking_road_side",
+       "label": "Parking on the road side",
+       "pass": true,
+       "detail": "parking touches the road side"
+      },
+      {
+       "id": "no_sliver",
+       "label": "No long thin rooms",
+       "pass": true,
+       "detail": "no room longer than 2.5 times its width (passages at least 1.0 m wide clear)"
+      },
+      {
+       "id": "openings_fit",
+       "label": "Every door and window fits its wall",
+       "pass": true,
+       "detail": "every door and window fits its wall, clear of the crossing walls, and none overlap"
+      }
+     ]
+    },
+    "relaxed": false,
+    "solver_seconds": 3.5,
+    "footprint_m": [
+     6.8,
+     7.9
+    ],
+    "built_up_m2": 107.4
+   },
+   {
+    "id": "p3",
+    "title": "Plan 3, kitchen at the back",
+    "floors": [
+     {
+      "level": 0,
+      "label": "Ground floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 647\" width=\"559\" height=\"647\" role=\"img\" aria-label=\"GF floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,456.7 207.5,456.7 207.5,203.7 83.3,203.7\" fill=\"#FBFCFD\"/><polygon points=\"207.5,456.7 331.7,456.7 331.7,203.7 207.5,203.7\" fill=\"#FBFCFD\"/><polygon points=\"331.7,456.7 396.1,456.7 396.1,304.9 331.7,304.9\" fill=\"#E4EEF3\"/><polygon points=\"331.7,304.9 396.1,304.9 396.1,203.7 331.7,203.7\" fill=\"#FBFCFD\"/><polygon points=\"83.3,203.7 253.5,203.7 253.5,93.3 83.3,93.3\" fill=\"#E8F3EE\"/><g stroke=\"#14213D\" stroke-width=\"1\" fill=\"none\"><rect x=\"253.5\" y=\"93.3\" width=\"142.6\" height=\"110.4\"/><line x1=\"253.5\" y1=\"203.7\" x2=\"322.5\" y2=\"203.7\"/><line x1=\"327.1\" y1=\"203.7\" x2=\"396.1\" y2=\"203.7\"/><line x1=\"253.5\" y1=\"193.8\" x2=\"322.5\" y2=\"193.8\"/><line x1=\"327.1\" y1=\"193.8\" x2=\"396.1\" y2=\"193.8\"/><line x1=\"253.5\" y1=\"184.0\" x2=\"322.5\" y2=\"184.0\"/><line x1=\"327.1\" y1=\"184.0\" x2=\"396.1\" y2=\"184.0\"/><line x1=\"253.5\" y1=\"174.1\" x2=\"322.5\" y2=\"174.1\"/><line x1=\"327.1\" y1=\"174.1\" x2=\"396.1\" y2=\"174.1\"/><line x1=\"253.5\" y1=\"164.3\" x2=\"322.5\" y2=\"164.3\"/><line x1=\"327.1\" y1=\"164.3\" x2=\"396.1\" y2=\"164.3\"/><line x1=\"253.5\" y1=\"154.4\" x2=\"322.5\" y2=\"154.4\"/><line x1=\"327.1\" y1=\"154.4\" x2=\"396.1\" y2=\"154.4\"/><line x1=\"253.5\" y1=\"144.5\" x2=\"322.5\" y2=\"144.5\"/><line x1=\"327.1\" y1=\"144.5\" x2=\"396.1\" y2=\"144.5\"/><line x1=\"253.5\" y1=\"134.7\" x2=\"322.5\" y2=\"134.7\"/><line x1=\"327.1\" y1=\"134.7\" x2=\"396.1\" y2=\"134.7\"/><line x1=\"288.0\" y1=\"199.1\" x2=\"288.0\" y2=\"134.7\" stroke=\"#0B5D4B\" stroke-width=\"1.4\"/></g><text x=\"288.0\" y=\"213.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11\" fill=\"#0B5D4B\" text-anchor=\"middle\">up</text><polygon points=\"78.0,451.4 401.4,451.4 401.4,462.0 78.0,462.0\" fill=\"#14213D\"/><polygon points=\"390.8,462.0 390.8,88.0 401.4,88.0 401.4,462.0\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,462.0 78.0,462.0 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"204.8,456.7 204.8,203.7 210.1,203.7 210.1,456.7\" fill=\"#14213D\"/><polygon points=\"83.3,201.0 207.5,201.0 207.5,206.3 83.3,206.3\" fill=\"#14213D\"/><polygon points=\"329.0,456.7 329.0,304.9 334.3,304.9 334.3,456.7\" fill=\"#14213D\"/><polygon points=\"329.0,304.9 329.0,203.7 334.3,203.7 334.3,304.9\" fill=\"#14213D\"/><polygon points=\"207.5,201.0 253.5,201.0 253.5,206.3 207.5,206.3\" fill=\"#14213D\"/><polygon points=\"253.5,201.0 331.7,201.0 331.7,206.3 253.5,206.3\" fill=\"#14213D\"/><polygon points=\"331.7,302.2 396.1,302.2 396.1,307.5 331.7,307.5\" fill=\"#14213D\"/><polygon points=\"331.7,201.0 396.1,201.0 396.1,206.3 331.7,206.3\" fill=\"#14213D\"/><polygon points=\"250.8,203.7 250.8,93.3 256.1,93.3 256.1,203.7\" fill=\"#14213D\"/><polygon points=\"204.4,347.0 204.4,310.2 210.6,310.2 210.6,347.0\" fill=\"#FBFCFD\"/><line x1=\"207.5\" y1=\"347.0\" x2=\"170.7\" y2=\"347.0\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 170.7 347.0 A 36.8 36.8 0 0 1 207.5 310.2\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"328.6,272.5 328.6,235.7 334.8,235.7 334.8,272.5\" fill=\"#FBFCFD\"/><line x1=\"331.7\" y1=\"272.5\" x2=\"294.9\" y2=\"272.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 294.9 272.5 A 36.8 36.8 0 0 1 331.7 235.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"276.7,200.6 308.9,200.6 308.9,206.8 276.7,206.8\" fill=\"#FBFCFD\"/><line x1=\"276.7\" y1=\"203.7\" x2=\"276.7\" y2=\"171.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 276.7 171.5 A 32.2 32.2 0 0 1 308.9 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"328.6,396.7 328.6,362.2 334.8,362.2 334.8,396.7\" fill=\"#FBFCFD\"/><line x1=\"331.7\" y1=\"396.7\" x2=\"297.2\" y2=\"396.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 297.2 396.7 A 34.5 34.5 0 0 1 331.7 362.2\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"212.3,200.6 249.1,200.6 249.1,206.8 212.3,206.8\" fill=\"#FBFCFD\"/><line x1=\"212.3\" y1=\"203.7\" x2=\"212.3\" y2=\"166.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 212.3 166.9 A 36.8 36.8 0 0 1 249.1 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"246.8,450.9 292.8,450.9 292.8,462.4 246.8,462.4\" fill=\"#FBFCFD\"/><line x1=\"246.8\" y1=\"456.7\" x2=\"246.8\" y2=\"410.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 246.8 410.7 A 46.0 46.0 0 0 1 292.8 456.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"90.0,450.9 204.0,450.9 204.0,462.4 90.0,462.4\" fill=\"#FBFCFD\"/><line x1=\"90.0\" y1=\"456.7\" x2=\"90.0\" y2=\"342.6\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 90.0 342.6 A 114.1 114.1 0 0 1 204.0 456.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"210.9,450.9 241.8,450.9 241.8,462.4 210.9,462.4\" fill=\"#FBFCFD\"/><line x1=\"210.9\" y1=\"458.5\" x2=\"241.8\" y2=\"458.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"210.9\" y1=\"454.9\" x2=\"241.8\" y2=\"454.9\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"390.3,393.0 390.3,365.4 401.8,365.4 401.8,393.0\" fill=\"#FBFCFD\"/><line x1=\"397.9\" y1=\"393.0\" x2=\"397.9\" y2=\"365.4\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"394.2\" y1=\"393.0\" x2=\"394.2\" y2=\"365.4\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"390.3,274.8 390.3,233.4 401.8,233.4 401.8,274.8\" fill=\"#FBFCFD\"/><line x1=\"397.9\" y1=\"274.8\" x2=\"397.9\" y2=\"233.4\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"394.2\" y1=\"274.8\" x2=\"394.2\" y2=\"233.4\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"190.7,99.0 149.3,99.0 149.3,87.5 190.7,87.5\" fill=\"#FBFCFD\"/><line x1=\"190.7\" y1=\"91.5\" x2=\"149.3\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"190.7\" y1=\"95.1\" x2=\"149.3\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"344.3,99.0 302.9,99.0 302.9,87.5 344.3,87.5\" fill=\"#FBFCFD\"/><line x1=\"344.3\" y1=\"91.5\" x2=\"302.9\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"344.3\" y1=\"95.1\" x2=\"302.9\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"145.4\" y=\"324.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Parking</text><text x=\"145.4\" y=\"339.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">13.5 sq m</text><text x=\"145.4\" y=\"353.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.53 x 5.33 m</text><text x=\"269.6\" y=\"324.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Living Room</text><text x=\"269.6\" y=\"339.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">14.2 sq m</text><text x=\"269.6\" y=\"353.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.64 x 5.38 m</text><text x=\"363.9\" y=\"374.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Ground Toilet</text><text x=\"363.9\" y=\"389.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">3.8 sq m</text><text x=\"363.9\" y=\"401.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 3.13 m</text><text x=\"363.9\" y=\"248.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.7\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Pooja Room</text><text x=\"363.9\" y=\"263.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">2.6 sq m</text><text x=\"363.9\" y=\"274.8\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.23 x 2.08 m</text><text x=\"168.4\" y=\"142.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Kitchen</text><text x=\"168.4\" y=\"157.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">8.1 sq m</text><text x=\"168.4\" y=\"172.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.53 x 2.29 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"496.0\" x2=\"401.4\" y2=\"496.0\"/><line x1=\"75.9\" y1=\"488.8\" x2=\"80.1\" y2=\"503.1\"/><line x1=\"399.3\" y1=\"488.8\" x2=\"403.5\" y2=\"503.1\"/></g><text x=\"239.7\" y=\"490.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 496.0)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"462.0\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"464.1\" x2=\"51.2\" y2=\"459.9\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"269.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 275.0)\">8.13 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">GF plan, floor level +0.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"545\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"575\" x2=\"549\" y2=\"575\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"606\" x2=\"549\" y2=\"606\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"575\" x2=\"322\" y2=\"606\" stroke=\"#14213D\"/><text x=\"165\" y=\"566\" font-size=\"15\" font-weight=\"600\">Plan 3, kitchen at the back</text><text x=\"165\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"600\" font-size=\"12\">GF floor plan</text><text x=\"330\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"600\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"624\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"616\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"624\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "Parking",
+        "type": "parking",
+        "clear_w_mm": 2528,
+        "clear_d_mm": 5328,
+        "clear_area_m2": 13.47
+       },
+       {
+        "name": "Living Room",
+        "type": "living",
+        "clear_w_mm": 2585,
+        "clear_d_mm": 5328,
+        "clear_area_m2": 13.77
+       },
+       {
+        "name": "Ground Toilet",
+        "type": "toilet",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 3128,
+        "clear_area_m2": 3.84
+       },
+       {
+        "name": "Pooja Room",
+        "type": "pooja",
+        "clear_w_mm": 1228,
+        "clear_d_mm": 2085,
+        "clear_area_m2": 2.56
+       },
+       {
+        "name": "Kitchen",
+        "type": "kitchen",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 7.86
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       }
+      ]
+     },
+     {
+      "level": 1,
+      "label": "First floor",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 559 647\" width=\"559\" height=\"647\" role=\"img\" aria-label=\"F1 floor plan\"><rect width=\"100%\" height=\"100%\" fill=\"#FBFCFD\"/><polygon points=\"83.3,456.7 189.1,456.7 189.1,245.1 83.3,245.1\" fill=\"#FBFCFD\"/><polygon points=\"189.1,456.7 253.5,456.7 253.5,245.1 189.1,245.1\" fill=\"#EEF1F4\"/><polygon points=\"253.5,456.7 396.1,456.7 396.1,392.3 253.5,392.3\" fill=\"#E4EEF3\"/><polygon points=\"253.5,392.3 396.1,392.3 396.1,203.7 253.5,203.7\" fill=\"#FBFCFD\"/><polygon points=\"83.3,245.1 253.5,245.1 253.5,93.3 83.3,93.3\" fill=\"#FBFCFD\"/><polygon points=\"78.0,451.4 401.4,451.4 401.4,462.0 78.0,462.0\" fill=\"#14213D\"/><polygon points=\"390.8,462.0 390.8,88.0 401.4,88.0 401.4,462.0\" fill=\"#14213D\"/><polygon points=\"401.4,98.6 78.0,98.6 78.0,88.0 401.4,88.0\" fill=\"#14213D\"/><polygon points=\"88.6,88.0 88.6,462.0 78.0,462.0 78.0,88.0\" fill=\"#14213D\"/><polygon points=\"186.4,456.7 186.4,245.1 191.7,245.1 191.7,456.7\" fill=\"#14213D\"/><polygon points=\"83.3,242.4 189.1,242.4 189.1,247.7 83.3,247.7\" fill=\"#14213D\"/><polygon points=\"250.8,456.7 250.8,392.3 256.1,392.3 256.1,456.7\" fill=\"#14213D\"/><polygon points=\"250.8,392.3 250.8,245.1 256.1,245.1 256.1,392.3\" fill=\"#14213D\"/><polygon points=\"189.1,242.4 253.5,242.4 253.5,247.7 189.1,247.7\" fill=\"#14213D\"/><polygon points=\"253.5,389.6 396.1,389.6 396.1,394.9 253.5,394.9\" fill=\"#14213D\"/><polygon points=\"250.8,245.1 250.8,203.7 256.1,203.7 256.1,245.1\" fill=\"#14213D\"/><polygon points=\"253.5,201.0 396.1,201.0 396.1,206.3 253.5,206.3\" fill=\"#14213D\"/><polygon points=\"250.8,203.7 250.8,93.3 256.1,93.3 256.1,203.7\" fill=\"#14213D\"/><polygon points=\"250.4,336.9 250.4,300.1 256.6,300.1 256.6,336.9\" fill=\"#FBFCFD\"/><line x1=\"253.5\" y1=\"336.9\" x2=\"216.7\" y2=\"336.9\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 216.7 336.9 A 36.8 36.8 0 0 1 253.5 300.1\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"307.5,200.6 339.7,200.6 339.7,206.8 307.5,206.8\" fill=\"#FBFCFD\"/><line x1=\"307.5\" y1=\"203.7\" x2=\"307.5\" y2=\"171.5\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 307.5 171.5 A 32.2 32.2 0 0 1 339.7 203.7\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"203.1,242.0 239.9,242.0 239.9,248.2 203.1,248.2\" fill=\"#FBFCFD\"/><line x1=\"203.1\" y1=\"245.1\" x2=\"203.1\" y2=\"208.3\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 203.1 208.3 A 36.8 36.8 0 0 1 239.9 245.1\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"186.0,367.7 186.0,330.9 192.2,330.9 192.2,367.7\" fill=\"#FBFCFD\"/><line x1=\"189.1\" y1=\"367.7\" x2=\"152.3\" y2=\"367.7\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 152.3 367.7 A 36.8 36.8 0 0 1 189.1 330.9\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"250.4,440.4 250.4,405.9 256.6,405.9 256.6,440.4\" fill=\"#FBFCFD\"/><line x1=\"253.5\" y1=\"440.4\" x2=\"219.0\" y2=\"440.4\" stroke=\"#14213D\" stroke-width=\"1.6\"/><path d=\"M 219.0 440.4 A 34.5 34.5 0 0 1 253.5 405.9\" stroke=\"#566078\" stroke-width=\"0.8\" fill=\"none\" stroke-dasharray=\"3 3\"/><polygon points=\"309.8,450.9 337.4,450.9 337.4,462.4 309.8,462.4\" fill=\"#FBFCFD\"/><line x1=\"309.8\" y1=\"458.5\" x2=\"337.4\" y2=\"458.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"309.8\" y1=\"454.9\" x2=\"337.4\" y2=\"454.9\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"390.3,323.1 390.3,272.5 401.8,272.5 401.8,323.1\" fill=\"#FBFCFD\"/><line x1=\"397.9\" y1=\"323.1\" x2=\"397.9\" y2=\"272.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"394.2\" y1=\"323.1\" x2=\"394.2\" y2=\"272.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"195.3,99.0 144.7,99.0 144.7,87.5 195.3,87.5\" fill=\"#FBFCFD\"/><line x1=\"195.3\" y1=\"91.5\" x2=\"144.7\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"195.3\" y1=\"95.1\" x2=\"144.7\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><polygon points=\"344.3,99.0 302.9,99.0 302.9,87.5 344.3,87.5\" fill=\"#FBFCFD\"/><line x1=\"344.3\" y1=\"91.5\" x2=\"302.9\" y2=\"91.5\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><line x1=\"344.3\" y1=\"95.1\" x2=\"302.9\" y2=\"95.1\" stroke=\"#0B5D4B\" stroke-width=\"1.2\"/><text x=\"136.2\" y=\"344.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Open Terrace</text><text x=\"136.2\" y=\"359.9\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"10.5\" fill=\"#566078\" text-anchor=\"middle\">9.4 sq m</text><text x=\"136.2\" y=\"373.3\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"10.5\" fill=\"#566078\" text-anchor=\"middle\">2.13 x 4.43 m</text><text x=\"221.3\" y=\"423.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"9.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Passage</text><text x=\"221.3\" y=\"438.1\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">5.9 sq m</text><text x=\"221.3\" y=\"449.6\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"8.5\" fill=\"#566078\" text-anchor=\"middle\">1.34 x 4.43 m</text><text x=\"324.8\" y=\"418.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12.9\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">First Floor Toilet</text><text x=\"324.8\" y=\"433.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.6 sq m</text><text x=\"324.8\" y=\"448.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.93 x 1.23 m</text><text x=\"324.8\" y=\"292.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Master Bedroom</text><text x=\"324.8\" y=\"307.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">11.9 sq m</text><text x=\"324.8\" y=\"321.5\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">2.98 x 3.98 m</text><text x=\"168.4\" y=\"163.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"14.0\" font-weight=\"600\" fill=\"#14213D\" text-anchor=\"middle\">Second Bedroom</text><text x=\"168.4\" y=\"178.2\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">11.4 sq m</text><text x=\"168.4\" y=\"192.7\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"11.5\" fill=\"#566078\" text-anchor=\"middle\">3.58 x 3.19 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"78.0\" y1=\"496.0\" x2=\"401.4\" y2=\"496.0\"/><line x1=\"75.9\" y1=\"488.8\" x2=\"80.1\" y2=\"503.1\"/><line x1=\"399.3\" y1=\"488.8\" x2=\"403.5\" y2=\"503.1\"/></g><text x=\"239.7\" y=\"490.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(0.0 239.7 496.0)\">7.03 m</text><g stroke=\"#566078\" stroke-width=\"1\" fill=\"none\"><line x1=\"44.0\" y1=\"462.0\" x2=\"44.0\" y2=\"88.0\"/><line x1=\"36.8\" y1=\"464.1\" x2=\"51.2\" y2=\"459.9\"/><line x1=\"36.8\" y1=\"90.1\" x2=\"51.2\" y2=\"85.9\"/></g><text x=\"44.0\" y=\"269.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" stroke=\"#FBFCFD\" stroke-width=\"3.5\" paint-order=\"stroke\" stroke-linejoin=\"round\" font-size=\"12\" fill=\"#14213D\" text-anchor=\"middle\" transform=\"rotate(-90.0 44.0 275.0)\">8.13 m</text><text x=\"24.0\" y=\"26.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"13\" fill=\"#14213D\">F1 plan, floor level +3.45 m. Front of the building is at the bottom.</text><text x=\"24.0\" y=\"44.0\" font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" font-size=\"11.5\" fill=\"#566078\">Room sizes are clear sizes, inside the walls.</text><g font-family=\"Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif\" fill=\"#14213D\"><rect x=\"157\" y=\"545\" width=\"392\" height=\"92\" fill=\"#FBFCFD\" stroke=\"#14213D\" stroke-width=\"1.2\"/><line x1=\"157\" y1=\"575\" x2=\"549\" y2=\"575\" stroke=\"#14213D\"/><line x1=\"157\" y1=\"606\" x2=\"549\" y2=\"606\" stroke=\"#14213D\"/><line x1=\"322\" y1=\"575\" x2=\"322\" y2=\"606\" stroke=\"#14213D\"/><text x=\"165\" y=\"566\" font-size=\"15\" font-weight=\"600\">Plan 3, kitchen at the back</text><text x=\"165\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DRAWING</text><text x=\"165\" y=\"600\" font-size=\"12\">F1 floor plan</text><text x=\"330\" y=\"586\" font-size=\"9.5\" fill=\"#566078\">DATE, UNITS</text><text x=\"330\" y=\"600\" font-size=\"12\">14 Dec 2026, metres</text><text x=\"165\" y=\"624\" font-size=\"11\">Concept, not for construction</text><rect x=\"365\" y=\"616\" width=\"8\" height=\"8\" fill=\"#0B5D4B\"/><text x=\"541\" y=\"624\" font-size=\"11\" font-weight=\"600\" fill=\"#0A5142\" text-anchor=\"end\">SheetZero, Tenth Day Labs</text></g></svg>",
+      "rooms": [
+       {
+        "name": "Open Terrace",
+        "type": "terrace",
+        "clear_w_mm": 2128,
+        "clear_d_mm": 4428,
+        "clear_area_m2": 9.42
+       },
+       {
+        "name": "First Floor Passage",
+        "type": "passage",
+        "clear_w_mm": 1285,
+        "clear_d_mm": 4428,
+        "clear_area_m2": 5.69
+       },
+       {
+        "name": "First Floor Toilet",
+        "type": "toilet",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 1228,
+        "clear_area_m2": 3.59
+       },
+       {
+        "name": "Master Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 3985,
+        "clear_area_m2": 11.67
+       },
+       {
+        "name": "Second Bedroom",
+        "type": "bedroom",
+        "clear_w_mm": 3528,
+        "clear_d_mm": 3128,
+        "clear_area_m2": 11.03
+       },
+       {
+        "name": "Stair",
+        "type": "stair",
+        "clear_w_mm": 2928,
+        "clear_d_mm": 2228,
+        "clear_area_m2": 6.52
+       }
+      ]
+     }
+    ],
+    "facts": [
+     "Passage 14% of the floor",
+     "Every bedroom has an outside window",
+     "The main door opens into the living room",
+     "The upstairs toilet sits over the one below",
+     "Second Bedroom is reached through another room"
+    ],
+    "checks": {
+     "count": 15,
+     "failures": 0,
+     "list": [
+      {
+       "id": "wall_convention",
+       "label": "Walls drawn at the thickness asked for",
+       "pass": true,
+       "detail": "plan drawn on wall centre lines with 230 mm outside and 115 mm inside walls, as the brief asks"
+      },
+      {
+       "id": "rooms_present",
+       "label": "Every room asked for is there",
+       "pass": true,
+       "detail": "all requested rooms present"
+      },
+      {
+       "id": "no_overlap",
+       "label": "No rooms overlap",
+       "pass": true,
+       "detail": "no rooms overlap"
+      },
+      {
+       "id": "no_gap",
+       "label": "Rooms fill the floor",
+       "pass": true,
+       "detail": "rooms fill the footprint on every floor"
+      },
+      {
+       "id": "inside_buildable",
+       "label": "Building stays inside the setbacks",
+       "pass": true,
+       "detail": "outer wall faces 7.03 x 8.13 m at (1.00, 1.50) inside plot 9.14 x 15.24 m minus setbacks (Rule 5 Table III, 100-200 m2 up to 10 m)"
+      },
+      {
+       "id": "reachable",
+       "label": "Every room can be reached from the main door",
+       "pass": true,
+       "detail": "every room reached from the main door"
+      },
+      {
+       "id": "doors_on_walls",
+       "label": "Every door sits on a shared wall",
+       "pass": true,
+       "detail": "every door sits on a wall its rooms share"
+      },
+      {
+       "id": "toilet_door",
+       "label": "No toilet opens into the kitchen or dining room",
+       "pass": true,
+       "detail": "no toilet opens into a kitchen or dining room"
+      },
+      {
+       "id": "outside_wall",
+       "label": "Living rooms, kitchen and toilets touch an outside wall",
+       "pass": true,
+       "detail": "habitable rooms, kitchen and toilets touch an outside wall for at least 0.9 m"
+      },
+      {
+       "id": "min_sizes",
+       "label": "Rooms at or above the minimum sizes listed",
+       "pass": true,
+       "detail": "all rooms at or above the national minimums listed, measured clear of the walls"
+      },
+      {
+       "id": "stair",
+       "label": "Stair risers and treads in range",
+       "pass": true,
+       "detail": "dog-leg, 16 risers of 188 mm, 7 treads of 250 mm per flight, flights 1.00 m wide: needs 2.00 x 2.75 m"
+      },
+      {
+       "id": "toilets_stacked",
+       "label": "Upper toilets sit over lower toilets",
+       "pass": true,
+       "detail": "every upper toilet sits over a ground floor toilet (at least 1 m2), none over the pooja room"
+      },
+      {
+       "id": "parking_road_side",
+       "label": "Parking on the road side",
+       "pass": true,
+       "detail": "parking touches the road side"
+      },
+      {
+       "id": "no_sliver",
+       "label": "No long thin rooms",
+       "pass": true,
+       "detail": "no room longer than 2.5 times its width (passages at least 1.0 m wide clear)"
+      },
+      {
+       "id": "openings_fit",
+       "label": "Every door and window fits its wall",
+       "pass": true,
+       "detail": "every door and window fits its wall, clear of the crossing walls, and none overlap"
+      }
+     ]
+    },
+    "relaxed": false,
+    "solver_seconds": 5.3,
+    "footprint_m": [
+     6.8,
+     7.9
+    ],
+    "built_up_m2": 107.4
+   }
+  ],
+  "reasons": [],
+  "ways_out": [],
+  "brief": {
+   "plot": {
+    "width": 30,
+    "depth": 50,
+    "unit": "ft"
+   },
+   "facing": "S",
+   "road_width": {
+    "value": 18,
+    "unit": "m"
+   },
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national",
+   "walls": {
+    "outer": 230,
+    "inner": 115,
+    "unit": "mm"
+   },
+   "notes": ""
+  },
+  "room_list": "ai",
+  "model": "google/gemini-3.5-flash-lite",
+  "usd": 0.0037,
+  "seconds": 0,
+  "calls": 1,
+  "times": [
+   0.1,
+   0.3,
+   3.2,
+   13.7,
+   0.9,
+   1.2
+  ]
+ },
+ "refused": {
+  "status": "refused",
+  "plans": [],
+  "reasons": [
+   "The rooms asked for need at least 55.3 m\u00b2 at their smallest sizes.",
+   "After the setbacks and outside walls, one floor of this plot holds 41.6 m\u00b2."
+  ],
+  "ways_out": [
+   {
+    "label": "Add a floor",
+    "change": {
+     "floors": 2,
+     "stair": "inside"
+    }
+   },
+   {
+    "label": "Drop the sitout",
+    "change": {
+     "rooms": [
+      {
+       "type": "parking",
+       "cars": 1
+      },
+      {
+       "type": "pooja"
+      }
+     ]
+    }
+   },
+   {
+    "label": "Use my own setbacks",
+    "change": {
+     "rules": {
+      "pack": "custom",
+      "setbacks": {
+       "front": 1,
+       "rear": 0.5,
+       "left": 0.5,
+       "right": 0.5,
+       "unit": "m"
+      }
+     }
+    }
+   },
+   {
+    "label": "Switch minimum sizes off",
+    "change": {
+     "min_sizes": "off"
+    }
+   }
+  ],
+  "brief": null,
+  "room_list": "standard",
+  "model": null,
+  "usd": 0,
+  "seconds": 0,
+  "calls": 0,
+  "times": [
+   0.1,
+   0.2
+  ]
+ },
+ "conflict": {
+  "status": "conflict",
+  "plans": [],
+  "reasons": [
+   "The kitchen must share a wall with the living room and with the pooja room, and the stair must too. On a 20 ft wide floor there is not room for all four side by side."
+  ],
+  "ways_out": [
+   {
+    "label": "Drop the pooja room",
+    "change": {
+     "rooms": [
+      {
+       "type": "parking",
+       "cars": 1
+      }
+     ]
+    }
+   },
+   {
+    "label": "Set Vastu to prefer",
+    "change": {
+     "vastu": "prefer"
+    }
+   }
+  ],
+  "brief": null,
+  "room_list": "standard",
+  "model": null,
+  "usd": 0,
+  "seconds": 0,
+  "calls": 0,
+  "times": [
+   0.1,
+   0.3,
+   0.1,
+   4.8
+  ]
+ },
+ "undecided": {
+  "status": "undecided",
+  "plans": [],
+  "reasons": [
+   "No plan was found or ruled out in 60 seconds."
+  ],
+  "ways_out": [
+   {
+    "label": "Try again with relaxed preferences",
+    "change": {
+     "vastu": "none"
+    }
+   }
+  ],
+  "brief": null,
+  "room_list": "standard",
+  "model": null,
+  "usd": 0,
+  "seconds": 0,
+  "calls": 0,
+  "times": [
+   0.1,
+   0.3,
+   0.1,
+   60.0
+  ]
+ }
+}

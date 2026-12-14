@@ -1,0 +1,32 @@
+[
+ {
+  "level": "warn",
+  "code": "bath_width",
+  "msg": "1.08 m clear width is under the 1.2 m guideline for a bathroom.",
+  "where": "Attached Toilet (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "bath_width",
+  "msg": "1.08 m clear width is under the 1.2 m guideline for a bathroom.",
+  "where": "Common Toilet (GF)"
+ },
+ {
+  "level": "error",
+  "code": "setback_left",
+  "msg": "The building crosses the left setback line by 0.12 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_right",
+  "msg": "The building crosses the right setback line by 0.02 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_front",
+  "msg": "The building crosses the front setback line by 0.12 m.",
+  "where": "plot"
+ }
+]

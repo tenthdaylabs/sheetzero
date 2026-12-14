@@ -1,0 +1,14 @@
+[
+ {
+  "level": "warn",
+  "code": "window_area",
+  "msg": "Windows give 1.04 sq m, which is 6% of the floor. Guideline is at least 10.0% (1.74 sq m).",
+  "where": "Living Room (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "window_area",
+  "msg": "Windows give 1.56 sq m, which is 11% of the floor. Guideline is at least 12.5% (1.78 sq m).",
+  "where": "Kitchen (GF)"
+ }
+]

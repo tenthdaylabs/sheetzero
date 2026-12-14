@@ -1,0 +1,164 @@
+{
+  "note": "Working defaults of this experiment. These are choices, not rules from any authority.",
+  "grid_mm": 100,
+  "floor_height_mm": 3000,
+  "plinth_mm": 450,
+  "door_contact_mm": 1000,
+  "window_contact_mm": 900,
+  "door_width_mm": {
+    "main": 1000,
+    "room": 800,
+    "toilet": 750,
+    "stair": 800
+  },
+  "aspect_max": 2.5,
+  "aspect_exempt": [
+    "passage",
+    "stair",
+    "shaft",
+    "parking"
+  ],
+  "passage_min_width_mm": 1000,
+  "parking_aspect_max": 3.0,
+  "small_room_min_width_mm": {
+    "pooja": 1200,
+    "store": 1000,
+    "utility": 1200,
+    "sitout": 1200,
+    "passage": 1000,
+    "dining": 2400,
+    "study": 2100,
+    "office": 2100,
+    "terrace": 1000
+  },
+  "shaft_mm": [
+    600,
+    900
+  ],
+  "stack_overlap_mm": 1000,
+  "stair_landing_extra_mm": 0,
+  "habitable_types": [
+    "bedroom",
+    "living",
+    "study",
+    "office",
+    "guest",
+    "family"
+  ],
+  "needs_outside_wall": [
+    "bedroom",
+    "living",
+    "study",
+    "office",
+    "guest",
+    "family",
+    "kitchen",
+    "toilet"
+  ],
+  "forbidden_door_pairs": [
+    [
+      "toilet",
+      "kitchen"
+    ],
+    [
+      "toilet",
+      "dining"
+    ],
+    [
+      "toilet",
+      "pooja"
+    ],
+    [
+      "toilet",
+      "toilet"
+    ],
+    [
+      "parking",
+      "bedroom"
+    ],
+    [
+      "parking",
+      "toilet"
+    ],
+    [
+      "parking",
+      "kitchen"
+    ],
+    [
+      "parking",
+      "pooja"
+    ],
+    [
+      "kitchen",
+      "bedroom"
+    ],
+    [
+      "toilet",
+      "stair"
+    ]
+  ],
+  "walls_mm": {
+    "outer": 230,
+    "inner": 115,
+    "note": "brick: 230 mm outside, 115 mm partitions (Dream Civil, Brick wall thickness in India); a brief may give its own, e.g. 200/100 mm block"
+  },
+  "entrance_contact_mm": 1400,
+  "convention": "Room rectangles are on wall centre lines. Clear sizes are the rectangle less half a wall on each side (half the outside wall where the side is on the footprint outline, half the inside wall elsewhere). The outer face of the outside walls stays inside the buildable area.",
+  "area_spare_target": 0.15,
+  "area_spare_min": 0.1,
+  "area_spare_note": "Measured 13 Dec on replayed programmes (bench_speed.py --set all): 0% spare 12/29 drawn, 10% 14/29, 15% 14/29, 20% 14/29. The prompt asks for the target; code refuses a floor whose minimums leave less than the minimum spare.",
+  "stair_rules": {
+    "long_side": "y",
+    "access_from_front_edge": true,
+    "note": "The app draws a dog-leg stair along y: first step on the road-side edge of its box, landing at the far end, arrival upstairs on the road-side edge. So the box's long side runs along y and the room that gives access shares the box's road-side edge. Access also works through the right side wall within side_access_mm of the road-side end on every floor (the top of the upper flight / the arrival), and through the left side wall within the same length on the ground floor only (onto the foot of the first flight).",
+    "side_access_mm": 1200
+  },
+  "preferences": {
+    "note": "Soft preferences: scored, never required. Clear sizes inside the walls.",
+    "clear_width_min_mm": {
+      "living": 3000,
+      "bedroom": 2700,
+      "kitchen": 2100,
+      "dining": 2700,
+      "family": 2700
+    },
+    "toilet_clear_width_mm": [
+      1200,
+      1800
+    ],
+    "toilet_aspect_max": 2.0,
+    "aspect_max": {
+      "living": 1.7,
+      "bedroom": 1.7,
+      "dining": 1.7,
+      "family": 1.7
+    },
+    "passage_share_max": 0.1,
+    "area_target_share": 0.75,
+    "weights": {
+      "width": 600,
+      "aspect": 500,
+      "toilet": 300,
+      "passage": 40, "toilet_stack": 1000,
+      "area": 1
+    },
+    "parking_extra_depth_weight": 60, "wide_living_try_s": 8
+  },
+  "attach_any": {
+    "pooja": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+    ],
+    "store": [
+      "kitchen",
+      "passage"
+    ],
+    "utility": [
+      "kitchen",
+      "passage"
+    ],
+    "note": "A small room needs a door to one of these rooms, whichever the layout allows."
+  }
+}

@@ -1,0 +1,1049 @@
+[
+ {
+  "id": "T01",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "6m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T02",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "9m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "inside",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T03",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "12m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [],
+  "stair": "none",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T04",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "9m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "outside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T05",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "18m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T06",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "9m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T07",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "7.5m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T08",
+  "plot": {
+   "width": 20,
+   "depth": 30,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "12m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T09",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "6m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T10",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "9m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T11",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "12m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T12",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "9m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T13",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "18m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T14",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "9m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T15",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "7.5m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T16",
+  "plot": {
+   "width": 30,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "12m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T17",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "6m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T18",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "9m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T19",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "12m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T20",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "9m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T21",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "18m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T22",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "9m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T23",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "7.5m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T24",
+  "plot": {
+   "width": 30,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "12m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T25",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "6m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "outside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T26",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "9m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "dining"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T27",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "12m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T28",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "9m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   },
+   {
+    "type": "dining"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T29",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "18m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T30",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "9m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "dining"
+   }
+  ],
+  "stair": "none",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T31",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "7.5m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T32",
+  "plot": {
+   "width": 40,
+   "depth": 60,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "12m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "dining"
+   }
+  ],
+  "stair": "outside",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "T33",
+  "plot": {
+   "width": 12,
+   "depth": 18,
+   "unit": "m"
+  },
+  "facing": "S",
+  "road_width": "10m",
+  "rules": {
+   "pack": "custom",
+   "setbacks": {
+    "front": "3m",
+    "rear": "2m",
+    "left": "1.5m",
+    "right": "1.5m"
+   }
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "office",
+    "name": "Home office"
+   },
+   {
+    "type": "utility",
+    "name": "Utility room"
+   },
+   {
+    "type": "dining"
+   },
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Open kitchen next to dining. Garage on the street side."
+ },
+ {
+  "id": "T34",
+  "plot": {
+   "width": 7.5,
+   "depth": 24,
+   "unit": "m"
+  },
+  "facing": "W",
+  "road_width": "8m",
+  "rules": {
+   "pack": "none"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "utility",
+    "name": "Laundry"
+   },
+   {
+    "type": "office",
+    "name": "Home office"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "off",
+  "notes": "Narrow terraced townhouse, party walls on both sides. Bedrooms upstairs."
+ },
+ {
+  "id": "T35",
+  "plot": {
+   "width": 15,
+   "depth": 15,
+   "unit": "m"
+  },
+  "facing": "N",
+  "road_width": "12m",
+  "rules": {
+   "pack": "custom",
+   "setbacks": {
+    "front": "4m",
+    "rear": "3m",
+    "left": "2m",
+    "right": "2m"
+   }
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 2
+   },
+   {
+    "type": "utility",
+    "name": "Mud room"
+   },
+   {
+    "type": "family",
+    "name": "Family room"
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Single storey family home with a double carport."
+ },
+ {
+  "id": "T36",
+  "plot": {
+   "width": 9,
+   "depth": 20,
+   "unit": "m"
+  },
+  "facing": "E",
+  "road_width": "6m",
+  "rules": {
+   "pack": "none"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "store",
+    "name": "Storage"
+   },
+   {
+    "type": "utility",
+    "name": "Utility room"
+   },
+   {
+    "type": "office",
+    "name": "Studio"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Two storey house, living downstairs, bedrooms upstairs."
+ }
+]

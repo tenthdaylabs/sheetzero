@@ -10,6 +10,13 @@ python -m venv .venv
 .venv/bin/python -m pytest
 ```
 
+The design-by-brief tests (the layout solver, the design endpoints and `experiments/brief_to_layout/tests/`) need the
+optional solver. Without it they skip, and the rest passes:
+
+```
+.venv/bin/pip install -r requirements-design.txt
+```
+
 For the engine tests you need the Blender Python module, which needs Python 3.13 for version 5.2.5:
 
 ```

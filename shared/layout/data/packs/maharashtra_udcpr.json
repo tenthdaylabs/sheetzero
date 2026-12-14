@@ -1,0 +1,22 @@
+{
+  "id": "maharashtra_udcpr",
+  "name": "Maharashtra UDCPR 2020, Regulation 6.2.1, Table 6-D (not Mumbai)",
+  "kind": "region",
+  "verified": false,
+  "status": "not verified against the official text",
+  "sources": {
+    "S1": {"title": "UDCPR 2020 sanctioned text as hosted by GRIHA, pp. 103-104 (later amendments not checked)",
+           "url": "https://www.grihaindia.org/sites/default/files/pdf/Griha-incentives/udcpr-sanctioned.pdf", "level": "official copy, not re-read by us"}
+  },
+  "how_to_read": "Rows are tried in order; the first row whose every condition holds is used. A range [lo, hi] means lo < value <= hi; null means open. Plots under 80 m2 fall to the row-housing row (no side margins, shared side walls). sides_m lists the allowed (left, right) pairs as seen from the road.",
+  "setbacks": [
+    {"when": {"road_width_m": [null, 15], "plot_area_m2": [80, null], "plot_width_m": [6, null]}, "front_m": 3.0, "rear_m": 1.5, "sides_m": [[1.5, 1.5]],
+     "source": "S1", "clause": "Table 6-D Sr 5, road under 15 m, plot at least 80 m2 and 6 m wide", "verified": false},
+    {"when": {"road_width_m": [15, 18], "plot_area_m2": [200, null], "plot_width_m": [10, null]}, "front_m": 3.0, "rear_m": 1.5, "sides_m": [[1.5, 1.5]],
+     "source": "S1", "clause": "Table 6-D Sr 4, road 15-18 m, plot at least 200 m2 and 10 m wide", "verified": false},
+    {"when": {"road_width_m": [null, 12], "plot_area_m2": [30, 80], "plot_width_m": [3.5, null]}, "front_m": 2.25, "rear_m": 1.5, "sides_m": [[0, 0]],
+     "source": "S1", "clause": "Table 6-D Sr 6, row housing on roads up to 12 m", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "S1", "note": "Not extracted.", "verified": false},
+  "height_max_m": {"value": null, "source": "S1", "note": "G+2 or stilt+3 for Sr 4 and 5; not encoded as a height.", "verified": false}
+}

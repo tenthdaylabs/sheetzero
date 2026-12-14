@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.0, 14 December 2026
+
+Describe your house. A sentence or a short form becomes up to three checked plans, and one click turns a plan into a normal project.
+
+Added
+- "Describe your house": the sentence becomes a brief (one small model call with a fixed answer format; needs the access key), shown back as fields to correct, with every assumption named.
+- `shared/layout/`: brief and units (feet and inches or metres), rule packs as data (Telangana, Bengaluru, Tamil Nadu, Maharashtra UDCPR, own setbacks, none; all marked not verified against the official text), a plain-arithmetic fit check with ways out, the standard room list written by code, the room list prompts, the layout solver (OR-Tools CP-SAT, optional), doors and windows, soft scores, drawings with wall thickness and clear sizes, and the bridge from a plan to `spec.json`.
+- `shared/layout_check/`: an independent checker with 15 hard checks that shares no code with the solver.
+- `/api/design/` endpoints: `options`, `understand`, `start`, `job/<id>` and `use`, with design jobs that run in a thread and always end in plans, refused, conflict, undecided or error.
+- A plan is offered only if the app's own rules find no error in its spec.
+- `requirements-design.txt` (ortools). The start scripts say how to install it. Without it, everything else works as in 0.5.0.
+- `docs/DESIGN-BY-BRIEF.md`, with the measured numbers from the brief-to-layout experiment (`experiments/brief_to_layout/`).
+- Tests: `tests/test_layout.py`, `tests/test_server_design.py`, and a frozen set of 12 sentences.
+- The design page: the sentence box first on the home page, the brief as fields in feet and inches or metres, the live stages with their real times, plan cards with every floor and a Plot tab drawn with the app's own plan drawing, a large plan view, the refusal, conflict and undecided screens with ways out as buttons, and a phone layout.
+- Room lists: the standard room list, written by code, is the default with or without a key. The AI room list is a choice marked experimental; when it does not fit, SheetZero falls back to the standard list and says so.
+- Three things use the model service, all off until an access key is saved: reading the sentence, the AI room list, and AI options. Designing from the fields with the standard room list needs no key and no internet.
+- Starting look after "Use this plan", each step one undoable edit: a ready palette (three different ones for the three plans), the ground floor of the road side in a mid tone, floor bands, sunshades and a door canopy clear of them. The 3D view opens on the road side with a "Your house is designed. Next: choose a look" banner and palette quick picks.
+- The front of the house: rooms at the front get their windows on the road side, windows reach the app's 10% guideline where the wall allows (the card names any room that falls short), no door under the guideline width, the parking is an open car porch, and an upstairs balcony is drawn covered with open sides.
+- A setting round the house in renders and in the live view: road, pavement, compound wall, a drive and gate to the porch, a wicket gate at the main door, and trees. It is for the picture only and not part of the design.
+- Stair rule: the stair box runs along the plot depth, sized by the app's own stair arithmetic, and the door into it sits where the app's dog-leg starts (the road-side edge, or a side wall near that end).
+- Toilet stacking is a scored preference; when an upstairs toilet does not sit over a toilet below, the card says it needs its own pipe shaft.
+- Big plots get a footprint sized from the room list, so 40 x 60 ft and 50 x 80 ft briefs decide within the time limit.
+- Every design job answers within 60 seconds (config `design.job_seconds`).
+- Plans are ranked with the widest living room first.
+- The setting follows the setbacks: where the house comes within 0.6 m of the plot line there is no compound wall, pier, railing or gate beside it, so nothing stands in front of or inside the house wall.
+
+Changed
+- The `engine/` folder is now marked GPL v3 or later (engine/LICENSE), because it uses Blender's Python API. Everything else stays MIT.
+- The model client can name its answer format and asks the service for the cost of each call.
+
+
 ## 0.5.0, 11 December 2026
 
 The look of a building. Colours for each part, a feature wall, ready palettes and a small elevation kit, all by hand. AI options: an AI model proposes looks, and may answer only with the same checked edit operations. The four elevation drawings. Renders that match the picked colours. The notes below are in three groups, newest first.

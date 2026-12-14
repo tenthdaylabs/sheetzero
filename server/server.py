@@ -24,7 +24,7 @@ sys.path.insert(0, ROOT)
 from shared import assist, blender, drawings, dxf, edits, generate, look, quantities, rules, settings, solids  # noqa: E402
 from shared.outputs import write_drawings  # noqa: E402
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 WEB = os.path.join(ROOT, "web")
 PROJECTS = os.path.abspath(settings.env("PROJECTS")[0] or os.path.join(ROOT, "projects"))
 ARCHIVE = os.path.join(PROJECTS, "_archive")
@@ -200,6 +200,121 @@ def log_path(pid):
 def read_log(pid):
     log = read_json(log_path(pid))
     return log if edits.valid_log(log) else edits.new_log()
+
+
+# ---------------------------------------------------------------- design by brief: jobs in threads, kept in memory
+DESIGN_JOBS = {}
+DESIGN_TTL = 60 * 60
+DESIGN_FINAL = {"plans": "done", "refused": "refused", "conflict": "conflict", "undecided": "undecided", "error": "error"}
+
+
+def layout_understand_max():
+    from shared.layout import understand
+    return understand.MAX_TEXT
+
+
+def make_design_client(key, max_tokens=8000, reasoning="low"):
+    """The model client for design by brief. Tests replace this with one that returns recorded answers."""
+    c = assist_cfg()
+    return assist.Client(c["endpoint"], c["model"], key, max_tokens=max_tokens, reasoning=reasoning, data_collection=c.get("data_collection") or "deny")
+
+
+def design_options():
+    from shared.layout import DATA, INSTALL_HINT, solver_available
+    from shared.layout.brief import EXTRA_TYPES
+    packs = []
+    for f in sorted(os.listdir(os.path.join(DATA, "packs"))):
+        if f.endswith(".json"):
+            p = read_json(os.path.join(DATA, "packs", f), {})
+            packs.append({"id": p.get("id", f[:-5]), "name": p.get("name", f[:-5]), "kind": p.get("kind", "region"),
+                          "status": p.get("status", "not verified against the official text"),
+                          "verified": bool(p.get("verified")),
+                          "note": "Region values are not verified against the official text." if p.get("kind", "region") == "region"
+                          else p.get("status", "")})
+    d = read_json(os.path.join(DATA, "defaults.json"), {})
+    ms = read_json(os.path.join(DATA, "min_sizes_national.json"), {})
+    ok = solver_available()
+    out = {"rule_sets": packs, "walls_mm": {"outer": d.get("walls_mm", {}).get("outer", 230), "inner": d.get("walls_mm", {}).get("inner", 115)},
+           "min_sizes": {"name": ms.get("name"), "status": ms.get("status"), "rooms": ms.get("rooms"), "stair": ms.get("stair")},
+           "room_types": list(EXTRA_TYPES), "vastu_levels": ["none", "prefer", "strict"], "floors": [1, 2],
+           "key": bool(read_key()), "credits_mail": assist.CREDITS_MAIL, "solver": ok}
+    if not ok:
+        out["install_hint"] = INSTALL_HINT
+    return out
+
+
+def design_job_seconds():
+    """How long a design job may take before it answers (config.json: "design": {"job_seconds": 60})."""
+    d = CFG.get("design") if isinstance(CFG.get("design"), dict) else {}
+    try:
+        return max(15, min(600, int(d.get("job_seconds", 60))))
+    except (TypeError, ValueError):
+        return 60
+
+
+def card_pictures(res, specs, brief):
+    """Each plan card's pictures, drawn from the project spec that "Use this plan" will make, with the app's own plan
+    drawing in the brief's units, plus the site plan (plot, setbacks, road) as plot_svg. A floor that cannot be drawn keeps
+    the picture it came with."""
+    plot = (brief or {}).get("plot") if isinstance(brief, dict) else None
+    units = "ft" if isinstance(plot, dict) and str(plot.get("unit", "")).lower().startswith("f") else "m"
+    for p in res.get("plans") or []:
+        spec = specs.get(p.get("id"))
+        if not spec:
+            continue
+        spec = dict(spec, name=p.get("title") or spec.get("name"))
+        names = [st["name"] for st in spec.get("storeys", [])]
+        for fl in p.get("floors", []):
+            lv = fl.get("level")
+            if isinstance(lv, int) and 0 <= lv < len(names):
+                try:
+                    svg = drawings.plan_svg(spec, names[lv], units)
+                    fl["svg"] = svg if isinstance(svg, str) else svg[0]
+                except Exception:  # keep the picture the plan came with
+                    pass
+        try:
+            svg = drawings.site_svg(spec, units)
+            p["plot_svg"] = svg if isinstance(svg, str) else svg[0]
+        except Exception:
+            pass
+
+
+def start_design(brief, room_list, key):
+    from shared.layout import design
+    now = time.time()
+    with LOCK:
+        for k in [k for k, v in DESIGN_JOBS.items() if now - v["created"] > DESIGN_TTL]:
+            DESIGN_JOBS.pop(k, None)
+        while len(DESIGN_JOBS) >= 30:
+            DESIGN_JOBS.pop(min(DESIGN_JOBS, key=lambda k: DESIGN_JOBS[k]["created"]))
+        jid = uuid.uuid4().hex[:12]
+        j = {"id": jid, "created": now, "stage": "reading", "result": None, "specs": None,
+             "stages": [{"id": i, "label": l, "seconds": 0.0, "done": False} for i, l in design.STAGES]}
+        DESIGN_JOBS[jid] = j
+
+    def report(stage, stages):
+        if stage:
+            j["stage"] = stage
+        j["stages"] = [dict(x) for x in stages]
+
+    def go():
+        try:
+            client = make_design_client(key) if room_list == "ai" else None
+            res, specs = design.run(brief, room_list, client, report, rules_validate=rules.validate, deadline_s=design_job_seconds())
+        except assist.AssistError as e:
+            res, specs = {"status": "error", "plans": [], "reasons": [e.msg], "ways_out": [], "brief": brief, "room_list": room_list,
+                          "model": None, "usd": 0.0, "seconds": round(time.time() - now, 1), "calls": 0}, {}
+        except Exception as e:  # a job never hangs: it ends in error with the reason
+            res, specs = {"status": "error", "plans": [], "reasons": ["Something went wrong while designing: %s" % type(e).__name__],
+                          "ways_out": [], "brief": brief, "room_list": room_list, "model": None, "usd": 0.0,
+                          "seconds": round(time.time() - now, 1), "calls": 0}, {}
+        card_pictures(res, specs, brief)
+        j["specs"] = specs
+        j["result"] = res
+        j["stage"] = DESIGN_FINAL.get(res["status"], "error")
+
+    threading.Thread(target=go, daemon=True).start()
+    return jid
 
 
 def model_of(spec):
@@ -432,6 +547,8 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, job_view(j, True))
             if parts[:2] == ["api", "assist"]:
                 return self.assist_paths(method, parts)
+            if parts[:2] == ["api", "design"]:
+                return self.design_paths(method, parts)
             if parts == ["api", "edits", "schema"] and method == "GET":
                 return self.send(200, edits.schema())
             if parts[:2] == ["api", "projects"]:
@@ -609,6 +726,73 @@ class H(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "That does not look like an access key. Paste the whole key, with no spaces."})
             write_key(k.strip())
             return self.send(200, assist_status())
+        return self.send(404, {"error": "Not found"})
+
+    def design_paths(self, method, parts):
+        """Design by brief: /api/design/options, understand, start, job/<id>, use."""
+        if not self.local():
+            return self.send(403, {"error": "Design by brief answers only to this computer."})
+        what = parts[2] if len(parts) > 2 else ""
+        if what == "options" and method == "GET":
+            return self.send(200, design_options())
+        if what == "understand" and method == "POST":
+            key = read_key()
+            if not key:
+                return self.send(400, {"error": "Reading a sentence needs an access key. The fields and the standard room list work without one. "
+                                                "Write to %s for test credits." % assist.CREDITS_MAIL})
+            text = self.body().get("text")
+            if not isinstance(text, str) or not text.strip():
+                return self.send(400, {"error": "Write a sentence about the house first."})
+            if len(text) > layout_understand_max():
+                return self.send(400, {"error": "Keep the description under %d characters." % layout_understand_max()})
+            from shared.layout import understand
+            try:
+                res = understand.understand(text, make_design_client(key, max_tokens=2500, reasoning="minimal"))
+            except assist.AssistError as e:
+                return self.send(ASSIST_STATUS.get(e.code, 502), {"error": e.msg})
+            except ValueError as e:
+                return self.send(400, {"error": str(e)})
+            return self.send(200, res)
+        if what == "start" and method == "POST":
+            b = self.body()
+            brief = b.get("brief")
+            room_list = b.get("room_list", "standard")
+            if not isinstance(brief, dict):
+                return self.send(400, {"error": "Send the brief as an object."})
+            if room_list not in ("ai", "standard"):
+                return self.send(400, {"error": "room_list must be ai or standard."})
+            key = read_key() if room_list == "ai" else ""
+            if room_list == "ai" and not key:
+                return self.send(400, {"error": "The AI room list needs an access key. The standard room list works without one."})
+            return self.send(200, {"job": start_design(brief, room_list, key)})
+        if what == "job" and len(parts) == 4 and method == "GET":
+            j = DESIGN_JOBS.get(parts[3])
+            if not j:
+                return self.send(404, {"error": "That design job does not exist or has expired."})
+            return self.send(200, {"stage": j["stage"], "stages": j["stages"], "result": j["result"]})
+        if what == "use" and method == "POST":
+            b = self.body()
+            j = DESIGN_JOBS.get(str(b.get("job") or ""))
+            if not j or not j.get("specs"):
+                return self.send(400, {"error": "That design is not ready or has expired. Design it again."})
+            spec = j["specs"].get(str(b.get("plan") or ""))
+            if not spec:
+                return self.send(400, {"error": "There is no such plan in that design."})
+            name = str(b.get("name") or "Designed house").strip()[:80] or "Designed house"
+            spec = json.loads(json.dumps(spec))
+            if any(i["level"] == "error" for i in rules.validate(spec)):
+                return self.send(400, {"error": "This plan does not pass the app's own rules, so it cannot be used."})
+            with LOCK:
+                pid = create_project(spec, name)
+                # the starting look, through the edit log so each step shows in the activity list and can be undone
+                from shared.layout import starting_look
+                d = pdir(pid)
+                spec = read_json(os.path.join(d, "spec.json"), {})
+                log = edits.sync(read_log(pid), spec)
+                spec, log, rep = starting_look.apply(spec, log, starting_look.palette_for(b.get("plan")))
+                save_spec(pid, spec)
+                write_json(log_path(pid), log)
+            return self.send(200, {"project": pid, "look": rep})
         return self.send(404, {"error": "Not found"})
 
     def assist(self, pid, spec, units="m"):

@@ -1,0 +1,27 @@
+{
+ "S01": {
+  "status": "plans",
+  "reasons": [],
+  "floors": 1,
+  "seconds": 12.6,
+  "first_s": 0.12,
+  "relaxed": false,
+  "plans": 3,
+  "pass_10s_floor": true,
+  "pass_60s": true
+ },
+ "S02": {
+  "status": "conflict",
+  "reasons": [
+   "a plan exists without the doors asked for between rooms",
+   "a plan exists without the area ranges of the programme"
+  ],
+  "floors": 2,
+  "seconds": 103.2,
+  "first_s": null,
+  "relaxed": null,
+  "plans": 0,
+  "pass_10s_floor": false,
+  "pass_60s": false
+ }
+}

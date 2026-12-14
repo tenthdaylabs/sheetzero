@@ -1,0 +1,183 @@
+[
+ {
+  "id": "D01",
+  "plot": {
+   "width": 25,
+   "depth": 40,
+   "unit": "ft"
+  },
+  "facing": "E",
+  "road_width": "9m",
+  "rules": {
+   "pack": "telangana"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "D02",
+  "plot": {
+   "width": 35,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "N",
+  "road_width": "12m",
+  "rules": {
+   "pack": "karnataka_bengaluru"
+  },
+  "floors": 1,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   },
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "none",
+  "vastu": "strict",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "D03",
+  "plot": {
+   "width": 30,
+   "depth": 45,
+   "unit": "ft"
+  },
+  "facing": "W",
+  "road_width": "6m",
+  "rules": {
+   "pack": "tamil_nadu"
+  },
+  "floors": 2,
+  "bedrooms": 2,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "sitout"
+   }
+  ],
+  "stair": "outside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Upper floor may be let out later."
+ },
+ {
+  "id": "D04",
+  "plot": {
+   "width": 40,
+   "depth": 50,
+   "unit": "ft"
+  },
+  "facing": "S",
+  "road_width": "9m",
+  "rules": {
+   "pack": "maharashtra_udcpr"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 3,
+  "rooms": [
+   {
+    "type": "parking",
+    "cars": 1
+   },
+   {
+    "type": "pooja"
+   }
+  ],
+  "stair": "inside",
+  "vastu": "prefer",
+  "min_sizes": "national",
+  "notes": ""
+ },
+ {
+  "id": "D05",
+  "plot": {
+   "width": 11,
+   "depth": 16,
+   "unit": "m"
+  },
+  "facing": "N",
+  "road_width": "7m",
+  "rules": {
+   "pack": "custom",
+   "setbacks": {
+    "front": "2.5m",
+    "rear": "1.5m",
+    "left": "1m",
+    "right": "1m"
+   }
+  },
+  "floors": 1,
+  "bedrooms": 2,
+  "toilets": 1,
+  "rooms": [
+   {
+    "type": "office",
+    "name": "Home office"
+   },
+   {
+    "type": "utility",
+    "name": "Utility room"
+   }
+  ],
+  "stair": "none",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Compact bungalow."
+ },
+ {
+  "id": "D06",
+  "plot": {
+   "width": 8,
+   "depth": 22,
+   "unit": "m"
+  },
+  "facing": "S",
+  "road_width": "10m",
+  "rules": {
+   "pack": "none"
+  },
+  "floors": 2,
+  "bedrooms": 3,
+  "toilets": 2,
+  "rooms": [
+   {
+    "type": "utility",
+    "name": "Laundry"
+   },
+   {
+    "type": "parking",
+    "cars": 1
+   }
+  ],
+  "stair": "inside",
+  "vastu": "none",
+  "min_sizes": "national",
+  "notes": "Row house."
+ }
+]

@@ -1,0 +1,71 @@
+{
+  "id": "india_nbc_2016_summary",
+  "name": "National minimum room sizes (NBC 2016 Part 3, from a summary page)",
+  "verified": false,
+  "status": "not verified against the official text",
+  "sources": {
+    "S1": {
+      "title": "infralens, NBC 2016 Part 3 development control (summary page, undated)",
+      "url": "https://infralens.in/knowledge/nbc-2016-part-3-development-control",
+      "level": "secondary"
+    },
+    "S2": {
+      "title": "Houseyog, Standard staircase dimensions in India (as per NBC guidelines), updated 26 Feb 2026",
+      "url": "https://www.houseyog.com/blog/?p=2613",
+      "level": "secondary"
+    }
+  },
+  "how_to_read": "Areas in m2, widths in m. 'habitable' applies to the room types listed under habitable_types: the largest one must reach first_area_m2, every other one other_area_m2. A brief may switch these off with min_sizes: off.",
+  "habitable_types": [
+    "bedroom",
+    "living",
+    "study",
+    "office",
+    "guest",
+    "family"
+  ],
+  "rooms": {
+    "habitable": {
+      "first_area_m2": 9.5,
+      "other_area_m2": 7.5,
+      "min_width_m": 2.4,
+      "source": "S1",
+      "verified": false
+    },
+    "kitchen": {
+      "area_m2": 5.0,
+      "min_width_m": 1.8,
+      "source": "S1",
+      "verified": false
+    },
+    "toilet": {
+      "area_m2": 2.8,
+      "min_width_m": 1.2,
+      "source": "S1",
+      "note": "combined bath and WC",
+      "verified": false
+    },
+    "parking": {
+      "stall_width_m": 2.5,
+      "stall_length_m": 5.0,
+      "source": "S1",
+      "note": "one car stall",
+      "verified": false
+    }
+  },
+  "stair": {
+    "riser_max_m": 0.19,
+    "tread_min_m": 0.25,
+    "width_min_m": 1.0,
+    "source": "S1",
+    "note": "S1 gives 1.0 m minimum width for residential stairs; S2 gives 0.9 m. The larger value is used.",
+    "verified": false
+  },
+  "app_stair": {
+    "flight_gap_m": 0.1,
+    "landing_min_m": 0.9,
+    "landing_share_of_depth": 0.28,
+    "tread_max_m": 0.28,
+    "note": "How SheetZero's own stair drawing works out a dog-leg stair in a clear box: flight width = (clear width - gap) / 2; landing = the smaller of the flight width and the larger of landing_min and landing_share x clear depth; tread = (clear depth - landing) / treads per flight, at most tread_max."
+  }
+}

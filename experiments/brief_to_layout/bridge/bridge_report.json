@@ -1,0 +1,108 @@
+{
+ "T18": {
+  "rule_issues_by_level": {
+   "error": 5,
+   "warn": 3
+  },
+  "drawn": [
+   "GF"
+  ],
+  "errors": [
+   {
+    "level": "error",
+    "code": "opening_overlap",
+    "msg": "Two openings overlap on wall GF_S.",
+    "where": "opening 12 on GF_S"
+   },
+   {
+    "level": "error",
+    "code": "setback_left",
+    "msg": "The building crosses the left setback line by 0.12 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_right",
+    "msg": "The building crosses the right setback line by 0.07 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_front",
+    "msg": "The building crosses the front setback line by 0.12 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_rear",
+    "msg": "The building crosses the rear setback line by 0.07 m.",
+    "where": "plot"
+   }
+  ]
+ },
+ "T20": {
+  "rule_issues_by_level": {
+   "error": 4,
+   "warn": 3
+  },
+  "drawn": [
+   "GF",
+   "F1"
+  ],
+  "errors": [
+   {
+    "level": "error",
+    "code": "opening_overlap",
+    "msg": "Two openings overlap on wall GF_S.",
+    "where": "opening 10 on GF_S"
+   },
+   {
+    "level": "error",
+    "code": "setback_left",
+    "msg": "The building crosses the left setback line by 0.12 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_right",
+    "msg": "The building crosses the right setback line by 0.07 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_front",
+    "msg": "The building crosses the front setback line by 0.12 m.",
+    "where": "plot"
+   }
+  ]
+ },
+ "T27": {
+  "rule_issues_by_level": {
+   "warn": 2,
+   "error": 3
+  },
+  "drawn": [
+   "GF"
+  ],
+  "errors": [
+   {
+    "level": "error",
+    "code": "setback_left",
+    "msg": "The building crosses the left setback line by 0.12 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_right",
+    "msg": "The building crosses the right setback line by 0.02 m.",
+    "where": "plot"
+   },
+   {
+    "level": "error",
+    "code": "setback_front",
+    "msg": "The building crosses the front setback line by 0.12 m.",
+    "where": "plot"
+   }
+  ]
+ }
+}

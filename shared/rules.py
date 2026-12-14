@@ -406,8 +406,10 @@ def walls_at_openings(spec):
 
 
 def outer_footprint(spec):
-    """Footprint at the outer face of the exterior walls (walls are centred on the footprint line)."""
-    return offset_polygon(spec["footprint"], WALL_T["ext"] / 2)
+    """Footprint at the outer face of the exterior walls (walls are centred on the footprint line). The thickest exterior
+    wall that gives its own thickness decides; otherwise the standard exterior wall."""
+    ts = [wall_t(w) for w in spec.get("walls") or [] if isinstance(w, dict) and w.get("type") == "ext" and w.get("thickness")]
+    return offset_polygon(spec["footprint"], (max(ts) if ts else WALL_T["ext"]) / 2)
 
 
 def _building(s, out):

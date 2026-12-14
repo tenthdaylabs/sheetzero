@@ -1,0 +1,20 @@
+[
+ {
+  "level": "warn",
+  "code": "door_width",
+  "msg": "Door is 0.70 m wide. Guideline minimum is 0.75 m.",
+  "where": "opening 3 on GF_p1"
+ },
+ {
+  "level": "warn",
+  "code": "door_width",
+  "msg": "Door is 0.70 m wide. Guideline minimum is 0.75 m.",
+  "where": "opening 17 on F1_p2"
+ },
+ {
+  "level": "warn",
+  "code": "window_area",
+  "msg": "Windows give 0.92 sq m, which is 5% of the floor. Guideline is at least 10.0% (1.94 sq m).",
+  "where": "Living Room (GF)"
+ }
+]

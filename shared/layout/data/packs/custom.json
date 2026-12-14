@@ -1,0 +1,14 @@
+{
+  "id": "custom",
+  "name": "Setbacks given in the brief",
+  "kind": "not a region",
+  "verified": false,
+  "status": "values come from the brief; nothing here is a regional rule",
+  "sources": {"BRIEF": {"title": "the brief's own setbacks field", "level": "user"}},
+  "setbacks": [
+    {"when": {}, "front_m": {"from_brief": "front"}, "rear_m": {"from_brief": "rear"},
+     "sides_m": [[{"from_brief": "left"}, {"from_brief": "right"}]], "source": "BRIEF", "clause": "brief.rules.setbacks", "verified": false}
+  ],
+  "coverage_max": {"value": null, "source": "BRIEF", "verified": false},
+  "height_max_m": {"value": null, "source": "BRIEF", "verified": false}
+}

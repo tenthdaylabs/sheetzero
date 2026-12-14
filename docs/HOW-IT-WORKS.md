@@ -80,6 +80,12 @@ Cycles renders on the GPU when one is found (OptiX, CUDA, HIP, oneAPI or Metal, 
 
 Draft quality is 960 x 540 at 24 samples; standard 1600 x 900 at 64; final 1920 x 1080 at 160. A turntable video needs ffmpeg on the PATH (or its path in `config.json`).
 
+## The setting in the pictures
+
+When a design has a plot, the stills and the live 3D view show it on that plot: paving inside a compound wall about 1.5 m high (a low wall with a railing on the road side) on each side where the house stands at least 0.6 m from the plot line (elsewhere the house is the boundary), a drive from the road to the widest opening of 2 m or more on the road side of the ground storey (a car porch or a parking door), a wicket gate and path to the main door when it is more than 1 m from the drive, a footpath, kerb and road along the road side, a few trees outside the wall, and ground that fades into a plain sky. This is a setting, for the picture only, not part of the design. `shared/setting.py` makes its geometry from the plot; `engine/setting.py` and `web/setting.js` draw it. The build adds it after the checks, the 3D model export and the .blend file, so it is never counted in quantities, checks, drawings, DXF or the model's size. A design without a plot gets plain ground, as before.
+
+The hero still is taken from the road side, three quarters on, a little above eye level, with a level camera (upright walls stay upright) and the horizon in frame. The sun stands 35 degrees to the right of the road side. The sky the camera sees reaches camera rays only, so a picked wall colour still comes out close to itself. Measured on the 30 x 40 ft starting house (wall #E2DFD6, draft): the sunlit front wall in the hero still is 225, 221, 214 (colour difference 1.0 in Lab; it was 2.4 before, with a green cast from the grass), and in the front view 216, 211, 206 both before and after (4.4).
+
 ## Finding Blender
 
 In this order: the `SHEETZERO_BLENDER` environment variable, `"blender"` in `config.json`, the usual install folders (`Program Files\Blender Foundation\*` on Windows, `/Applications/Blender.app` on macOS, `/opt`, `/snap/bin`, `/usr/bin` and Flatpak on Linux), the PATH, and last the `bpy` module in the Python that runs the app. `python sheetzero.py blender` shows what was found.

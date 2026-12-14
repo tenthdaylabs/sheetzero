@@ -114,9 +114,30 @@ $("#newDlg").addEventListener("close", async () => {
   } catch (e) { toast(e.message); }
 });
 
+// ---------------------------------------------------------------- home: "Describe your house" (web/describe.js)
+function goHome() {
+  disposeViewer();
+  S.cur = null;
+  localStorage.removeItem("dw.last");
+  render();
+  loadProjects();
+}
+async function showHome(m) {
+  document.title = "SheetZero by Tenth Day Labs";
+  const { mountHome } = await import("./describe.js");
+  if (S.cur) return;
+  mountHome(m, { h, api, toast, mailLink, fmtFtIn, parseFtIn, units: () => S.units, setUnits: u => { S.units = u; localStorage.setItem("dw.units", u); }, unitSwitch, openNew,
+    openProject: (id, tab) => openProject(id, tab) });
+}
+$("#homeBtn").addEventListener("click", goHome);
+
 // ---------------------------------------------------------------- project
-async function openProject(id) {
-  try { setProject(await api("/api/projects/" + id)); } catch (e) { toast(e.message); }
+async function openProject(id, tab) {
+  try {
+    const d = await api("/api/projects/" + id);
+    if (tab) { S.tab = tab; if (tab === "model") S.modelMode = "live"; }
+    setProject(d);
+  } catch (e) { toast(e.message); }
   loadProjects();
 }
 function setProject(d) {
@@ -148,14 +169,7 @@ const hasErr = () => S.cur.issues.some(i => i.level === "error");
 
 function render() {
   const m = $("#main");
-  if (!S.cur) {
-    m.replaceChildren(h("div", { class: "pane" }, h("div", { class: "empty" },
-      h("h2", {}, "Design a building or a bridge"),
-      h("p", { class: "muted" }, "Start from a house, a house on a 30 by 40 ft plot, a walk-up block, a flyover, a truss bridge or a cable-stayed bridge. Change the sizes, check them against the rules, then build the model in Blender for a 3D view, renders, drawings and rough quantities."),
-      h("p", { class: "small muted" }, "These are concept models to explain an idea. They are not construction drawings."),
-      h("button", { class: "btn primary", onclick: openNew }, "New design"))));
-    return;
-  }
+  if (!S.cur) { showHome(m); return; }
   const busy = S.job && ["queued", "running"].includes(S.job.status) && S.job.project === S.cur.meta.id;
   m.replaceChildren(
     h("div", { class: "head" },
@@ -386,6 +400,7 @@ async function paneLive(p, modes) {
       h("span", { class: "grp" }, h("span", { class: "small muted" }, "Show"), cutSeg),
       h("span", { class: "grp" }, unitSeg, snapBox),
       h("button", { class: "btn", onclick: () => E.editor && E.editor.reset() }, "Reset view")),
+    h("div", { id: "edBanner", class: "edbanner", hidden: true, role: "region", "aria-label": "Next step" }),
     h("div", { class: "editor" }, h("div", { class: "edview" }, box, h("div", { id: "edmsg", class: "edmsg", hidden: true, role: "status", "aria-live": "polite" }),
       h("section", { id: "aiBox", class: "aibox", hidden: true, "aria-label": "AI options" })),
       h("aside", { class: "edpanel", "aria-label": "Selected part" },
@@ -419,8 +434,10 @@ async function paneLive(p, modes) {
     S.viewer = E.editor;
     E.editor.setModel(model, S.cur.spec);
     if (E.cut) E.editor.setCut(E.cut);
+    // a house just made from a plan opens on its road side
+    if (designedFlag() === "new") { E.editor.viewFrom((S.cur.spec.plot || {}).road || "front"); setDesignedFlag("shown"); }
   } catch (e) { box.append(h("p", { style: "padding:20px" }, "The 3D view could not start: " + e.message)); return; }
-  edPanel(); edPlan(); edLog();
+  edPanel(); edPlan(); edLog(); edBanner();
 }
 const snapWords = () => S.ed && !S.ed.snap ? "Snap off (1 mm)" : (S.units === "ft" ? "Snap to 1 inch" : "Snap to 50 mm");
 
@@ -451,6 +468,50 @@ function edMessage() {
   }
   box.replaceChildren(...kids);
 }
+// ---------------------------------------------------------------- "Your house is designed": shown on a project made by
+// "Use this plan" (web/describe.js marks it) until it is closed
+const designedKey = () => "sz.designed." + S.cur.meta.id;
+const designedFlag = () => S.cur && localStorage.getItem(designedKey());
+function setDesignedFlag(v) { if (v) localStorage.setItem(designedKey(), v); else localStorage.removeItem(designedKey()); }
+function edBanner() {
+  const box = $("#edBanner");
+  if (!box) return;
+  const L = S.ed && S.ed.model && S.ed.model.look;
+  if (!designedFlag() || !L) { box.hidden = true; return; }
+  const cols = Object.fromEntries(L.parts.map(p => [p.name, p.colour]));
+  const inUse = p => Object.entries(p.colours).every(([k, v]) => cols[k] === v);
+  box.hidden = false;
+  box.replaceChildren(
+    h("div", { class: "ebtext" }, h("b", {}, "Your house is designed. Next: choose a look"),
+      h("span", { class: "small muted" }, localStorage.getItem("sz.look." + S.cur.meta.id)
+        ? `It starts with a look SheetZero picked: ${localStorage.getItem("sz.look." + S.cur.meta.id)}, with the ground floor of the road side a shade deeper. Pick another palette here, or change any part under Look beside the model. Undo takes each step back.`
+        : "Pick a palette here, or change any part under Look beside the model. Undo takes a change back.")),
+    h("div", { class: "ebpals", role: "group", "aria-label": "Ready palettes" }, L.palettes.slice(0, 6).map(p => h("button", { type: "button", class: "ebpal",
+      "aria-pressed": inUse(p) ? "true" : "false", title: p.description, onclick: () => quickPalette(p) },
+      h("span", { class: "sw", "aria-hidden": "true" }, ["wall", "accent", "frame", "door"].map(k => h("i", { style: `background:${p.colours[k]}` }))),
+      h("span", {}, p.name)))),
+    h("div", { class: "ebgo" },
+      h("button", { type: "button", class: "btn", onclick: () => {
+        S.ed.lookOpen = S.ed.lookOpen || {}; S.ed.lookOpen.ai = true; edPanel();
+        const ai = [...document.querySelectorAll(".edpanel details.look")].find(d => d.querySelector("summary").textContent === "AI options");
+        if (ai) { ai.open = true; ai.scrollIntoView({ block: "start" }); const f = ai.querySelector("textarea, input, button"); if (f) f.focus(); }
+      } }, "AI look options"),
+      h("button", { type: "button", class: "btn quiet", "aria-label": "Close this note", onclick: () => { setDesignedFlag(null); localStorage.removeItem("sz.look." + S.cur.meta.id); edBanner(); } }, "Close")));
+}
+// a quick pick keeps the house in one palette: the ground storey of the road side that the starting look painted in a mid
+// tone (shared/layout/starting_look.py) takes the new palette's mid tone
+const midTone = (a, b, t = 0.45) => "#" + [1, 3, 5].map(i => {
+  const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16);
+  return Math.round(x + (y - x) * t).toString(16).padStart(2, "0").toUpperCase();
+}).join("");
+async function quickPalette(p) {
+  const side = { front: "S", rear: "N", left: "W", right: "E" }[(S.cur.spec.plot || {}).road || "front"];
+  const wid = `${((S.cur.spec.storeys || [])[0] || {}).name}_${side}`;
+  const feat = ((S.cur.spec.walls || []).find(w => w.id === wid) || {}).colour;
+  await edSend({ op: "apply_palette", palette: p.id });
+  const mid = midTone(p.colours.wall, p.colours.accent);
+  if (feat && feat !== mid) await edSend({ op: "set_wall_colour", wall: wid, colour: mid });
+}
 async function edAfter(r) {
   S.cur.spec = r.spec;
   S.cur.issues = r.issues || [];
@@ -459,6 +520,7 @@ async function edAfter(r) {
   if (S.ed.editor && r.model) S.ed.editor.setModel(r.model, r.spec, true);
   updateHeader();
   loadProjects();
+  edBanner();
 }
 async function edSend(op, undoPreview) {
   let r;
@@ -1143,9 +1205,8 @@ async function poll() {
     S.assist = await api("/api/assist/status").catch(() => null);
     renderEngine();
     await loadProjects();
-    const last = localStorage.getItem("dw.last");
-    const pick = S.projects.find(p => p.id === last) || S.projects[0];
-    if (pick) await openProject(pick.id); else render();
+    // the home page, "Describe your house", comes first; a design opens from the rail
+    render();
     const jobs = await api("/api/jobs");
     const live = jobs.find(j => ["queued", "running"].includes(j.status));
     if (live) { S.job = live; render(); poll(); }

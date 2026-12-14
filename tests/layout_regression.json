@@ -1,0 +1,2435 @@
+{
+ "briefs": [
+  {
+   "id": "R1",
+   "plot": {
+    "width": 30,
+    "depth": 40,
+    "unit": "ft"
+   },
+   "facing": "E",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "R2",
+   "plot": {
+    "width": 30,
+    "depth": 40,
+    "unit": "ft"
+   },
+   "facing": "N",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "R3",
+   "plot": {
+    "width": 30,
+    "depth": 50,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "R4",
+   "plot": {
+    "width": 30,
+    "depth": 50,
+    "unit": "ft"
+   },
+   "facing": "S",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 2,
+   "toilets": 2,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "R5",
+   "plot": {
+    "width": 30,
+    "depth": 40,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "R6",
+   "plot": {
+    "width": 30,
+    "depth": 50,
+    "unit": "ft"
+   },
+   "facing": "E",
+   "road_width": "9m",
+   "rules": {
+    "pack": "telangana"
+   },
+   "floors": 2,
+   "bedrooms": 3,
+   "toilets": 3,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "B40x60",
+   "plot": {
+    "width": 40,
+    "depth": 60,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "rules": {
+    "pack": "tamil_nadu"
+   },
+   "floors": 2,
+   "bedrooms": 4,
+   "toilets": 4,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    },
+    {
+     "type": "study"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  },
+  {
+   "id": "B50x80",
+   "plot": {
+    "width": 50,
+    "depth": 80,
+    "unit": "ft"
+   },
+   "facing": "W",
+   "road_width": "9m",
+   "rules": {
+    "pack": "tamil_nadu"
+   },
+   "floors": 2,
+   "bedrooms": 4,
+   "toilets": 4,
+   "rooms": [
+    {
+     "type": "parking",
+     "cars": 1
+    },
+    {
+     "type": "pooja"
+    },
+    {
+     "type": "study"
+    }
+   ],
+   "stair": "inside",
+   "vastu": "none",
+   "min_sizes": "national"
+  }
+ ],
+ "room_lists": {
+  "R1:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R2:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "stair",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R3:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R4:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "stair",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R5:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R6:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R1-none:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R1-tamil_nadu:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "R4:ai": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "parking1",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 15.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": true,
+     "preferred_side": "front"
+    },
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living Room",
+     "floor": 0,
+     "area_min_m2": 15.0,
+     "area_max_m2": 25.0,
+     "adjacent_to": [
+      "kitchen",
+      "parking1",
+      "stair",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": true,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": true,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Ground Toilet",
+     "floor": 0,
+     "area_min_m2": 3.0,
+     "area_max_m2": 5.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": true,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Master Bedroom",
+     "floor": 1,
+     "area_min_m2": 12.0,
+     "area_max_m2": 18.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": true,
+     "preferred_side": "front"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Second Bedroom",
+     "floor": 1,
+     "area_min_m2": 10.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "passage1",
+      "terrace1"
+     ],
+     "zone": "private",
+     "outside_wall": true,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "First Floor Toilet",
+     "floor": 1,
+     "area_min_m2": 3.0,
+     "area_max_m2": 5.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": true,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "First Floor Passage",
+     "floor": 1,
+     "area_min_m2": 4.0,
+     "area_max_m2": 8.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "stair",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace1",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 10.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "bed2"
+     ],
+     "zone": "public",
+     "outside_wall": true,
+     "preferred_side": "rear"
+    }
+   ],
+   "notes": "All rooms comply with Telangana setback and size rules."
+  },
+  "R1-karnataka_bengaluru:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "toilet3",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "passage1",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Toilet 3",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "B40x60:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1",
+      "bed4"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed4",
+     "type": "bedroom",
+     "name": "Bedroom 4",
+     "floor": 0,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "living",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed4"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "study1",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "toilet3",
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "toilet4",
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet4",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed2"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "study1",
+     "type": "study",
+     "name": "Study",
+     "floor": 1,
+     "area_min_m2": 8.5,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  },
+  "B50x80:standard": {
+   "entrance": "living",
+   "rooms": [
+    {
+     "id": "living",
+     "type": "living",
+     "name": "Living room",
+     "floor": 0,
+     "area_min_m2": 11.0,
+     "area_max_m2": 30.0,
+     "adjacent_to": [
+      "stair",
+      "kitchen",
+      "toilet1",
+      "bed4"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "parking",
+     "type": "parking",
+     "name": "Parking",
+     "floor": 0,
+     "area_min_m2": 13.5,
+     "area_max_m2": 18.0,
+     "adjacent_to": [],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "front"
+    },
+    {
+     "id": "kitchen",
+     "type": "kitchen",
+     "name": "Kitchen",
+     "floor": 0,
+     "area_min_m2": 6.0,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "pooja",
+     "type": "pooja",
+     "name": "Pooja room",
+     "floor": 0,
+     "area_min_m2": 1.8,
+     "area_max_m2": 5.0,
+     "adjacent_to": [],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any",
+     "attach_any": [
+      "living",
+      "dining",
+      "kitchen",
+      "passage"
+     ]
+    },
+    {
+     "id": "toilet1",
+     "type": "toilet",
+     "name": "Common toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "living"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed4",
+     "type": "bedroom",
+     "name": "Bedroom 4",
+     "floor": 0,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "living",
+      "toilet2"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet2",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 0,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed4"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "passage1",
+     "type": "passage",
+     "name": "Upper passage",
+     "floor": 1,
+     "area_min_m2": 2.0,
+     "area_max_m2": 12.0,
+     "adjacent_to": [
+      "bed1",
+      "bed2",
+      "bed3",
+      "stair",
+      "study1",
+      "terrace"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed1",
+     "type": "bedroom",
+     "name": "Bedroom 1",
+     "floor": 1,
+     "area_min_m2": 10.5,
+     "area_max_m2": 22.0,
+     "adjacent_to": [
+      "toilet3",
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet3",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed1"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed2",
+     "type": "bedroom",
+     "name": "Bedroom 2",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "toilet4",
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "toilet4",
+     "type": "toilet",
+     "name": "Attached toilet",
+     "floor": 1,
+     "area_min_m2": 3.3,
+     "area_max_m2": 6.5,
+     "adjacent_to": [
+      "bed2"
+     ],
+     "zone": "service",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "bed3",
+     "type": "bedroom",
+     "name": "Bedroom 3",
+     "floor": 1,
+     "area_min_m2": 9.0,
+     "area_max_m2": 20.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "private",
+     "outside_wall": false,
+     "preferred_side": "rear"
+    },
+    {
+     "id": "study1",
+     "type": "study",
+     "name": "Study",
+     "floor": 1,
+     "area_min_m2": 8.5,
+     "area_max_m2": 15.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "any"
+    },
+    {
+     "id": "terrace",
+     "type": "terrace",
+     "name": "Balcony",
+     "floor": 1,
+     "area_min_m2": 1.5,
+     "area_max_m2": 60.0,
+     "adjacent_to": [
+      "passage1"
+     ],
+     "zone": "public",
+     "outside_wall": false,
+     "preferred_side": "front"
+    }
+   ],
+   "notes": "standard room list written by code"
+  }
+ },
+ "ai_replies": {
+  "R1": [
+   "{\n  \"reasoning\": \"The plot size is 9.14x12.19m with a buildable area of 68.2m2. We plan a G+1 house with a footprint of roughly 6x9m (54m2 per floor). Ground floor accommodates parking, living room, kitchen, pooja, one bedroom, and one toilet. First floor holds two bedrooms, two toilets, a family lounge/passage, and a terrace to balance the area.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 13.0,\n      \"area_max_m2\": 16.0,\n      \"adjacent_to\": [\n        \"living\"\n      ],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [\n        \"parking\",\n        \"kitchen\",\n        \"stair\"\n      ],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 9.0,\n      \"adjacent_to\": [\n        \"living\",\n        \"pooja\"\n      ],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 2.5,\n      \"area_max_m2\": 4.0,\n      \"adjacent_to\": [\n        \"kitchen\"\n      ],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Ground Bedroom\",\n      \"floor\": 0,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\n        \"living\",\n        \"toilet1\"\n      ],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\n        \"bed1\"\n      ],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"passage1\",\n      \"type\": \"passage\",\n      \"name\": \"First Floor Passage\",\n      \"floor\": 1,\n      \"area_min_m2\": 5.0,\n      \"area_max_m2\": 8.0,\n      \"adjacent_to\": [\n        \"stair\",\n        \"bed2\",\n        \"bed3\"\n      ],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\n        \"passage1\",\n        \"toilet2\"\n      ],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"First Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\n        \"bed2\"\n      ],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed3\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\n        \"passage1\",\n        \"toilet3\"\n      ],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet3\",\n      \"type\": \"toilet\",\n      \"name\": \"Second Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\n        \"bed3\"\n      ],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"terrace\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 12.0,\n      \"adjacent_to\": [\n        \"passage1\"\n      ],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"Toilet 2 is stacked over toilet 1. Stair is inside connecting living on ground and passage1 on first floor.\"\n}",
+   "{\"reasoning\": \"Reducing ground floor room area minimums to ease area congestion and simplifying the living room connections to avoid too many doors.\", \"entrance\": \"living\", \"rooms\": [{\"id\": \"parking\", \"type\": \"parking\", \"name\": \"Parking\", \"floor\": 0, \"area_min_m2\": 11.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"living\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"living\", \"type\": \"living\", \"name\": \"Living Room\", \"floor\": 0, \"area_min_m2\": 13.0, \"area_max_m2\": 20.0, \"adjacent_to\": [\"parking\", \"stair\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"kitchen\", \"type\": \"kitchen\", \"name\": \"Kitchen\", \"floor\": 0, \"area_min_m2\": 5.0, \"area_max_m2\": 8.5, \"adjacent_to\": [\"living\", \"pooja\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"pooja\", \"type\": \"pooja\", \"name\": \"Pooja Room\", \"floor\": 0, \"area_min_m2\": 2.2, \"area_max_m2\": 3.8, \"adjacent_to\": [\"kitchen\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed1\", \"type\": \"bedroom\", \"name\": \"Ground Bedroom\", \"floor\": 0, \"area_min_m2\": 9.0, \"area_max_m2\": 14.0, \"adjacent_to\": [\"stair\", \"toilet1\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet1\", \"type\": \"toilet\", \"name\": \"Ground Toilet\", \"floor\": 0, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"passage1\", \"type\": \"passage\", \"name\": \"First Floor Passage\", \"floor\": 1, \"area_min_m2\": 4.5, \"area_max_m2\": 7.5, \"adjacent_to\": [\"bed2\", \"bed3\", \"stair\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed2\", \"type\": \"bedroom\", \"name\": \"First Bedroom\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"passage1\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"toilet2\", \"type\": \"toilet\", \"name\": \"First Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed2\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"bed3\", \"type\": \"bedroom\", \"name\": \"Second Bedroom\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"passage1\", \"toilet3\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet3\", \"type\": \"toilet\", \"name\": \"Second Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed3\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"terrace\", \"type\": \"terrace\", \"name\": \"Open Terrace\", \"floor\": 1, \"area_min_m2\": 8.0, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"rear\"}], \"notes\": \"Adjusted room footprints and connected bedrooms to stairs or passages directly to reduce door count on the living room.\"}",
+   "{\"reasoning\": \"Fixed the reachability of toilet1 by adding it to the adjacent list of the living room or kitchen.\", \"entrance\": \"living\", \"rooms\": [{\"id\": \"parking\", \"type\": \"parking\", \"name\": \"Parking\", \"floor\": 0, \"area_min_m2\": 11.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"living\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"living\", \"type\": \"living\", \"name\": \"Living Room\", \"floor\": 0, \"area_min_m2\": 13.0, \"area_max_m2\": 20.8, \"adjacent_to\": [\"parking\", \"stair\", \"kitchen\", \"toilet1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"kitchen\", \"type\": \"kitchen\", \"name\": \"Kitchen\", \"floor\": 0, \"area_min_m2\": 5.0, \"area_max_m2\": 8.5, \"adjacent_to\": [\"living\", \"pooja\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"pooja\", \"type\": \"pooja\", \"name\": \"Pooja Room\", \"floor\": 0, \"area_min_m2\": 2.2, \"area_max_m2\": 3.8, \"adjacent_to\": [\"kitchen\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed1\", \"type\": \"bedroom\", \"name\": \"Ground Bedroom\", \"floor\": 1, \"area_min_m2\": 9.0, \"area_max_m2\": 14.4, \"adjacent_to\": [\"passage1\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet1\", \"type\": \"toilet\", \"name\": \"Ground Toilet\", \"floor\": 0, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"living\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"passage1\", \"type\": \"passage\", \"name\": \"First Floor Passage\", \"floor\": 1, \"area_min_m2\": 4.5, \"area_max_m2\": 7.5, \"adjacent_to\": [\"bed2\", \"bed3\", \"stair\", \"terrace\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed2\", \"type\": \"bedroom\", \"name\": \"First Bedroom\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"passage1\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"toilet2\", \"type\": \"toilet\", \"name\": \"First Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed2\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"bed3\", \"type\": \"bedroom\", \"name\": \"Second Bedroom\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"passage1\", \"toilet3\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet3\", \"type\": \"toilet\", \"name\": \"Second Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed3\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"terrace\", \"type\": \"terrace\", \"name\": \"Open Terrace\", \"floor\": 1, \"area_min_m2\": 8.0, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"rear\"}], \"notes\": \"Connected toilet1 to living to ensure it is reachable from the entrance room.\"}"
+  ],
+  "R2": [
+   "{\n  \"reasoning\": \"The plot size is 9.14 x 12.19 m with the road on the north. The buildable footprint is roughly 6.8 x 9.3 m (~63.2 m2 per floor). Ground floor accommodates parking at the front, living room, kitchen, a pooja room, a common toilet, and the stair. First floor accommodates two bedrooms, a toilet stacked above the ground floor toilet, and a large terrace to make up the floor area balance.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking1\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 14.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"parking1\", \"kitchen\", \"toiletg\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 9.0,\n      \"adjacent_to\": [\"living\", \"pooja\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"kitchen\"],\n      \"zone\": \"public\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"toiletg\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Master Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 16.0,\n      \"adjacent_to\": [\"passage1\", \"toilet1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\"passage1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"First Floor Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\"bed1\", \"passage1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"passage1\",\n      \"type\": \"passage\",\n      \"name\": \"First Floor Passage\",\n      \"floor\": 1,\n      \"area_min_m2\": 4.0,\n      \"area_max_m2\": 8.0,\n      \"adjacent_to\": [\"bed1\", \"bed2\", \"toilet1\", \"terrace1\", \"stair\"],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [\"passage1\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"All requested rooms are present. Toilets are stacked vertically. Stair and passage correctly connect all areas.\"\n}"
+  ],
+  "R3": [
+   "{\n  \"reasoning\": \"We plan a G+1 house with a footprint of about 68 m2 per floor. Ground floor contains parking, living, kitchen, pooja, a bedroom, and a toilet. First floor contains two bedrooms, two toilets, a family room, and a terrace to balance the floor area.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking1\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 14.0,\n      \"area_max_m2\": 22.0,\n      \"adjacent_to\": [\"kitchen\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 10.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Ground Bedroom\",\n      \"floor\": 0,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\"toilet1\", \"stair\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.2,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"family\",\n      \"type\": \"family\",\n      \"name\": \"Family Room\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"stair\", \"bed2\", \"bed3\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom 1\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"family\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"First Toilet 1\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.2,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed2\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"bed3\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom 2\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"family\", \"toilet3\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"right\"\n    },\n    {\n      \"id\": \"toilet3\",\n      \"type\": \"toilet\",\n      \"name\": \"First Toilet 2\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.2,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed3\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"right\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 25.0,\n      \"adjacent_to\": [\"family\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"All required rooms are present. Stair is internal and linked properly across floors.\"\n}",
+   "{\"reasoning\": \"Reduced the number of doors on the family room by connecting bedrooms to a passage instead, and slightly adjusted room sizes to avoid overcrowding.\", \"entrance\": \"living\", \"rooms\": [{\"id\": \"parking1\", \"type\": \"parking\", \"name\": \"Parking\", \"floor\": 0, \"area_min_m2\": 14.0, \"area_max_m2\": 22.0, \"adjacent_to\": [], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"living\", \"type\": \"living\", \"name\": \"Living Room\", \"floor\": 0, \"area_min_m2\": 12.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"kitchen\", \"stair\", \"pooja\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"pooja\", \"type\": \"pooja\", \"name\": \"Pooja Room\", \"floor\": 0, \"area_min_m2\": 2.5, \"area_max_m2\": 4.5, \"adjacent_to\": [\"living\"], \"zone\": \"public\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"kitchen\", \"type\": \"kitchen\", \"name\": \"Kitchen\", \"floor\": 0, \"area_min_m2\": 5.5, \"area_max_m2\": 9.0, \"adjacent_to\": [\"living\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"bed1\", \"type\": \"bedroom\", \"name\": \"Ground Bedroom\", \"floor\": 0, \"area_min_m2\": 9.5, \"area_max_m2\": 14.0, \"adjacent_to\": [\"stair\", \"toilet1\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet1\", \"type\": \"toilet\", \"name\": \"Ground Toilet\", \"floor\": 0, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"passage1\", \"type\": \"passage\", \"name\": \"First Passage\", \"floor\": 1, \"area_min_m2\": 6.0, \"area_max_m2\": 10.0, \"adjacent_to\": [\"stair\", \"bed2\", \"bed3\", \"toilet2\", \"toilet3\"], \"zone\": \"public\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed2\", \"type\": \"bedroom\", \"name\": \"First Bedroom 1\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet2\", \"type\": \"toilet\", \"name\": \"First Toilet 1\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed2\", \"passage1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"bed3\", \"type\": \"bedroom\", \"name\": \"First Bedroom 2\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\", \"toilet3\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"right\"}, {\"id\": \"toilet3\", \"type\": \"toilet\", \"name\": \"First Toilet 2\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.5, \"adjacent_to\": [\"bed3\", \"passage1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"right\"}, {\"id\": \"terrace1\", \"type\": \"terrace\", \"name\": \"Open Terrace\", \"floor\": 1, \"area_min_m2\": 8.0, \"area_max_m2\": 20.0, \"adjacent_to\": [\"passage1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}], \"notes\": \"Plan revised to use a passage on the first floor and streamline connections.\"}"
+  ],
+  "R4": [
+   "{\n  \"reasoning\": \"The footprint is about 84 square meters per floor. Ground floor contains parking, living, kitchen, a toilet, and the stair. First floor contains two bedrooms, a common toilet, a terrace, and connects to the stair.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 25.0,\n      \"adjacent_to\": [\"parking\", \"kitchen\", \"toilet1\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 12.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Master Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"stair\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"stair\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"First Floor Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 25.0,\n      \"adjacent_to\": [\"bed2\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"First floor toilet sits above ground floor toilet. All rooms meet minimum sizing and adjacency constraints.\"\n}",
+   "{\n  \"reasoning\": \"We reduce the number of doors connected to the living room by routing access through a passage or directly linking adjacent spaces. We also adjust area ranges to ensure the solver can easily fit rooms on both floors.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 22.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 16.0,\n      \"area_max_m2\": 24.0,\n      \"adjacent_to\": [\"parking\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 12.0,\n      \"adjacent_to\": [\"stair\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"stair\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Master Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"stair\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 16.0,\n      \"adjacent_to\": [\"stair\", \"terrace1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"First Floor Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 25.0,\n      \"adjacent_to\": [\"bed2\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"Living room door connections reduced. All constraints satisfied.\"\n}"
+  ],
+  "R5": [
+   "{\n  \"reasoning\": \"The footprint is 6.8 x 9.3 m giving about 63 m2 per floor. Ground floor contains parking, living room, kitchen, pooja, one bedroom, and one toilet. First floor contains two bedrooms, two toilets, a passage, and a large terrace to match the area budget.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking1\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 14.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"parking1\", \"kitchen\", \"pooja\", \"bed1\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 9.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 2.5,\n      \"area_max_m2\": 4.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Ground Bedroom\",\n      \"floor\": 0,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 13.0,\n      \"adjacent_to\": [\"living\", \"toilet1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"passage1\",\n      \"type\": \"passage\",\n      \"name\": \"First Floor Passage\",\n      \"floor\": 1,\n      \"area_min_m2\": 5.0,\n      \"area_max_m2\": 8.0,\n      \"adjacent_to\": [\"stair\", \"bed2\", \"bed3\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\"passage1\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"Attached Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\"bed2\", \"passage1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed3\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\"passage1\", \"toilet3\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet3\",\n      \"type\": \"toilet\",\n      \"name\": \"Common Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 4.5,\n      \"adjacent_to\": [\"bed3\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 20.0,\n      \"adjacent_to\": [\"passage1\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"Plan includes 3 bedrooms, 3 toilets, parking, pooja, living, kitchen, and a terrace on the first floor to balance the area.\"\n}",
+   "{\"reasoning\": \"Reduced room sizes to lower floor fullness percentages, and reduced the number of doors connected to the living room to avoid congestion and solver conflicts.\", \"entrance\": \"living\", \"rooms\": [{\"id\": \"parking1\", \"type\": \"parking\", \"name\": \"Parking\", \"floor\": 0, \"area_min_m2\": 10.0, \"area_max_m2\": 15.0, \"adjacent_to\": [\"living\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"living\", \"type\": \"living\", \"name\": \"Living Room\", \"floor\": 0, \"area_min_m2\": 12.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"kitchen\", \"parking1\", \"stair\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"kitchen\", \"type\": \"kitchen\", \"name\": \"Kitchen\", \"floor\": 0, \"area_min_m2\": 5.0, \"area_max_m2\": 8.0, \"adjacent_to\": [\"living\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"pooja\", \"type\": \"pooja\", \"name\": \"Pooja Room\", \"floor\": 0, \"area_min_m2\": 2.0, \"area_max_m2\": 3.5, \"adjacent_to\": [\"bed1\"], \"zone\": \"public\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed1\", \"type\": \"bedroom\", \"name\": \"Ground Bedroom\", \"floor\": 0, \"area_min_m2\": 9.0, \"area_max_m2\": 14.0, \"adjacent_to\": [\"toilet1\", \"pooja\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet1\", \"type\": \"toilet\", \"name\": \"Ground Toilet\", \"floor\": 0, \"area_min_m2\": 2.8, \"area_max_m2\": 4.0, \"adjacent_to\": [\"bed1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"passage1\", \"type\": \"passage\", \"name\": \"First Floor Passage\", \"floor\": 1, \"area_min_m2\": 4.0, \"area_max_m2\": 7.0, \"adjacent_to\": [\"bed2\", \"bed3\", \"stair\", \"toilet2\", \"terrace1\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed2\", \"type\": \"bedroom\", \"name\": \"First Bedroom\", \"floor\": 1, \"area_min_m2\": 9.5, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"toilet2\", \"type\": \"toilet\", \"name\": \"Attached Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.0, \"adjacent_to\": [\"bed2\", \"passage1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"bed3\", \"type\": \"bedroom\", \"name\": \"Second Bedroom\", \"floor\": 1, \"area_min_m2\": 9.5, \"area_max_m2\": 15.0, \"adjacent_to\": [\"passage1\", \"toilet3\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet3\", \"type\": \"toilet\", \"name\": \"Common Toilet\", \"floor\": 1, \"area_min_m2\": 2.8, \"area_max_m2\": 4.0, \"adjacent_to\": [\"bed3\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"terrace1\", \"type\": \"terrace\", \"name\": \"Open Terrace\", \"floor\": 1, \"area_min_m2\": 8.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"passage1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"rear\"}], \"notes\": \"Adjusted room sizes and connectivity to reduce floor fullness and door density on the living room.\"}",
+   "{\n  \"reasoning\": \"Connected pooja, bed1, and toilet1 directly to the living room so they can be reached from the main entrance.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking1\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"kitchen\", \"parking1\", \"stair\", \"pooja\", \"bed1\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 5.0,\n      \"area_max_m2\": 8.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 2.0,\n      \"area_max_m2\": 3.5,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Ground Bedroom\",\n      \"floor\": 0,\n      \"area_min_m2\": 9.0,\n      \"area_max_m2\": 14.0,\n      \"adjacent_to\": [\"toilet1\", \"living\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 2.8,\n      \"area_max_m2\": 4.0,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"passage1\",\n      \"type\": \"passage\",\n      \"name\": \"First Floor Passage\",\n      \"floor\": 1,\n      \"area_min_m2\": 4.0,\n      \"area_max_m2\": 7.0,\n      \"adjacent_to\": [\"bed2\", \"bed3\", \"stair\", \"toilet2\", \"terrace1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 9.5,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"passage1\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"Attached Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 2.8,\n      \"area_max_m2\": 4.0,\n      \"adjacent_to\": [\"bed2\", \"passage1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed3\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 9.5,\n      \"area_max_m2\": 15.0,\n      \"adjacent_to\": [\"passage1\", \"toilet3\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet3\",\n      \"type\": \"toilet\",\n      \"name\": \"Common Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 2.8,\n      \"area_max_m2\": 4.0,\n      \"adjacent_to\": [\"bed3\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 8.0,\n      \"area_max_m2\": 16.0,\n      \"adjacent_to\": [\"passage1\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    }\n  ],\n  \"notes\": \"Fixed reachability issues on the ground floor by properly linking ground rooms to the living room entrance.\"\n}"
+  ],
+  "R6": [
+   "{\n  \"reasoning\": \"The buildable footprint is approximately 6.8 x 12.4 m yielding about 84.3 m2 per floor. Ground floor contains parking, living room, kitchen, pooja, one bedroom, one toilet, and the stair. First floor holds two bedrooms, two toilets, a passage, and a large terrace to balance the area budget. Toilets on the first floor align over the ground floor toilet.\",\n  \"entrance\": \"living\",\n  \"rooms\": [\n    {\n      \"id\": \"parking1\",\n      \"type\": \"parking\",\n      \"name\": \"Parking\",\n      \"floor\": 0,\n      \"area_min_m2\": 15.0,\n      \"area_max_m2\": 22.0,\n      \"adjacent_to\": [\"living\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"living\",\n      \"type\": \"living\",\n      \"name\": \"Living Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 14.0,\n      \"area_max_m2\": 22.0,\n      \"adjacent_to\": [\"parking1\", \"kitchen\", \"stair\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"kitchen\",\n      \"type\": \"kitchen\",\n      \"name\": \"Kitchen\",\n      \"floor\": 0,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 10.0,\n      \"adjacent_to\": [\"living\", \"pooja\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"right\"\n    },\n    {\n      \"id\": \"pooja\",\n      \"type\": \"pooja\",\n      \"name\": \"Pooja Room\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.0,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"kitchen\"],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed1\",\n      \"type\": \"bedroom\",\n      \"name\": \"Ground Bedroom\",\n      \"floor\": 0,\n      \"area_min_m2\": 11.0,\n      \"area_max_m2\": 16.0,\n      \"adjacent_to\": [\"toilet1\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet1\",\n      \"type\": \"toilet\",\n      \"name\": \"Ground Toilet\",\n      \"floor\": 0,\n      \"area_min_m2\": 3.5,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed1\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"passage1\",\n      \"type\": \"passage\",\n      \"name\": \"First Passage\",\n      \"floor\": 1,\n      \"area_min_m2\": 6.0,\n      \"area_max_m2\": 10.0,\n      \"adjacent_to\": [\"stair\", \"bed2\", \"bed3\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": false,\n      \"preferred_side\": \"any\"\n    },\n    {\n      \"id\": \"bed2\",\n      \"type\": \"bedroom\",\n      \"name\": \"First Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"passage1\", \"toilet2\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"toilet2\",\n      \"type\": \"toilet\",\n      \"name\": \"Attached Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.5,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed2\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"front\"\n    },\n    {\n      \"id\": \"bed3\",\n      \"type\": \"bedroom\",\n      \"name\": \"Second Bedroom\",\n      \"floor\": 1,\n      \"area_min_m2\": 12.0,\n      \"area_max_m2\": 18.0,\n      \"adjacent_to\": [\"passage1\", \"toilet3\"],\n      \"zone\": \"private\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"toilet3\",\n      \"type\": \"toilet\",\n      \"name\": \"Common Toilet\",\n      \"floor\": 1,\n      \"area_min_m2\": 3.5,\n      \"area_max_m2\": 5.0,\n      \"adjacent_to\": [\"bed3\"],\n      \"zone\": \"service\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"rear\"\n    },\n    {\n      \"id\": \"terrace1\",\n      \"type\": \"terrace\",\n      \"name\": \"Open Terrace\",\n      \"floor\": 1,\n      \"area_min_m2\": 10.0,\n      \"area_max_m2\": 25.0,\n      \"adjacent_to\": [\"passage1\"],\n      \"zone\": \"public\",\n      \"outside_wall\": true,\n      \"preferred_side\": \"right\"\n    }\n  ],\n  \"notes\": \"All requested rooms are present, including 3 bedrooms and 3 toilets with proper vertical stacking. Ground floor toilet1 sits under toilet3.\"\n}",
+   "{\"reasoning\": \"Fixed connectivity: linked bed1 and toilet1 to the living room or stair so they can be reached from the main entrance.\", \"entrance\": \"living\", \"rooms\": [{\"id\": \"parking1\", \"type\": \"parking\", \"name\": \"Parking\", \"floor\": 0, \"area_min_m2\": 15.0, \"area_max_m2\": 22.0, \"adjacent_to\": [\"living\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"living\", \"type\": \"living\", \"name\": \"Living Room\", \"floor\": 0, \"area_min_m2\": 14.0, \"area_max_m2\": 22.0, \"adjacent_to\": [\"parking1\", \"kitchen\", \"stair\", \"bed1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"kitchen\", \"type\": \"kitchen\", \"name\": \"Kitchen\", \"floor\": 0, \"area_min_m2\": 6.0, \"area_max_m2\": 10.0, \"adjacent_to\": [\"living\", \"pooja\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"right\"}, {\"id\": \"pooja\", \"type\": \"pooja\", \"name\": \"Pooja Room\", \"floor\": 0, \"area_min_m2\": 3.0, \"area_max_m2\": 5.0, \"adjacent_to\": [\"kitchen\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed1\", \"type\": \"bedroom\", \"name\": \"Ground Bedroom\", \"floor\": 0, \"area_min_m2\": 11.0, \"area_max_m2\": 16.0, \"adjacent_to\": [\"living\", \"toilet1\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet1\", \"type\": \"toilet\", \"name\": \"Ground Toilet\", \"floor\": 0, \"area_min_m2\": 3.5, \"area_max_m2\": 5.0, \"adjacent_to\": [\"bed1\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"passage1\", \"type\": \"passage\", \"name\": \"First Passage\", \"floor\": 1, \"area_min_m2\": 6.0, \"area_max_m2\": 10.0, \"adjacent_to\": [\"stair\", \"bed2\", \"bed3\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": false, \"preferred_side\": \"any\"}, {\"id\": \"bed2\", \"type\": \"bedroom\", \"name\": \"First Bedroom\", \"floor\": 1, \"area_min_m2\": 12.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"passage1\", \"toilet2\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"toilet2\", \"type\": \"toilet\", \"name\": \"Attached Toilet\", \"floor\": 1, \"area_min_m2\": 3.5, \"area_max_m2\": 5.0, \"adjacent_to\": [\"bed2\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"front\"}, {\"id\": \"bed3\", \"type\": \"bedroom\", \"name\": \"Second Bedroom\", \"floor\": 1, \"area_min_m2\": 12.0, \"area_max_m2\": 18.0, \"adjacent_to\": [\"passage1\", \"toilet3\"], \"zone\": \"private\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"toilet3\", \"type\": \"toilet\", \"name\": \"Common Toilet\", \"floor\": 1, \"area_min_m2\": 3.5, \"area_max_m2\": 5.0, \"adjacent_to\": [\"bed3\"], \"zone\": \"service\", \"outside_wall\": true, \"preferred_side\": \"rear\"}, {\"id\": \"terrace1\", \"type\": \"terrace\", \"name\": \"Open Terrace\", \"floor\": 1, \"area_min_m2\": 10.0, \"area_max_m2\": 25.0, \"adjacent_to\": [\"passage1\"], \"zone\": \"public\", \"outside_wall\": true, \"preferred_side\": \"right\"}], \"notes\": \"Connected bed1 directly to the living room.\"}"
+  ]
+ }
+}

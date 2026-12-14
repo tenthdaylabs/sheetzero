@@ -1,0 +1,50 @@
+[
+ {
+  "level": "error",
+  "code": "opening_overlap",
+  "msg": "Two openings overlap on wall GF_S.",
+  "where": "opening 12 on GF_S"
+ },
+ {
+  "level": "warn",
+  "code": "bath_width",
+  "msg": "1.18 m clear width is under the 1.2 m guideline for a bathroom.",
+  "where": "Attached Toilet 2 (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "bath_width",
+  "msg": "1.18 m clear width is under the 1.2 m guideline for a bathroom.",
+  "where": "Common Toilet (GF)"
+ },
+ {
+  "level": "warn",
+  "code": "bath_width",
+  "msg": "1.03 m clear width is under the 1.2 m guideline for a bathroom.",
+  "where": "Attached Toilet (GF)"
+ },
+ {
+  "level": "error",
+  "code": "setback_left",
+  "msg": "The building crosses the left setback line by 0.12 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_right",
+  "msg": "The building crosses the right setback line by 0.07 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_front",
+  "msg": "The building crosses the front setback line by 0.12 m.",
+  "where": "plot"
+ },
+ {
+  "level": "error",
+  "code": "setback_rear",
+  "msg": "The building crosses the rear setback line by 0.07 m.",
+  "where": "plot"
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "T20": {
+  "rule_issues_by_level": {
+   "warn": 3
+  },
+  "drawn": [
+   "GF",
+   "F1"
+  ],
+  "errors": [],
+  "warnings": [
+   {
+    "level": "warn",
+    "code": "door_width",
+    "msg": "Door is 0.70 m wide. Guideline minimum is 0.75 m.",
+    "where": "opening 3 on GF_p1"
+   },
+   {
+    "level": "warn",
+    "code": "door_width",
+    "msg": "Door is 0.70 m wide. Guideline minimum is 0.75 m.",
+    "where": "opening 17 on F1_p2"
+   },
+   {
+    "level": "warn",
+    "code": "window_area",
+    "msg": "Windows give 0.92 sq m, which is 5% of the floor. Guideline is at least 10.0% (1.94 sq m).",
+    "where": "Living Room (GF)"
+   }
+  ]
+ },
+ "T27": {
+  "rule_issues_by_level": {
+   "warn": 2
+  },
+  "drawn": [
+   "GF"
+  ],
+  "errors": [],
+  "warnings": [
+   {
+    "level": "warn",
+    "code": "window_area",
+    "msg": "Windows give 1.04 sq m, which is 6% of the floor. Guideline is at least 10.0% (1.74 sq m).",
+    "where": "Living Room (GF)"
+   },
+   {
+    "level": "warn",
+    "code": "window_area",
+    "msg": "Windows give 1.56 sq m, which is 11% of the floor. Guideline is at least 12.5% (1.78 sq m).",
+    "where": "Kitchen (GF)"
+   }
+  ]
+ },
+ "T33": {
+  "rule_issues_by_level": {
+   "warn": 2
+  },
+  "drawn": [
+   "GF"
+  ],
+  "errors": [],
+  "warnings": [
+   {
+    "level": "warn",
+    "code": "room_area",
+    "msg": "8.2 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+    "where": "Home office (GF)"
+   },
+   {
+    "level": "warn",
+    "code": "room_area",
+    "msg": "9.3 sq m clear is under the 9.5 sq m guideline for a habitable room.",
+    "where": "Bedroom 2 (GF)"
+   }
+  ]
+ }
+}

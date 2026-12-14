@@ -80,8 +80,24 @@ def run(a, report):
     if "blend" in outputs:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(a.out, "model.blend"))
         report["files"]["blend"] = "model.blend"
+    cams = {}
     if outputs & {"stills", "turntable"}:
-        core.setup_light(sc)
+        sun_az = -35.0
+        if spec["kind"] == "building" and spec.get("plot"):
+            # The setting is added only now, after the checks, the 3D model export and the .blend file: it is for the
+            # picture only, not part of the design, and is never measured or exported.
+            import setting
+            from shared import setting as setting_plan
+            made = setting.build(spec, core.HORIZON)
+            if made:
+                report["setting"] = setting_plan.NOTE
+                sun_az = setting_plan.sun_azimuth(spec)
+                aspect = {"draft": 960 / 540, "standard": 1600 / 900, "final": 1920 / 1080}.get(a.quality, 960 / 540)
+                for v in ("hero", "rear"):
+                    c = setting_plan.hero_camera(spec, aspect, v)
+                    if c:
+                        cams[v] = c
+        core.setup_light(sc, sun_az)
         report["render"] = core.setup_render(sc, a.quality, {"gpu": not a.no_gpu})
     if "stills" in outputs:
         if spec["kind"] == "building":
@@ -100,12 +116,16 @@ def run(a, report):
                 cam.location = (lo.x - 14, -1.8, dk + 1.7)
                 tgt = Vector(((lo.x + hi.x) / 2, 0, dk + 1.5))
                 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
+            elif name in cams:
+                core.level_view(sc, cams[name])
             else:
                 core.frame_view(sc, d, lo, hi, ortho=ortho)
             fn = "render_%s.png" % name
             # Side views look exactly level, like a drawing. The ground and the very wide river or road
-            # planes would otherwise rise behind the structure as a band, so they are hidden for these views.
-            hidden = [ob for ob in sc.objects if name in ("front", "elevation") and (ob.get("kind") == "ground" or ob.get("wide"))]
+            # planes would otherwise rise behind the structure as a band, so they are hidden for these views,
+            # and so is the setting (its front wall would stand in front of the house).
+            hidden = [ob for ob in sc.objects if name in ("front", "elevation")
+                      and (ob.get("kind") == "ground" or ob.get("wide") or ob.get("setting"))]
             for ob in hidden:
                 ob.hide_render = True
             if core.render_still(sc, os.path.join(a.out, fn), report["render"]):

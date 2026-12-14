@@ -19,5 +19,10 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+%PY% -c "import ortools" >nul 2>nul
+if errorlevel 1 (
+  echo Note: design by brief needs the layout solver. Install it with:  %PY% -m pip install -r requirements-design.txt
+  echo Everything else works without it.
+)
 %PY% "%~dp0server\server.py" %*
 pause
