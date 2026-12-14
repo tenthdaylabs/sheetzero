@@ -93,7 +93,7 @@ All on a 2-core computer. The test sets are frozen in `experiments/brief_to_layo
 | 13 Dec 2026 | Solver speed with walls, 13 programmes | first plan in a median 1.3 s per floor (6.9 s before the speed work) |
 | 14 Dec 2026 | Route A on test set 2 (16 unseen briefs) | see `experiments/brief_to_layout/results/` and the set 2 report |
 | 14 Dec 2026 | The standard room list (no model) on both test sets | see the set 2 report |
-| 14 Dec 2026 | Twelve briefs of my own through the endpoints, standard room list, no key | 9 gave plans (11 to 57 s), 1 refused correctly in 1 s, 1 named conflict, 1 undecided; the 29 projects made from them had no rule error |
+| 14 Dec 2026 | Twelve briefs of my own through the endpoints, standard room list, no key | 9 gave plans (12 to 57 s), 1 refused correctly in 1 s, 1 named conflict, 1 undecided; the 29 projects made from them had no rule error |
 
 The full reports are in `experiments/brief_to_layout/results/REPORT-*.md`.
 
