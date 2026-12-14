@@ -21,9 +21,9 @@ Added
 - A setting round the house in renders and in the live view: road, pavement, compound wall, a drive and gate to the porch, a wicket gate at the main door, and trees. It is for the picture only and not part of the design.
 - Stair rule: the stair box runs along the plot depth, sized by the app's own stair arithmetic, and the door into it sits where the app's dog-leg starts (the road-side edge, or a side wall near that end).
 - Toilet stacking is a scored preference; when an upstairs toilet does not sit over a toilet below, the card says it needs its own pipe shaft.
-- Big plots get a footprint sized from the room list, so 40 x 60 ft and 50 x 80 ft briefs decide within the time limit.
+- Big plots get a footprint sized from the room list. On a two-core computer a four-bedroom house on 40 x 60 ft now gives two plans in 57 seconds; a larger one on 50 x 80 ft (four bedrooms with a study, a store, a pooja room and parking) was still not decided within the minute in three runs out of three. See "What it cannot do yet" in the README.
 - Every design job answers within 60 seconds (config `design.job_seconds`).
-- Plans are ranked with the widest living room first.
+- Plans are ranked by the living room's width and proportion together, best first.
 - The setting follows the setbacks: where the house comes within 0.6 m of the plot line there is no compound wall, pier, railing or gate beside it, so nothing stands in front of or inside the house wall.
 
 Changed
