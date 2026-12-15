@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0, 15 December 2026
+
+See the house inside and out, build renders that look like a real house, and drag objects into the rooms.
+
+Added
+- See the house, inside and outside, with no Blender build: spin the live model once round the house, step inside any room at eye height and look all the way round (marks on the doors step to the next room or up the stair), and a cutaway of each storey. From Blender, as build options: a 360 picture of each room with a viewer in the Renders tab, a cutaway of each storey, a dusk picture with the lights on, a walkthrough video, and the turntable set in the plot. `shared/furnish.py` and `shared/inside.py` build the furniture, finishes and standing points, shared by the live view and the build.
+- Much clearer Blender renders: a real sun and sky, procedural plaster, glass, wood and tile, a better road, paving, compound wall, trees and plants, sun patches in the rooms, and a proper dusk view. Picked colours still come out close to what you picked in the day views.
+- `shared/catalogue.py`: an "Add objects" panel in the 3D-model tab with 41 furniture and fitting objects across 10 categories, searchable, dragged into the rooms and moved, turned or deleted in the live view, drawn in the Blender render too. New edit operations `place_add`, `place_move`, `place_rotate` and `place_delete`, so Undo and Redo cover them.
+- Furniture, finishes, the setting and placed objects are all for the picture only, not part of the design: a build with them and the same build without them give the same model file to the byte, the same quantities and the same drawings.
+
+GPU
+- The Blender build uses a GPU (OptiX, CUDA, HIP, oneAPI or Metal) when `config.json` has `"gpu": true` and a card is found, and says in the build report which device it used; otherwise it renders on the CPU.
+
 ## 0.6.0, 14 December 2026
 
 Describe your house. A sentence or a short form becomes up to three checked plans, and one click turns a plan into a normal project.

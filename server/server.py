@@ -21,10 +21,10 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from shared import assist, blender, drawings, dxf, edits, generate, look, quantities, rules, settings, solids  # noqa: E402
+from shared import assist, blender, catalogue, drawings, dxf, edits, furnish, generate, inside, look, quantities, rules, settings, solids  # noqa: E402
 from shared.outputs import write_drawings  # noqa: E402
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 WEB = os.path.join(ROOT, "web")
 PROJECTS = os.path.abspath(settings.env("PROJECTS")[0] or os.path.join(ROOT, "projects"))
 ARCHIVE = os.path.join(PROJECTS, "_archive")
@@ -323,7 +323,33 @@ def model_of(spec):
     if spec.get("kind") != "building":
         return None
     sl = solids.solids(spec)
-    return {"solids": sl, "volumes": solids.volumes(sl), "bounds": solids.bounds(sl), "look": look.summary(spec)}
+    return {"solids": sl, "volumes": solids.volumes(sl), "bounds": solids.bounds(sl), "look": look.summary(spec), **inside_of(spec)}
+
+
+def inside_of(spec):
+    """Furniture, floor finishes and the rooms to step into, for the live view. For the picture only, not part of the
+    design: kept apart from the solids, so nothing here is counted, checked or exported. A design whose rooms cannot be
+    furnished still gets its model, with no furniture."""
+    try:
+        furn = furnish.furnish(spec)
+    except Exception:  # noqa: BLE001  the picture must never stop the model
+        furn = []
+    index = [i for i, r in enumerate(spec.get("rooms") or []) if isinstance(r, dict)]
+    flat = []
+    for k, f in enumerate(furn):
+        for s in f.get("solids") or []:
+            flat.append(dict(s, storey=f.get("storey"), room_index=index[k] if k < len(index) else None))
+    try:
+        rooms = inside.rooms(spec, furn)
+    except Exception:  # noqa: BLE001
+        rooms = []
+    try:
+        placed = catalogue.placed_solids(spec)
+    except Exception:  # noqa: BLE001  the picture must never stop the model
+        placed = []
+    note = furnish.NOTE.strip().rstrip(".")
+    return {"furniture": flat, "furniture_note": note[:1].upper() + note[1:] + ".", "rooms": rooms,
+            "placed": placed, "catalogue": catalogue.catalogue()}
 
 
 def create_project(spec, name):
@@ -359,6 +385,11 @@ def ensure_worker():
     if _worker is None:
         _worker = threading.Thread(target=worker, daemon=True)
         _worker.start()
+
+
+# What a build can be asked for. "inside" is the 360 room pictures with panos.json and a cutaway of each storey;
+# "dusk" the dusk still; "walkthrough" the walk video. These and the turntable are for the picture only.
+BUILD_OUTPUTS = ("stills", "glb", "turntable", "blend", "inside", "dusk", "walkthrough")
 
 
 def start_job(pid, quality, outputs):
@@ -551,6 +582,8 @@ class H(BaseHTTPRequestHandler):
                 return self.design_paths(method, parts)
             if parts == ["api", "edits", "schema"] and method == "GET":
                 return self.send(200, edits.schema())
+            if parts == ["api", "catalogue"] and method == "GET":
+                return self.send(200, {"items": catalogue.catalogue(), "categories": catalogue.categories()})
             if parts[:2] == ["api", "projects"]:
                 return self.projects(method, parts, q, units)
             self.send(404, {"error": "Not found"})
@@ -652,7 +685,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, quantities.quantities(spec, clean))
         if tail == "build" and method == "POST":
             b = self.body()
-            outs = [o for o in (b.get("outputs") or ["stills", "glb"]) if o in ("stills", "glb", "turntable", "blend")]
+            outs = [o for o in (b.get("outputs") or ["stills", "glb"]) if o in BUILD_OUTPUTS]
             quality = b.get("quality", "draft") if b.get("quality") in ("draft", "standard", "final") else "draft"
             return self.send(200, job_view(start_job(pid, quality, outs or ["glb"])))
         if tail == "duplicate" and method == "POST":

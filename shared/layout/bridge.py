@@ -126,7 +126,7 @@ def to_spec(plan, brief_id, brief):
         for r in rs:
             if r["type"] == "stair":
                 continue
-            rooms.append({"storey": name, "name": r["name"], "usage": USAGE.get(r["type"], "other"),
+            rooms.append({"storey": name, "name": r["name"], "usage": USAGE.get(r["type"], "other"), "type": r["type"],
                           "polygon": [P(r["x"], r["y"]), P(r["x"] + r["w"], r["y"]), P(r["x"] + r["w"], r["y"] + r["h"]), P(r["x"], r["y"] + r["h"])]})
     stairs = []
     if plan.get("stair"):

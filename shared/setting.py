@@ -13,7 +13,7 @@ What it holds, when the spec has a plot:
             side a low solid wall with a steel railing above, with a gate opening in front of the drive
   road      a kerb, a footpath and a strip of road along the road side of the plot, and a kerb on the far side
 
-hero_camera(spec, aspect) works out a still camera from the road side: three quarters on, a little above eye level,
+hero_camera(spec, aspect) works out a still camera from the road side: three quarters on, about eye height,
 level (upright walls stay upright), the whole house and some of the plot in frame, with the horizon in frame.
 The engine and the tests use it.
 
@@ -369,6 +369,113 @@ def trees(F):
     return out
 
 
+# ---------------------------------------------------------------- planting and the gate leaf, for the Blender pictures
+SHRUB_STEP = 1.2        # shrubs along the inside of the road wall, this far apart
+SHRUB_R = 0.32
+POT_R, POT_H = 0.2, 0.42
+GATE_LEAF_H = 1.35
+
+
+def extras(spec, house=None):
+    """Shrubs, potted plants and a sliding gate leaf, for the Blender pictures only (the live view does not draw them
+    yet). Shapes: "shrub" {"base": [x, y, 0], "r", "h"}, "pot" {"base", "r", "h"} (a pot with a plant in it), and the
+    gate leaf as box solids (frame and bars, part "gate"), slid open behind the road wall beside the drive's gate.
+    Nothing stands on the drive, a path, the steps, in the house, or between a road-side door, arch or window and the
+    road; a shrub keeps 0.6 m from the house."""
+    if not isinstance(spec, dict) or spec.get("kind") != "building" or not spec.get("plot"):
+        return []
+    F = Frame(spec["plot"])
+    W, D = F.W, F.D
+    (bu0, bu1, bv0, bv1), steps = house if house is not None else house_box(spec, F)
+    ways = entries(spec, F)
+    ops = [o for o in _ground_openings(spec, F) if o["faces_road"]]
+    sl = setting(spec, ((bu0, bu1, bv0, bv1), steps))
+    gates = [(t["min"], t["max"]) for t in sl if t["element"].startswith("setting:gate_pier_")]
+    road_walls = [_local_box(F, t["min"][0], t["min"][1], t["max"][0], t["max"][1]) for t in sl
+                  if t["part"] == "compound_wall" and t["element"].startswith("setting:wall_road_")]
+    piers = [_local_box(F, a[0], a[1], b[0], b[1]) for a, b in gates]
+    out = []
+
+    def free(u0, u1, v0, v1, clear_house=0.6):
+        if u0 < 0.05 or u1 > W - 0.05 or v1 > D - 0.05:
+            return False
+        if u1 > bu0 - clear_house and u0 < bu1 + clear_house and v1 > bv0 - clear_house and v0 < bv1 + clear_house:
+            return False
+        for e in ways:
+            if u1 > e["g0"] - 0.15 and u0 < e["g1"] + 0.15 and v0 < e["end"] + 0.05:
+                return False
+        for su0, su1, sv0, sv1 in steps:
+            if u1 > su0 - 0.1 and u0 < su1 + 0.1 and v1 > sv0 - 0.1 and v0 < sv1 + 0.1:
+                return False
+        for o in ops:
+            if v1 <= o["face"] + 1e-6 and u0 < o["u"] + o["half"] + 0.1 and u1 > o["u"] - o["half"] - 0.1:
+                return False
+        for p in piers + road_walls:
+            if u1 > p[0] - 0.02 and u0 < p[1] + 0.02 and v1 > p[2] - 0.02 and v0 < p[3] + 0.02:
+                return False
+        return True
+
+    def put(shape, u, v, r, h, k):
+        x, y = F.world(u, v)
+        out.append({"kind": "context", "element": "setting:%s_%d" % (shape, k), "part": shape, "colour": COLOURS["tree"],
+                    "shape": shape, "base": [_r(x), _r(y), 0.0], "r": _r(r), "h": _r(h),
+                    "min": [_r(x - r), _r(y - r), 0.0], "max": [_r(x + r), _r(y + r), _r(h)]})
+
+    # shrubs in a bed along the inside of the road wall
+    k = 0
+    for a0, a1, v0w, v1w in road_walls:
+        v = v1w + 0.05 + SHRUB_R
+        n = int((a1 - a0 - 0.3) / SHRUB_STEP)
+        for i in range(n + 1):
+            u = a0 + 0.15 + SHRUB_R + i * SHRUB_STEP
+            if u + SHRUB_R > a1:
+                break
+            r = SHRUB_R * (0.85 + 0.3 * ((i * 7 + 3) % 5) / 4)
+            if free(u - r, u + r, v - r, v + r, clear_house=0.35):
+                put("shrub", u, v, r, r * 1.7, k)
+                k += 1
+    # a pot either side of the main door's steps
+    k = 0
+    for su0, su1, sv0, sv1 in steps:
+        if sv1 - sv0 < 0.5:
+            continue
+        for u in (su0 - POT_R - 0.15, su1 + POT_R + 0.15):
+            for dv in (0.05, 0.25, 0.45):
+                v = max(sv0 + POT_R + dv, -FOOTPATH + POT_R + 0.3)
+                if v + POT_R <= sv1 + 0.3 and free(u - POT_R, u + POT_R, v - POT_R, v + POT_R, clear_house=0.0) \
+                        and not (u + POT_R > bu0 and u - POT_R < bu1 and v + POT_R > bv0):
+                    put("pot", u, v, POT_R, POT_H, k)
+                    k += 1
+                    break
+    # the gate leaf, slid open behind the road wall on the side with room for it
+    if gates and ways and road_walls:
+        g0, g1 = ways[0]["g0"], ways[0]["g1"]
+        L = g1 - g0
+        vv = INSET + WALL_T + 0.08
+        for side in (-1, 1):
+            u0 = g0 - PIER - L + 0.1 if side < 0 else g1 + PIER - 0.1
+            u1 = u0 + L
+            if u0 < 0.3 or u1 > W - 0.3:
+                continue
+            behind = [w for w in road_walls if w[0] <= u0 + 0.05 and w[1] >= u1 - 0.05]
+            if not behind or not free(u0, u1, vv, vv + 0.06, clear_house=0.3):
+                continue
+            c = vv + 0.03
+            S = lambda name, a0, a1, b0, b1, z0, z1: out.append(_solid(F, name, "gate", COLOURS["railing"], a0, a1, b0, b1, z0, z1))  # noqa: E731
+            S("gate_leaf:bottom", u0, u1, c - 0.025, c + 0.025, 0.08, 0.14)
+            S("gate_leaf:top", u0, u1, c - 0.025, c + 0.025, GATE_LEAF_H - 0.06, GATE_LEAF_H)
+            for uu in (u0, u1 - 0.05):
+                S("gate_leaf:post_%d" % int(uu > u0), uu, uu + 0.05, c - 0.025, c + 0.025, 0.08, GATE_LEAF_H)
+            n = max(2, int(L / 0.12))
+            for i in range(1, n):
+                uu = u0 + L * i / n
+                S("gate_leaf:bar_%d" % i, uu - 0.01, uu + 0.01, c - 0.01, c + 0.01, 0.14, GATE_LEAF_H - 0.06)
+            S("gate_leaf:wheel_a", u0 + 0.1, u0 + 0.22, c - 0.02, c + 0.02, 0.0, 0.08)
+            S("gate_leaf:wheel_b", u1 - 0.22, u1 - 0.1, c - 0.02, c + 0.02, 0.0, 0.08)
+            break
+    return out
+
+
 def gate(spec):
     """The main gate on the road side, in spec coordinates: {"side", "a": [x, y], "b": [x, y]} (the two ends of the
     opening on the plot boundary), or None."""
@@ -463,7 +570,7 @@ def hero_camera(spec, aspect=16 / 9, view="hero", lens=35.0, angle=34.0, margin=
     du, dv = sgn_u * math.sin(a), sgn_v * math.cos(a)          # from the house towards the camera, road frame
     dx, dy = F.world_dir(du, dv)
     cx, cy = F.world(cu, cv)
-    h = lo[2] + 1.7 + 0.3 * H                                   # a little above eye level
+    h = lo[2] + 1.6 + 0.12 * H                                  # about eye height, a person standing on the road
     look_xy = (-dx, -dy)
     aspect = float(aspect)
     hw, hh = 18.0 * (1 - margin), 18.0 / aspect * (1 - margin)

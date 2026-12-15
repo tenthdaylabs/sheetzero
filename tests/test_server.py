@@ -37,7 +37,7 @@ def call(base, path, method="GET", body=None, raw=False):
 
 def test_state_and_index(base):
     code, st = call(base, "/api/state")
-    assert code == 200 and st["version"] == "0.6.0" and len(st["templates"]) == 7
+    assert code == 200 and st["version"] == "0.7.0" and len(st["templates"]) == 7
     code, html = call(base, "/")
     assert code == 200 and "SheetZero" in html and "Tenth Day Labs" in html
 
@@ -108,3 +108,35 @@ def test_build_route(base):
         assert job["status"] == "done", job
     else:
         assert job["status"] == "failed" and "Blender was not found" in job["msg"]
+
+
+def test_catalogue_route(base):
+    code, d = call(base, "/api/catalogue")
+    assert code == 200
+    assert d["categories"] and d["items"]
+    ids = [it["id"] for it in d["items"]]
+    assert "sofa_3seat" in ids and "ceiling_fan" in ids
+    for it in d["items"]:
+        assert {"id", "name", "category", "tags", "size", "footprint"} <= set(it)
+
+
+def test_placed_rides_alongside_furniture(base):
+    from shared import catalogue
+    code, d = call(base, "/api/projects", "POST", {"template": "house_30x40"})
+    pid = d["meta"]["id"]
+    code, before = call(base, "/api/projects/%s/solids" % pid)
+    assert code == 200 and before["placed"] == []
+    assert isinstance(before["catalogue"], list) and any(it["id"] == "sofa_3seat" for it in before["catalogue"])
+    storey = before["rooms"][0]["storey"] if before.get("rooms") else "GF"
+    code, r = call(base, "/api/projects/%s/edit" % pid, "POST",
+                   {"op": "place_add", "id": "sofa_3seat", "storey": storey, "pos": [3, 2], "yaw": 90})
+    assert code == 200 and r["ok"], r
+    code, after = call(base, "/api/projects/%s/solids" % pid)
+    assert code == 200
+    # the placed object appears alongside furniture, but the measured model does not change
+    assert len(after["placed"]) >= 1
+    assert after["placed"][0]["element"].startswith("placed:0:sofa_3seat")
+    assert after["solids"] == before["solids"]
+    assert after["volumes"] == before["volumes"]
+    assert after["bounds"] == before["bounds"]
+    call(base, "/api/projects/%s/archive" % pid, "POST")

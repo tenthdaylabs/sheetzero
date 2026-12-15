@@ -459,3 +459,83 @@ details[open]>summary .dzsumx .o{display:inline}
 
 /* one or two plans use the whole width */
 @media (min-width:901px){.dzgrid.n2{grid-template-columns:1fr 1fr}.dzgrid.n1{grid-template-columns:1fr}}
+
+/* seeing the house in the live view: spin, step inside, cutaway (web/editor.js, web/inside.js) */
+.seebar{margin-top:-2px;padding:6px 8px;background:var(--sheet);border:1px solid var(--rule);border-radius:6px}
+.seebar #edSpin[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seebar select{max-width:220px}
+.seebar .furncheck{color:var(--soft)}
+.waymarks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.waymark{position:absolute;left:0;top:0;pointer-events:auto;border:1.5px solid var(--ink);background:rgba(251,252,253,.93);color:var(--ink);
+  border-radius:99px;padding:6px 12px 6px 26px;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(20,33,61,.25)}
+.waymark::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--mintbg)}
+.waymark.outside::before{background:var(--ink)}
+.waymark.up::before,.waymark.down::before{border-radius:1px}
+.waymark:hover,.waymark:focus-visible{background:var(--mintbg);border-color:var(--green)}
+.roominfo{position:absolute;left:10px;top:26px;max-width:min(330px,calc(100% - 20px));background:rgba(251,252,253,.92);border:1.5px solid var(--ink);
+  border-left:6px solid var(--green);padding:6px 10px;display:grid;gap:1px;font-size:13px}
+.roominfo .small{font-size:12.5px}
+.roominfo[hidden]{display:none}
+.roominfo b{font-size:16px}
+.roominfo .link{font-size:13px}
+@media (max-width:900px){
+  .seebar{gap:6px 8px}
+  .seebar select{max-width:none;flex:1}
+  .waymark{padding:9px 14px 9px 28px;font-size:14px}
+  .roominfo{top:auto;bottom:40px;left:8px}
+}
+.buildbar .extras{display:inline-flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.rhead{margin:22px 0 8px}
+.panosec{margin-bottom:8px}
+.pano{position:relative;width:100%;height:min(62vh,640px);min-height:320px;border:1.5px solid var(--ink);background:#DCE5EC;overflow:hidden}
+.pano canvas{display:block;width:100%;height:100%}
+.pano .hint{position:absolute;left:8px;bottom:8px;font-size:12.5px;background:rgba(251,252,253,.85);padding:3px 8px;pointer-events:none}
+.waymark.nopic{opacity:.7;cursor:default;border-style:dashed}
+@media (max-width:900px){.pano{height:56vh}.buildbar .extras{flex-basis:100%}}
+#viewer.inside .hint,#viewer.inside .settingnote{display:none}
+@media (max-width:900px){.roominfo{bottom:8px;padding:4px 8px}.roominfo b{font-size:15px}.roominfo .small{font-size:12px;line-height:1.3}}
+.roominfo .rline{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.roominfo .more{margin-left:auto}
+.roominfo:not(.open) .rmore{display:none}
+@media (max-width:900px){.roominfo{right:8px;max-width:none}}
+
+/* ---------------------------------------------------------------- the object catalogue, docked over the 3D view */
+.catmin{position:absolute;left:8px;top:8px;z-index:4;border:1.5px solid var(--ink);background:rgba(251,252,253,.93);color:var(--ink);
+  border-radius:5px;padding:6px 12px;font-weight:600;cursor:pointer}
+.catmin:hover,.catmin:focus-visible{background:var(--mintbg);border-color:var(--green)}
+.catpanel{position:absolute;left:8px;top:8px;z-index:5;width:260px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);
+  display:none;flex-direction:column;background:rgba(251,252,253,.97);border:1.5px solid var(--ink);border-radius:7px;
+  box-shadow:0 8px 24px rgba(20,33,61,.18);overflow:hidden}
+.catpanel.open{display:flex}
+.catpanel.open~.catmin,.catpanel.open+.catmin{display:none}
+.cathead{display:flex;align-items:center;justify-content:space-between;padding:9px 10px 6px;font-size:14px}
+.catx{border:0;background:none;color:var(--soft);cursor:pointer;font-size:15px;padding:2px 6px;line-height:1}
+.catx:hover{color:var(--ink)}
+.catsearch{margin:0 10px 8px;font-size:14px}
+.catcats{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 8px;border-bottom:1px solid var(--rule)}
+.catchip{border:1px solid var(--rule);background:var(--sheet);color:var(--soft);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.catchip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;overflow:auto}
+.catcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--sheet);cursor:grab;text-align:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.catcard:hover,.catcard:focus-visible{border-color:var(--green);background:var(--mintbg)}
+.catcard.dragging{opacity:.4}
+.caticon{width:30px;height:30px;color:var(--green);display:inline-flex}
+.caticon svg{width:100%;height:100%}
+.caticon.small{width:20px;height:20px;color:var(--soft)}
+.catname{font-size:12.5px;line-height:1.2;color:var(--ink)}
+.cathint{padding:0 10px 8px;margin:0}
+.catstub{margin:0;padding:8px 10px;border-top:1px solid var(--rule);background:var(--mintbg)}
+.catstub p{margin:0 0 6px}
+.catghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;
+  background:var(--ink);color:#fff;border-radius:6px;padding:6px 10px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.catghost .caticon{color:var(--mint);width:20px;height:20px}
+#viewer.cattarget{outline:3px solid var(--mint);outline-offset:-3px}
+.edsel .deg{margin-left:-4px;color:var(--soft)}
+@media (max-width:900px){
+  .catpanel{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:62%;border-radius:10px 10px 0 0;border-bottom:0}
+  .catmin{left:auto;right:8px;top:auto;bottom:8px}
+  .catgrid{grid-template-columns:1fr 1fr 1fr}
+  .catcard{padding:12px 6px}
+  .caticon{width:34px;height:34px}
+}

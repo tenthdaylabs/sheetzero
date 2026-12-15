@@ -32,7 +32,9 @@ DEFAULTS = {"endpoint": "https://openrouter.ai/api/v1", "model": "google/gemini-
             "data_collection": "deny"}
 CREDITS_MAIL = "hello@tenthdaylabs.com"
 
-GEOMETRY_OPS = tuple(n for n in edits.OPS if n not in edits.LOOK_OPS)
+# The AI suggests the look (and, on request, geometry) of the building. Placing catalogue objects is a drag-drop action
+# in the live view, for the picture only, not part of the design, so the AI is not offered the place_* operations.
+GEOMETRY_OPS = tuple(n for n in edits.OPS if n not in edits.LOOK_OPS and n not in edits.PLACE_OPS)
 
 MESSAGES = {
     "no_key": "AI options need test credits from Tenth Day Labs. Write to %s." % CREDITS_MAIL,
@@ -131,7 +133,8 @@ def describe(spec, geometry=False):
 
 # ---------------------------------------------------------------- the request
 def allowed_ops(geometry=False):
-    return list(edits.OPS) if geometry else list(edits.LOOK_OPS)
+    base = list(edits.OPS) if geometry else list(edits.LOOK_OPS)
+    return [n for n in base if n not in edits.PLACE_OPS]
 
 
 def _field_line(f):

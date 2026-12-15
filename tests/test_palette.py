@@ -9,7 +9,7 @@ from shared import drawings, generate
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["web/style.css", "web/app.js", "web/index.html", "web/viewer.js", "web/editor.js", "web/brand/favicon.svg", "web/brand/logo.svg",
          "web/brand/logo-mark.svg", "shared/drawings.py", "shared/generate.py", "shared/look.py", "engine/core.py",
-         "engine/setting.py", "shared/setting.py", "web/setting.js"]
+         "engine/setting.py", "shared/setting.py", "web/setting.js", "web/inside.js", "web/pano.js", "shared/furnish.py"]
 HEX = re.compile(r"(?:#|0x)([0-9A-Fa-f]{6})\b")
 
 

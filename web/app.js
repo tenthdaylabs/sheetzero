@@ -34,6 +34,12 @@ const S = { state: null, projects: [], cur: null, tab: "design", view: null, job
 const TABS = [["design", "Design"], ["model", "3D model"], ["renders", "Renders"], ["drawings", "Drawings"], ["quantities", "Quantities"],
   ["checks", "Checks"], ["spec", "Spec"], ["activity", "Activity"]];
 const KIND = { building: "Building", bridge: "Bridge" };
+// optional build outputs, each a plain tick: [output name, label, what it is]
+const EXTRAS = [["turntable", "Turntable video", "One smooth turn round the house in its setting, from Blender"],
+  ["inside", "360 rooms and cutaways", "A 360 picture of each room you stand in, and a cutaway of each storey from above. Furniture and finishes, for the picture only."],
+  ["dusk", "Dusk picture", "The view from the road at dusk, with the lights on inside"],
+  ["walkthrough", "Walkthrough video (slow)", "A walk from the road into the house and through its rooms. This takes much longer than the rest."]];
+S.outs = new Set();
 
 // ---------------------------------------------------------------- units: the spec is always in metres
 const FT = 0.3048;
@@ -179,7 +185,9 @@ function render() {
       h("div", { class: "buildbar" },
         h("label", { class: "small muted" }, "Quality ", h("select", { id: "quality" },
           h("option", { value: "draft" }, "Draft, fast"), h("option", { value: "standard" }, "Standard"), h("option", { value: "final" }, "Final, 1080p"))),
-        h("label", { class: "small row", style: "gap:5px" }, h("input", { type: "checkbox", id: "tt" }), "Turntable video"),
+        h("span", { class: "extras", role: "group", "aria-label": "Also make" }, EXTRAS.filter(([id]) => S.cur.spec.kind === "building" || id === "turntable").map(([id, label, title]) =>
+          h("label", { class: "small row", style: "gap:5px", title }, h("input", { type: "checkbox", id: "out_" + id, checked: S.outs.has(id),
+            onchange: ev => { if (ev.target.checked) S.outs.add(id); else S.outs.delete(id); } }), label))),
         busy ? h("button", { class: "btn", onclick: cancelJob }, "Cancel build")
              : h("button", { class: "btn primary", disabled: hasErr() || !S.state.blender.ok, id: "buildBtn", title: hasErr() ? "Fix the errors first" : (!S.state.blender.ok ? NO_BLENDER : ""), onclick: build }, "Build in Blender"))),
     h("div", { class: "progress" + (busy ? " on" : ""), id: "prog" }, h("i", { style: `width:${busy ? S.job.pct : 0}%` })),
@@ -367,24 +375,26 @@ function edInfo() {
   if (sel.type === "storey") return { spec, ids, storey: (spec.storeys || []).find(s => s.name === sel.element) };
   return { spec, ids };
 }
-let openingIds = null, wallMove = null;
+let openingIds = null, wallMove = null, CAT = null;
 
 async function paneLive(p, modes) {
-  if (!S.ed || S.ed.project !== S.cur.meta.id) S.ed = { project: S.cur.meta.id, sel: null, last: null, log: null, cut: null, snap: true, editor: null };
+  if (!S.ed || S.ed.project !== S.cur.meta.id) S.ed = { project: S.cur.meta.id, sel: null, last: null, log: null, cut: null, snap: true, editor: null,
+    furniture: localStorage.getItem("sz.furniture") !== "off" };
   const E = S.ed;
   E.sel = null;
   const unitSeg = h("div", { class: "seg", role: "group", "aria-label": "Units" }, [["m", "m"], ["ft", "ft in"]].map(([u, l]) =>
     h("button", { type: "button", "aria-pressed": S.units === u ? "true" : "false", title: u === "m" ? "Metres" : "Feet and inches", onclick: ev => {
       S.units = u; localStorage.setItem("dw.units", u);
       for (const b of ev.currentTarget.parentElement.children) b.setAttribute("aria-pressed", b === ev.currentTarget ? "true" : "false");
-      edPanel(); edMessage(); $("#edSnapTxt").textContent = snapWords();
+      edPanel(); edMessage(); roomInfo(); $("#edSnapTxt").textContent = snapWords();
     } }, l)));
   const storeys = (S.cur.spec.storeys || []).map(s => s.name);
-  const cutSeg = h("div", { class: "seg", role: "group", "aria-label": "Storeys shown" }, [...storeys.map(n => [n, n]), [null, "All"]].map(([n, l]) =>
-    h("button", { type: "button", "aria-pressed": (E.cut || null) === n ? "true" : "false", title: n ? `Show ${n} and the storeys below it. Hide the rest and the roof.` : "Show every storey and the roof", onclick: ev => {
+  const cutSeg = h("div", { class: "seg", role: "group", "aria-label": "Cutaway", id: "edCut" }, [...storeys.map(n => [n, n]), [null, "Off"]].map(([n, l]) =>
+    h("button", { type: "button", "aria-pressed": (E.cut || null) === n ? "true" : "false", "data-storey": n || "",
+      title: n ? `Cutaway of ${n}: seen from above, with the storeys over it and the roof hidden` : "No cutaway: every storey and the roof", onclick: () => {
       E.cut = n;
-      for (const b of ev.currentTarget.parentElement.children) b.setAttribute("aria-pressed", b === ev.currentTarget ? "true" : "false");
-      if (E.editor) E.editor.setCut(n);
+      seeBar();
+      if (E.editor) E.editor.cutaway(n);
       edPlan();
     } }, l)));
   const snapBox = h("label", { class: "small row snap", style: "gap:5px", title: "Hold Shift while dragging to move in 1 mm steps" },
@@ -392,16 +402,31 @@ async function paneLive(p, modes) {
     h("span", { id: "edSnapTxt" }, snapWords()));
   const box = h("div", { id: "viewer", class: "live" },
     h("div", { class: "hint" }, "Click or tap a part to pick it. Drag a picked wall, door or window to move it. Drag empty space to orbit."));
+  // seeing the house: one turn round it, a room to step into, a cutaway, the furniture
+  const roomPick = h("select", { id: "edRoom", "aria-label": "Step inside a room", onchange: ev => {
+    const i = ev.target.value === "" ? null : Number(ev.target.value);
+    if (i != null && E.editor) E.editor.enterRoom(i);
+  } }, h("option", { value: "" }, "Step inside a room"));
+  const furnBox = h("label", { class: "small row furncheck", style: "gap:5px", title: "Furniture and floor finishes come from SheetZero's own simple rules. They are not counted, checked or exported." },
+    h("input", { type: "checkbox", id: "edFurn", checked: E.furniture, onchange: ev => {
+      E.furniture = ev.target.checked; localStorage.setItem("sz.furniture", E.furniture ? "on" : "off");
+      if (E.editor) E.editor.setFurniture(E.furniture);
+    } }), "Furniture, for the picture only");
   p.append(
     h("div", { class: "edbar" }, modes,
       h("span", { class: "grp" },
         h("button", { class: "btn", id: "edUndo", disabled: true, onclick: () => edUndo("undo"), title: "Ctrl+Z" }, "Undo"),
         h("button", { class: "btn", id: "edRedo", disabled: true, onclick: () => edUndo("redo"), title: "Ctrl+Y or Ctrl+Shift+Z" }, "Redo")),
-      h("span", { class: "grp" }, h("span", { class: "small muted" }, "Show"), cutSeg),
       h("span", { class: "grp" }, unitSeg, snapBox),
-      h("button", { class: "btn", onclick: () => E.editor && E.editor.reset() }, "Reset view")),
+      h("button", { class: "btn", onclick: () => { if (!E.editor) return; if (E.editor.room) E.editor.leaveRoom(); else E.editor.reset(); } }, "Reset view")),
+    h("div", { class: "edbar seebar", role: "group", "aria-label": "See the house" },
+      h("button", { class: "btn", id: "edSpin", onclick: () => { if (!E.editor) return; if (E.editor.mode === "spin") E.editor.stopSpin(); else E.editor.spin(); } }, "Spin round"),
+      h("span", { class: "grp" }, roomPick, h("button", { class: "btn", id: "edOut", hidden: true, onclick: () => E.editor && E.editor.leaveRoom() }, "Back outside")),
+      h("span", { class: "grp" }, h("span", { class: "small muted" }, "Cutaway"), cutSeg),
+      furnBox),
     h("div", { id: "edBanner", class: "edbanner", hidden: true, role: "region", "aria-label": "Next step" }),
-    h("div", { class: "editor" }, h("div", { class: "edview" }, box, h("div", { id: "edmsg", class: "edmsg", hidden: true, role: "status", "aria-live": "polite" }),
+    h("div", { class: "editor" }, h("div", { class: "edview" }, box, h("div", { id: "edRoomInfo", class: "roominfo", hidden: true, role: "status", "aria-live": "polite" }),
+      h("div", { id: "edmsg", class: "edmsg", hidden: true, role: "status", "aria-live": "polite" }),
       h("section", { id: "aiBox", class: "aibox", hidden: true, "aria-label": "AI options" })),
       h("aside", { class: "edpanel", "aria-label": "Selected part" },
         h("section", { id: "edSel", class: "edsel" }),
@@ -412,6 +437,7 @@ async function paneLive(p, modes) {
   try {
     const mod = await import("./editor.js");
     openingIds = mod.openingIds; wallMove = mod.wallMove;
+    CAT = await import("./catalogue.js");
     [model, E.log] = await Promise.all([api(`/api/projects/${S.cur.meta.id}/solids`), api(`/api/projects/${S.cur.meta.id}/edits`)]);
   } catch (e) {
     box.replaceChildren(h("div", { class: "empty", style: "margin:40px auto" }, h("h2", {}, "No live model"), h("p", { class: "muted" }, e.message)));
@@ -419,11 +445,19 @@ async function paneLive(p, modes) {
   }
   if (S.tab !== "model" || !box.isConnected) return;
   E.model = model;
+  const cat = CAT.catalogueOf(model);
+  E.catList = cat.list; E.catStub = cat.isStub; E.placedSel = null;
   try {
     const { openEditor } = await import("./editor.js");
     E.editor = openEditor(box, {
-      units: () => S.units, snap: () => E.snap, keepBuffer: !!window.__keepBuffer,
-      onPick: s => { E.sel = s; edPanel(); edPlan(); },
+      units: () => S.units, snap: () => E.snap, keepBuffer: !!window.__keepBuffer, furniture: E.furniture,
+      reduceMotion: () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      placedItems: placedItemsFor,
+      onRoom: r => { E.room = r; roomInfo(); seeBar(); },
+      onMode: () => seeBar(),
+      onPick: s => { E.sel = s; if (s) E.placedSel = null; edPanel(); edPlan(); },
+      onPlacePick: idx => { E.placedSel = idx; if (idx != null) E.sel = null; edPanel(); edPlan(); },
+      onPlaceOp: (op, undoPreview) => placeOp(op, undoPreview),
       onDragEnd: (op, undoPreview) => edSend(op, undoPreview),
       dragText: (d, step) => {
         const free = step < 0.002 ? "  free" : "";
@@ -432,16 +466,61 @@ async function paneLive(p, modes) {
       },
     });
     S.viewer = E.editor;
+    E.room = null;
     E.editor.setModel(model, S.cur.spec);
     if (E.cut) E.editor.setCut(E.cut);
+    roomList(); seeBar();
+    mountCatalogue(box);
     // a house just made from a plan opens on its road side
     if (designedFlag() === "new") { E.editor.viewFrom((S.cur.spec.plot || {}).road || "front"); setDesignedFlag("shown"); }
   } catch (e) { box.append(h("p", { style: "padding:20px" }, "The 3D view could not start: " + e.message)); return; }
   edPanel(); edPlan(); edLog(); edBanner();
 }
+// ---------------------------------------------------------------- seeing the house: spin, rooms, cutaway
+function roomList() {
+  const sel = $("#edRoom"), m = S.ed && S.ed.model;
+  if (!sel || !m) return;
+  const rooms = m.rooms || [];
+  const groups = [];
+  for (const st of S.cur.spec.storeys || []) {
+    const rs = rooms.filter(r => r.storey === st.name);
+    if (rs.length) groups.push(h("optgroup", { label: st.name }, rs.map(r => h("option", { value: r.index }, capName(r.name)))));
+  }
+  sel.replaceChildren(h("option", { value: "" }, rooms.length ? "Step inside a room" : "No rooms in this design"), ...groups);
+  sel.disabled = !rooms.length;
+  sel.value = S.ed.room ? String(S.ed.room.index) : "";
+}
+function seeBar() {
+  const E = S.ed;
+  if (!E) return;
+  const mode = E.editor ? E.editor.mode : "orbit", room = E.room;
+  const sp = $("#edSpin");
+  if (sp) { sp.textContent = mode === "spin" ? "Stop" : "Spin round"; sp.setAttribute("aria-pressed", mode === "spin" ? "true" : "false"); }
+  const out = $("#edOut");
+  if (out) out.hidden = !room;
+  const sel = $("#edRoom");
+  if (sel) sel.value = room ? String(room.index) : "";
+  for (const b of document.querySelectorAll("#edCut button")) b.setAttribute("aria-pressed", !room && (E.cut || "") === b.dataset.storey ? "true" : "false");
+}
+function roomInfo() {
+  const box = $("#edRoomInfo"), r = S.ed && S.ed.room;
+  if (!box) return;
+  if (!r) { box.hidden = true; return; }
+  box.hidden = false;
+  const [a, b] = r.size;
+  // one line (name and clear size); the rest behind "More", open by default on a wide screen
+  const open = S.ed.roomMore ?? !window.matchMedia("(max-width: 900px)").matches;
+  box.classList.toggle("open", open);
+  box.replaceChildren(h("div", { class: "rline" }, h("b", {}, capName(r.name)), h("span", { class: "small" }, `  ${r.storey}, clear ${showL(Math.max(a, b))} x ${showL(Math.min(a, b))}`),
+      h("button", { type: "button", class: "link more", "aria-expanded": open ? "true" : "false", onclick: () => { S.ed.roomMore = !open; roomInfo(); } }, open ? "Less" : "More")),
+    h("div", { class: "small muted rmore" }, "Drag to look round. Tap a mark to step through. ",
+      h("button", { type: "button", class: "link", onclick: () => S.ed.editor && S.ed.editor.leaveRoom() }, "Back outside")),
+    S.ed.furniture ? h("div", { class: "small muted rmore" }, (S.ed.model && S.ed.model.furniture_note) || "Furniture and finishes, for the picture only, not part of the design.") : null);
+}
+const capName = n => (n ? String(n)[0].toUpperCase() + String(n).slice(1) : "");
 const snapWords = () => S.ed && !S.ed.snap ? "Snap off (1 mm)" : (S.units === "ft" ? "Snap to 1 inch" : "Snap to 50 mm");
 
-function edSelect(s) { S.ed.sel = s; if (S.ed.editor) S.ed.editor.select(s); edPanel(); edPlan(); }
+function edSelect(s) { S.ed.sel = s; if (s) S.ed.placedSel = null; if (S.ed.editor) S.ed.editor.select(s); edPanel(); edPlan(); }
 
 function issueBoxes(issues) {
   return issues.map(i => h("div", { class: "issue " + i.level }, h("b", {}, (i.level === "error" ? "✕ Error" : "! Guideline") + (i.where ? ": " + i.where : "")), i.msg));
@@ -518,6 +597,7 @@ async function edAfter(r) {
   S.ed.log = r.log;
   S.ed.model = r.model;
   if (S.ed.editor && r.model) S.ed.editor.setModel(r.model, r.spec, true);
+  roomList();
   updateHeader();
   loadProjects();
   edBanner();
@@ -549,6 +629,96 @@ async function edUndo(what) {
   edMessage(); edPanel(); edPlan(); edLog();
 }
 
+// ---------------------------------------------------------------- the object catalogue: a searchable panel, drag an
+// item into the room, then move, turn and remove it. Placed objects are for the picture only, not part of the design.
+// The data worker owns the catalogue, the server route and the render; the web reads model.catalogue and draws each
+// object from its local solids (web/catalogue.js). Until the real route lands a stub stands in (search "STUB").
+
+// the placed objects of the current spec, ready for the 3D view: index, id, storey, pos, yaw, floor level, local solids
+function placedItemsFor() {
+  if (!CAT || !S.ed) return [];
+  const spec = S.cur.spec, model = S.ed.model, list = S.ed.catList || [];
+  const out = [];
+  (spec.placed || []).forEach((p, i) => {
+    if (!p || typeof p !== "object" || !p.id) return;
+    const sl = CAT.localSolids(p.id, model, list);
+    if (!sl) return;
+    if (!(spec.storeys || []).some(s => s.name === p.storey)) return;
+    const pos = Array.isArray(p.pos) ? [Number(p.pos[0]) || 0, Number(p.pos[1]) || 0] : [0, 0];
+    out.push({ index: i, id: p.id, storey: p.storey, pos, yaw: Number(p.yaw) || 0,
+      floorZ: CAT.storeyFloorZ(spec, p.storey), solids: sl, half: CAT.footprintOf(p.id, model, list) });
+  });
+  return out;
+}
+// the storey a dropped object lands on: the room being stood in, else the cutaway storey, else the ground storey
+function placeStorey() {
+  const E = S.ed;
+  if (E.editor && E.editor.room) return E.editor.room.storey;
+  if (E.cut) return E.cut;
+  return CAT.firstStorey(S.cur.spec);
+}
+// one placement operation (add, move, rotate, delete). Real route: through the edit log, so undo/redo already work.
+// Stub: applied in the browser with its own small undo/redo, with a banner that says placements are not saved yet.
+async function placeOp(op, undoPreview) {
+  if (S.ed.catStub) { stubPlaceOp(op); return; }
+  let r;
+  try { r = await apiRaw(`/api/projects/${S.cur.meta.id}/edit?units=${S.units}`, "POST", op); }
+  catch (e) { if (undoPreview) undoPreview(); toast(e.message); return; }
+  const d = r.data;
+  if (r.status !== 200 || !d.ok) {
+    if (undoPreview) undoPreview();
+    S.ed.last = { ok: false, error: d.error || "The server refused the change." };
+    if (d.log) S.ed.log = d.log;
+    edMessage(); edLog();
+    return;
+  }
+  S.ed.last = d;
+  await edAfter(d);
+  afterPlace(op);
+  edMessage(); edPanel(); edPlan(); edLog();
+}
+function afterPlace(op) {
+  const n = (S.cur.spec.placed || []).length;
+  if (op.op === "place_add") { S.ed.placedSel = n - 1; if (S.ed.editor) S.ed.editor.selectPlaced(n - 1); }
+  else if (op.op === "place_delete") { S.ed.placedSel = null; if (S.ed.editor) S.ed.editor.selectPlaced(null); }
+  else if (S.ed.editor && S.ed.placedSel != null) S.ed.editor.selectPlaced(S.ed.placedSel);
+  catCount();
+}
+// ---- STUB placement (dropped with web/catalogue.js when the real route lands)
+function stubPlaceOp(op) {
+  const spec = S.cur.spec;
+  spec.placed = spec.placed || [];
+  S.ed.stub = S.ed.stub || { undo: [], redo: [] };
+  S.ed.stub.undo.push(JSON.stringify(spec.placed));
+  if (S.ed.stub.undo.length > 100) S.ed.stub.undo.shift();
+  S.ed.stub.redo.length = 0;
+  const res = CAT.applyStubOp(spec, op);
+  spec.placed = res.placed;
+  refreshPlacedView();
+  if (op.op === "place_add") { S.ed.placedSel = res.index; if (S.ed.editor) S.ed.editor.selectPlaced(res.index); }
+  else if (op.op === "place_delete") { S.ed.placedSel = null; if (S.ed.editor) S.ed.editor.selectPlaced(null); }
+  else if (S.ed.editor && S.ed.placedSel != null) S.ed.editor.selectPlaced(S.ed.placedSel);
+  S.ed.last = { ok: true, description: res.description + "  (preview only, not saved)" };
+  edMessage(); edPanel(); edPlan(); catCount(); catStubBar();
+}
+function stubHistory(which) {
+  const st = S.ed.stub;
+  if (!st) return;
+  const from = which === "undo" ? st.undo : st.redo, to = which === "undo" ? st.redo : st.undo;
+  if (!from.length) return;
+  to.push(JSON.stringify(S.cur.spec.placed || []));
+  S.cur.spec.placed = JSON.parse(from.pop());
+  S.ed.placedSel = null;
+  refreshPlacedView();
+  if (S.ed.editor) S.ed.editor.selectPlaced(null);
+  edPanel(); catCount(); catStubBar();
+}
+// rebuild the placed objects in the view from the current spec, keeping the camera (stub only; the real route returns a
+// fresh model through edAfter)
+function refreshPlacedView() {
+  if (S.ed.editor && S.ed.model) S.ed.editor.setModel(S.ed.model, S.cur.spec, true);
+}
+
 // In feet and inches a length is rounded to the inch, as on the Design tab, so the exact metres go beside it.
 function numRow(label, v, metres) {
   return h("tr", {}, h("th", {}, label), h("td", { class: "num" }, v, S.units === "ft" && metres != null ? h("span", { class: "exact" }, metres) : null));
@@ -558,6 +728,8 @@ function edPanel() {
   const box = $("#edSel");
   if (!box || !S.ed) return;
   if (!openingIds) { box.replaceChildren(h("h3", {}, "Pick a part"), h("p", { class: "small muted" }, "Loading the model.")); return; }
+  // a selected placed catalogue object takes over this panel
+  if (S.ed.placedSel != null && S.ed.editor && S.ed.editor.placedSelected() != null) { if (placedPanel(box)) return; }
   const I = edInfo(), sel = S.ed.sel;
   const xy = p => S.units === "ft" ? `${fmtFtIn(p[0])}, ${fmtFtIn(p[1])}` : `${mText(p[0])}, ${mText(p[1])}`;
   const storeyOf = name => (I.spec.storeys || []).find(s => s.name === name);
@@ -955,13 +1127,168 @@ function edLog() {
     ...(L.dropped ? [h("p", { class: "small muted" }, `Only the last ${L.limit} entries are kept. ${L.dropped} older ${L.dropped === 1 ? "one was" : "ones were"} dropped and cannot be undone.`)] : []));
 }
 
+// ---------------------------------------------------------------- the catalogue panel, docked over the 3D view
+function mountCatalogue(box) {
+  if (!CAT || !S.ed || !S.ed.catList) return;
+  const open = S.ed.catOpen ?? !window.matchMedia("(max-width: 900px)").matches;
+  S.ed.catOpen = open;
+  S.ed.catCat = S.ed.catCat || "";
+  S.ed.catQuery = S.ed.catQuery || "";
+  const panel = h("div", { class: "catpanel" + (open ? " open" : ""), id: "catPanel" });
+  const toggle = h("button", { type: "button", class: "catmin", id: "catToggle", "aria-expanded": open ? "true" : "false",
+    onclick: () => { S.ed.catOpen = !S.ed.catOpen; const p = $("#catPanel"); if (p) { p.classList.toggle("open", S.ed.catOpen); $("#catToggle").setAttribute("aria-expanded", S.ed.catOpen ? "true" : "false"); } } },
+    "Objects");
+  const search = h("input", { type: "search", class: "catsearch", placeholder: "Search objects", "aria-label": "Search the object catalogue",
+    value: S.ed.catQuery, oninput: ev => { S.ed.catQuery = ev.target.value; catGrid(); } });
+  const cats = [["", "All"], ...CAT.CATEGORIES.filter(([id]) => S.ed.catList.some(e => e.category === id))];
+  // any category the catalogue uses but the fixed list does not name
+  for (const e of S.ed.catList) if (e.category && !cats.some(([id]) => id === e.category)) cats.push([e.category, capName(e.category)]);
+  const chips = h("div", { class: "catcats", role: "tablist", "aria-label": "Categories" }, cats.map(([id, label]) =>
+    h("button", { type: "button", class: "catchip", role: "tab", "data-cat": id, "aria-selected": (S.ed.catCat || "") === id ? "true" : "false",
+      onclick: () => { S.ed.catCat = id; for (const b of chips.children) b.setAttribute("aria-selected", b.dataset.cat === id ? "true" : "false"); catGrid(); } }, label)));
+  const grid = h("div", { class: "catgrid", id: "catGrid", role: "list" });
+  const stubBar = h("div", { class: "catstub", id: "catStub", hidden: !S.ed.catStub });
+  panel.append(
+    h("div", { class: "cathead" }, h("b", {}, "Add objects"),
+      h("button", { type: "button", class: "catx", "aria-label": "Hide the object panel", onclick: () => { S.ed.catOpen = false; const p = $("#catPanel"); if (p) { p.classList.remove("open"); $("#catToggle").setAttribute("aria-expanded", "false"); } } }, "✕")),
+    search, chips, grid,
+    h("p", { class: "small muted cathint", id: "catCount" }, ""),
+    stubBar);
+  box.append(toggle, panel);
+  catGrid(); catCount(); catStubBar();
+}
+function catGrid() {
+  const grid = $("#catGrid");
+  if (!grid || !CAT || !S.ed) return;
+  const items = CAT.searchCatalogue(S.ed.catList || [], S.ed.catQuery || "", S.ed.catCat || "");
+  if (!items.length) { grid.replaceChildren(h("p", { class: "small muted", style: "padding:6px" }, "No objects match that search.")); return; }
+  grid.replaceChildren(...items.map(e => {
+    const card = h("div", { class: "catcard", role: "listitem", tabindex: "0", title: e.name + " — drag into the room, or press Enter to drop it on the floor",
+      "aria-label": e.name + ", " + (e.category || "object") });
+    const icon = h("span", { class: "caticon", html: CAT.iconSvg(e.category) });
+    card.append(icon, h("span", { class: "catname" }, e.name));
+    card.addEventListener("pointerdown", ev => catDragStart(ev, e, card));
+    card.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); dropAtCentre(e); } });
+    return card;
+  }));
+}
+function catCount() {
+  const el = $("#catCount");
+  if (!el) return;
+  const n = (S.cur.spec.placed || []).length;
+  el.textContent = n ? `${n} object${n === 1 ? "" : "s"} placed. Click one in the view to move, turn or remove it.`
+    : "Drag an object into a room, or select one and press Enter.";
+}
+function catStubBar() {
+  const el = $("#catStub");
+  if (!el) return;
+  if (!S.ed.catStub) { el.hidden = true; return; }
+  el.hidden = false;
+  const st = S.ed.stub || { undo: [], redo: [] };
+  el.replaceChildren(
+    h("p", { class: "small" }, "Preview catalogue. These objects are not saved yet and will appear in the design once the catalogue service is live."),
+    h("div", { class: "row", style: "gap:6px" },
+      h("button", { type: "button", class: "btn quiet", disabled: !st.undo.length, onclick: () => stubHistory("undo") }, "Undo"),
+      h("button", { type: "button", class: "btn quiet", disabled: !st.redo.length, onclick: () => stubHistory("redo") }, "Redo")));
+}
+
+// ---- drag an item from the panel into the 3D view (mouse and touch), with a floating ghost that follows the pointer
+function catDragStart(ev, entry, card) {
+  if (ev.button != null && ev.button !== 0 && ev.pointerType === "mouse") return;
+  const box = $("#viewer");
+  if (!box) return;
+  const start = { x: ev.clientX, y: ev.clientY };
+  let ghost = null, started = false;
+  const makeGhost = () => {
+    ghost = h("div", { class: "catghost" }, h("span", { class: "caticon", html: CAT.iconSvg(entry.category) }), h("span", {}, entry.name));
+    document.body.append(ghost);
+    card.classList.add("dragging");
+  };
+  const moveTo = e => { if (ghost) { ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; } };
+  const overView = e => { const r = box.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  const move = e => {
+    if (!started && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
+    if (!started) { started = true; makeGhost(); }
+    moveTo(e);
+    box.classList.toggle("cattarget", overView(e));
+  };
+  const up = e => {
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", up);
+    document.removeEventListener("pointercancel", up);
+    card.classList.remove("dragging");
+    box.classList.remove("cattarget");
+    if (ghost) ghost.remove();
+    if (started && overView(e)) dropItem(entry, e.clientX, e.clientY);
+  };
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", up);
+}
+function dropItem(entry, clientX, clientY) {
+  if (!S.ed.editor) return;
+  const storey = placeStorey();
+  if (!storey) { toast("This design has no storey to place on."); return; }
+  const half = CAT.footprintOf(entry.id, S.ed.model, S.ed.catList);
+  const pos = S.ed.editor.floorPoint(clientX, clientY, storey, half);
+  if (!pos) { toast("Drop it on the floor inside the house."); return; }
+  placeOp({ op: "place_add", id: entry.id, storey, pos, yaw: 0 });
+}
+function dropAtCentre(entry) {
+  if (!S.ed.editor) return;
+  const storey = placeStorey();
+  if (!storey) { toast("This design has no storey to place on."); return; }
+  const fp = S.cur.spec.footprint || [];
+  const xs = fp.map(p => p[0]), ys = fp.map(p => p[1]);
+  const pos = xs.length ? [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2] : [0, 0];
+  placeOp({ op: "place_add", id: entry.id, storey, pos, yaw: 0 });
+}
+
+// ---- the panel for a selected placed object: name, turn, move and remove (keyboard as well as the 3D handles)
+function placedPanel(box) {
+  const i = S.ed.placedSel, p = (S.cur.spec.placed || [])[i];
+  if (!p) { S.ed.placedSel = null; return false; }
+  const entry = (S.ed.catList || []).find(e => e.id === p.id) || { name: p.id, category: "object" };
+  const yaw = Math.round((Number(p.yaw) || 0) * 10) / 10;
+  const yf = h("input", { type: "number", value: yaw, step: 15, min: 0, max: 359.9, "aria-label": "Facing in degrees", style: "width:6.5em" });
+  const xf = lenField("px", (p.pos || [0, 0])[0], "Position across (x)");
+  const yff = lenField("py", (p.pos || [0, 0])[1], "Position along (y)");
+  box.replaceChildren(
+    h("div", { class: "row", style: "justify-content:space-between;align-items:center" },
+      h("h3", { style: "margin:0" }, entry.name),
+      h("span", { class: "caticon small", html: CAT.iconSvg(entry.category) })),
+    h("p", { class: "small muted" }, "For the picture only, not part of the design. On ", p.storey, ". Drag it on the floor to move, or use the knob to turn it."),
+    h("form", { class: "edrow", onsubmit: ev => { ev.preventDefault(); const v = Number(yf.value); if (Number.isFinite(v)) placeOp({ op: "place_rotate", index: i, yaw: ((v % 360) + 360) % 360 }); } },
+      h("label", {}, "Facing", yf), h("span", { class: "deg" }, "°"),
+      h("button", { class: "btn", type: "submit" }, "Turn")),
+    h("div", { class: "row", style: "gap:6px;margin:0 0 8px" },
+      h("button", { type: "button", class: "btn quiet", title: "Turn 15° left", onclick: () => placeOp({ op: "place_rotate", index: i, yaw: (((yaw - 15) % 360) + 360) % 360 }) }, "↶ 15°"),
+      h("button", { type: "button", class: "btn quiet", title: "Turn 15° right", onclick: () => placeOp({ op: "place_rotate", index: i, yaw: (((yaw + 15) % 360) + 360) % 360 }) }, "15° ↷"),
+      h("button", { type: "button", class: "btn quiet", title: "Turn a quarter", onclick: () => placeOp({ op: "place_rotate", index: i, yaw: (((yaw + 90) % 360) + 360) % 360 }) }, "90°")),
+    h("form", { class: "edgrid", onsubmit: ev => { ev.preventDefault(); const x = lenOf(xf), y = lenOf(yff); if (Number.isFinite(x) && Number.isFinite(y)) placeOp({ op: "place_move", index: i, pos: [x, y] }); } },
+      h("label", {}, "Across (x)", xf), h("label", {}, "Along (y)", yff), h("button", { class: "btn full" }, "Move")),
+    h("div", { class: "row", style: "margin-top:10px" },
+      h("button", { type: "button", class: "btn", onclick: () => placeOp({ op: "place_delete", index: i }) }, "Remove this object")),
+    h("p", { class: "small muted", style: "margin-top:8px" }, "Hold Shift while turning with the knob to turn freely; otherwise it snaps to 15°. Press Delete to remove."));
+  return true;
+}
+
 // For browser checks: where a part of the live model is on screen.
 window.sheetzeroLive = { where: id => S.ed && S.ed.editor ? S.ed.editor.screenOf(id) : null,
   point: p => S.ed && S.ed.editor ? S.ed.editor.pointOnScreen(p) : null };
 document.addEventListener("keydown", ev => {
   if (S.tab !== "model" || !S.ed || !S.ed.editor) return;
   const t = ev.target, inField = t && (t.closest("input, textarea, select, [contenteditable]") !== null);
-  if (ev.key === "Escape" && !inField) { if (S.ed.editor.dragging) return; edSelect(null); return; }
+  if (ev.key === "Escape" && !inField) {
+    if (S.ed.editor.dragging) return;
+    if (S.ed.editor.mode === "spin") { S.ed.editor.stopSpin(); return; }
+    if (S.ed.placedSel != null) { S.ed.placedSel = null; S.ed.editor.selectPlaced(null); edPanel(); edPlan(); return; }
+    if (S.ed.editor.room && !S.ed.sel) { S.ed.editor.leaveRoom(); return; }
+    edSelect(null); return;
+  }
+  if ((ev.key === "Delete" || ev.key === "Backspace") && !inField && S.ed.placedSel != null && !S.ed.editor.dragging) {
+    ev.preventDefault(); placeOp({ op: "place_delete", index: S.ed.placedSel }); return;
+  }
   if (inField || !(ev.ctrlKey || ev.metaKey)) return;
   const k = ev.key.toLowerCase();
   if (k === "z" && !ev.shiftKey) { ev.preventDefault(); edUndo("undo"); }
@@ -969,26 +1296,90 @@ document.addEventListener("keydown", ev => {
 });
 
 // ---------------------------------------------------------------- renders tab
+// Day stills and the turntable as before; and when the build made them, the room pictures in a 360 viewer (web/pano.js),
+// a cutaway of each storey, the dusk picture and the walkthrough. Field names: report.json files.panos (panos.json),
+// files.cutaways, files.dusk, files.walkthrough.
+const asList = v => (Array.isArray(v) ? v : v ? [v] : []);
+const fileOf = x => (typeof x === "string" ? x : x && x.file) || null;
+function hasRenders(b) {
+  const f = b.files || {};
+  return (f.stills || []).length || f.turntable || f.panos || asList(f.cutaways).length || f.dusk || f.walkthrough;
+}
+const PIC_NOTE = "Furniture and finishes, for the picture only, not part of the design.";
+function figure(b, f, caption, dlName) {
+  return h("figure", {}, h("a", { href: fileUrl(b, f), target: "_blank" }, h("img", { src: fileUrl(b, f), alt: caption, loading: "lazy" })),
+    h("figcaption", {}, caption, h("a", { href: fileUrl(b, f), download: dlName || "" }, "Download")));
+}
+function videoFig(b, f, caption) {
+  return h("figure", {}, h("video", { src: fileUrl(b, f), controls: true, loop: true, muted: true, playsinline: true, preload: "metadata" }),
+    h("figcaption", {}, caption, h("a", { href: fileUrl(b, f), download: "" }, "Download")));
+}
 function paneRenders(p) {
-  const bs = S.cur.builds.filter(b => b.files && ((b.files.stills || []).length || b.files.turntable));
+  const bs = S.cur.builds.filter(b => b.files && hasRenders(b));
   if (!bs.length) return needBuild(p, "renders");
   const b = bs.find(x => x.build === S.build) || bs[0];
-  const r = b.render || {};
+  const r = b.render || {}, f = b.files;
   p.append(h("div", { class: "row", style: "margin-bottom:14px" },
-    h("label", { class: "small muted" }, "Build ", h("select", { onchange: ev => { S.build = ev.target.value; render(); } }, bs.map(x => h("option", { value: x.build, selected: x.build === b.build }, `${x.build.replace("-", " ")} (${x.quality})`)))),
+    h("label", { class: "small muted" }, "Build ", h("select", { onchange: ev => { S.build = ev.target.value; disposeViewer(); render(); } }, bs.map(x => h("option", { value: x.build, selected: x.build === b.build }, `${x.build.replace("-", " ")} (${x.quality})`)))),
     h("span", { class: "small muted" }, r.size ? `${r.size[0]} x ${r.size[1]}, ${r.samples} samples, ${r.device === "CPU" ? "CPU" : "GPU (" + r.device + ")"}, ${b.seconds} s` : ""),
-    b.files.glb && h("a", { class: "btn quiet", href: fileUrl(b, b.files.glb), download: "" }, "GLB model"),
-    b.files.blend && h("a", { class: "btn quiet", href: fileUrl(b, b.files.blend), download: "" }, "Blender file")));
+    f.glb && h("a", { class: "btn quiet", href: fileUrl(b, f.glb), download: "" }, "GLB model"),
+    f.blend && h("a", { class: "btn quiet", href: fileUrl(b, f.blend), download: "" }, "Blender file")));
   if (r.note) p.append(h("p", { class: "note", style: "margin:0 0 14px" }, r.note));
-  const g = h("div", { class: "gallery" });
-  if (b.files.turntable) g.append(h("figure", {}, h("video", { src: fileUrl(b, b.files.turntable), controls: true, loop: true, muted: true }), h("figcaption", {}, "Turntable", h("a", { href: fileUrl(b, b.files.turntable), download: "" }, "Download"))));
-  for (const f of b.files.stills || []) {
-    const name = f.replace("render_", "").replace(".png", "");
-    g.append(h("figure", {}, h("a", { href: fileUrl(b, f), target: "_blank" }, h("img", { src: fileUrl(b, f), alt: name + " view", loading: "lazy" })),
-      h("figcaption", {}, name[0].toUpperCase() + name.slice(1) + " view", h("a", { href: fileUrl(b, f), download: `${S.cur.meta.name} ${name}.png` }, "Download"))));
+  if (f.panos) p.append(panoSection(b, f.panos));
+  const cuts = asList(f.cutaways).filter(fileOf);
+  if (cuts.length || f.dusk) {
+    const g = h("div", { class: "gallery" });
+    for (const c of cuts) {
+      const st = typeof c === "object" && c.storey ? c.storey : fileOf(c).replace(/^.*cutaway[_-]?/, "").replace(/\.[a-z]+$/i, "");
+      g.append(figure(b, fileOf(c), `Cutaway, ${st}`, `${S.cur.meta.name} cutaway ${st}.png`));
+    }
+    if (f.dusk) g.append(figure(b, fileOf(f.dusk), "Dusk, the lights on inside", `${S.cur.meta.name} dusk.png`));
+    p.append(h("h3", { class: "rhead" }, cuts.length ? "Cutaways" + (f.dusk ? " and dusk" : "") : "Dusk"));
+    if (cuts.length) p.append(h("p", { class: "small muted", style: "margin:0 0 8px" }, "Each storey from above, with everything over it hidden. " + PIC_NOTE));
+    p.append(g);
   }
-  p.append(g);
+  const g = h("div", { class: "gallery" });
+  if (f.turntable) g.append(videoFig(b, f.turntable, "Turntable"));
+  if (f.walkthrough) g.append(videoFig(b, fileOf(f.walkthrough), "Walkthrough"));
+  for (const st of f.stills || []) {
+    const name = st.replace("render_", "").replace(".png", "");
+    g.append(figure(b, st, name[0].toUpperCase() + name.slice(1) + " view", `${S.cur.meta.name} ${name}.png`));
+  }
+  if (g.children.length) {
+    if (f.panos || cuts.length || f.dusk) p.append(h("h3", { class: "rhead" }, "Outside"));
+    p.append(g);
+  }
   if (b.turntable_error) p.append(h("p", { class: "note" }, b.turntable_error));
+  for (const k of ["inside_error", "dusk_error", "walkthrough_error"]) if (b[k]) p.append(h("p", { class: "note" }, b[k]));
+}
+function panoSection(b, src) {
+  const box = h("div", { id: "pano", class: "pano" }, h("div", { class: "hint" }, "Drag to look all the way round. Tap a mark to step through a door."));
+  const pick = h("select", { "aria-label": "Room", id: "panoRoom" });
+  const info = h("span", { class: "small muted", id: "panoInfo" });
+  const sec = h("section", { class: "panosec" }, h("div", { class: "row", style: "margin-bottom:8px" }, h("h3", { style: "margin:0" }, "Inside, 360"), pick, info),
+    box, h("p", { class: "small muted", style: "margin:6px 0 0" }, "Rendered by Blender from eye height in each room. " + PIC_NOTE));
+  (async () => {
+    let list;
+    try {
+      const d = typeof src === "string" ? await api(fileUrl(b, src)) : { panos: src };
+      const { normalise } = await import("./pano.js");
+      list = normalise(d);
+    } catch (e) { box.replaceChildren(h("p", { style: "padding:16px" }, "The room pictures could not be read: " + e.message)); return; }
+    if (!list.length) { box.replaceChildren(h("p", { style: "padding:16px" }, "This build has no room pictures.")); return; }
+    const byStorey = new Map();
+    for (const q of list) { if (!byStorey.has(q.storey)) byStorey.set(q.storey, []); byStorey.get(q.storey).push(q); }
+    pick.replaceChildren(...[...byStorey].map(([st, qs]) => h("optgroup", { label: st || "Rooms" }, qs.map(q => h("option", { value: q.id }, q.room || q.id)))));
+    pick.onchange = () => S.viewer && S.viewer.show && S.viewer.show(pick.value);
+    if (S.tab !== "renders" || !box.isConnected) return;
+    try {
+      const { openPano } = await import("./pano.js");
+      disposeViewer();
+      S.viewer = openPano(box, { panos: list, url: f => fileUrl(b, f), keepBuffer: !!window.__keepBuffer,
+        onRoom: q => { pick.value = q.id; info.textContent = q.storey ? `${q.storey}, ${(q.doors || []).length} door${(q.doors || []).length === 1 ? "" : "s"}` : ""; },
+        onError: q => { info.textContent = `The picture of ${q.room || q.id} could not be loaded.`; } });
+    } catch (e) { box.append(h("p", { style: "padding:20px" }, "The 360 view could not start: " + e.message)); }
+  })();
+  return sec;
 }
 
 // ---------------------------------------------------------------- drawings tab
@@ -1170,7 +1561,9 @@ async function paneActivity(p) {
 async function build() {
   try {
     const outputs = ["stills", "glb", "blend"];
-    if ($("#tt") && $("#tt").checked) outputs.push("turntable");
+    // rooms, dusk and the walkthrough are for buildings; a bridge can have the turntable
+    const allowed = S.cur.spec.kind === "building" ? EXTRAS.map(x => x[0]) : ["turntable"];
+    for (const id of allowed) if (S.outs.has(id)) outputs.push(id);
     S.job = await api(`/api/projects/${S.cur.meta.id}/build`, "POST", { quality: $("#quality") ? $("#quality").value : "draft", outputs });
     render();
     poll();

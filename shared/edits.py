@@ -117,6 +117,37 @@ OPERATIONS = [
                  "230 mm exterior wall, in the engine and in the quantities.",
                  "Room clear areas change with the wall, and come back as findings when a guideline is crossed."],
      "example": {"op": "set_wall_thickness", "wall": "GF_mid", "thickness": 0.23}},
+    # ---- placing catalogue objects in the rooms: for the picture only, not part of the design. These touch only
+    # spec["placed"], never a wall, room, opening or quantity, so they leave the "custom" flag alone.
+    {"name": "place_add",
+     "summary": "Drop a catalogue object into a room. For the picture only, not part of the design.",
+     "fields": [
+         _f("id", "catalogue_id", "The catalogue id of the object, for example sofa_3seat (see the catalogue)."),
+         _f("storey", "storey_name", "Name of the storey the object sits on, for example GF."),
+         _f("pos", "point", "Where its footprint centre sits, [x, y] in metres, plan coordinates (the room frame)."),
+         _f("yaw", "angle", "Facing in degrees, counter-clockwise from +x. Default 0.", required=False)],
+     "details": ["Appended to spec[\"placed\"]. Refused if the id is not in the catalogue or the storey does not exist.",
+                 "Placed objects never change volumes, quantities, the plans, the DXF or the model file."],
+     "example": {"op": "place_add", "id": "sofa_3seat", "storey": "GF", "pos": [3.0, 2.0], "yaw": 90}},
+    {"name": "place_move",
+     "summary": "Move a placed object to a new spot on its storey floor.",
+     "fields": [
+         _f("index", "index", "The object's position in spec[\"placed\"], counting from 0."),
+         _f("pos", "point", "The new footprint-centre, [x, y] in metres.")],
+     "details": ["Refused if there is no placed object at that index, or it would not move."],
+     "example": {"op": "place_move", "index": 0, "pos": [3.4, 2.2]}},
+    {"name": "place_rotate",
+     "summary": "Turn a placed object to a new facing.",
+     "fields": [
+         _f("index", "index", "The object's position in spec[\"placed\"], counting from 0."),
+         _f("yaw", "angle", "The new facing in degrees, counter-clockwise from +x.")],
+     "details": ["Refused if there is no placed object at that index, or the facing would not change."],
+     "example": {"op": "place_rotate", "index": 0, "yaw": 45}},
+    {"name": "place_delete",
+     "summary": "Remove a placed object.",
+     "fields": [_f("index", "index", "The object's position in spec[\"placed\"], counting from 0.")],
+     "details": ["Refused if there is no placed object at that index."],
+     "example": {"op": "place_delete", "index": 0}},
     # ---- the look: colours and the elevation kit. These change no wall, room or opening, so they leave the
     # "custom" flag alone and keep the Design tab's fields in step where it has one.
     {"name": "set_colour",
@@ -197,6 +228,8 @@ OPERATIONS = [
 ]
 OPS = {o["name"]: o for o in OPERATIONS}
 LOOK_OPS = ("set_colour", "set_wall_colour", "apply_palette", "set_sunshades", "set_parapet", "set_bands", "set_canopy", "set_steps")
+# Placement ops touch only spec["placed"], for the picture only, not part of the design: they do not mark the spec custom.
+PLACE_OPS = ("place_add", "place_move", "place_rotate", "place_delete")
 
 REFUSALS = {
     "op": "The operation is not one of the known names, or a field is missing, unknown, of the wrong type or out of range.",
@@ -226,10 +259,13 @@ REFUSALS = {
     "no_upper_floor": "The building has one storey, so there is no upper floor for a band.",
     "no_main_door": "There is no main door on an exterior wall, so there is no canopy or entrance steps.",
     "rules": "The new spec fails a rule that stops drawings, quantities or a build. The message is the rule's own.",
+    "catalogue_missing": "No catalogue object has that id.",
+    "placed_missing": "There is no placed object at that index.",
 }
 
 JSON_TYPES = {"wall_id": "string", "opening_id": "string", "storey_name": "string", "length": "number",
-              "enum": "string", "boolean": "boolean", "colour": ["string", "null"]}
+              "enum": "string", "boolean": "boolean", "colour": ["string", "null"],
+              "catalogue_id": "string", "point": "array", "angle": "number", "index": "integer"}
 
 
 def json_schema():
@@ -246,10 +282,17 @@ def json_schema():
                     p["not"] = {"const": 0}
             if f["type"] == "enum":
                 p["enum"] = list(f["values"])
-            if f["type"] in ("wall_id", "opening_id", "storey_name"):
+            if f["type"] in ("wall_id", "opening_id", "storey_name", "catalogue_id"):
                 p["minLength"] = 1
             if f["type"] == "colour":
                 p["pattern"] = look.HEX.pattern
+            if f["type"] == "point":
+                p["items"] = {"type": "number"}
+                p["minItems"], p["maxItems"] = 2, 2
+            if f["type"] == "angle":
+                p["minimum"], p["maximum"] = -3600.0, 3600.0
+            if f["type"] == "index":
+                p["minimum"] = 0
             props[f["name"]] = p
             if f["required"]:
                 req.append(f["name"])
@@ -272,7 +315,11 @@ def schema():
                       "opening_id": "The id of an opening: its \"id\" field, or <wall id>.o<n> (n counts the openings on that wall in list order, from 1).",
                       "storey_name": "The name of a storey in spec.storeys.",
                       "length": "A number in metres.", "enum": "One of the listed values.", "boolean": "true or false.",
-                      "colour": "A colour written #RRGGBB (for example #2F5545), or null for the default. Any colour is allowed."},
+                      "colour": "A colour written #RRGGBB (for example #2F5545), or null for the default. Any colour is allowed.",
+                      "catalogue_id": "The id of an object in the catalogue (GET /api/catalogue).",
+                      "point": "A plan point [x, y] in metres, the same frame as the rooms.",
+                      "angle": "A facing in degrees, counter-clockwise from +x.",
+                      "index": "A 0-based position in spec.placed."},
             "operations": copy.deepcopy(OPERATIONS), "refusal_codes": dict(REFUSALS), "json_schema": json_schema(),
             "parts": [{k: p[k] for k in ("name", "label", "doc", "default", "follows")} for p in look.PARTS],
             "palettes": copy.deepcopy(look.PALETTES)}
@@ -307,9 +354,22 @@ def check_op(op):
             continue
         v = op[k]
         t = f["type"]
-        if t in ("wall_id", "opening_id", "storey_name"):
+        if t in ("wall_id", "opening_id", "storey_name", "catalogue_id"):
             if not isinstance(v, str) or not v:
                 raise Refusal("op", "", "%s must be a non-empty text id." % k)
+        elif t == "point":
+            if (not isinstance(v, (list, tuple)) or len(v) != 2 or not all(_num(c) for c in v)):
+                raise Refusal("op", "", "%s must be [x, y], two numbers in metres." % k)
+            if any(abs(c) > 1000.0 for c in v):
+                raise Refusal("op", "", "%s is off the plan; x and y stay within 1000 m." % k)
+            v = [_mm(c) for c in v]
+        elif t == "angle":
+            if not _num(v):
+                raise Refusal("op", "", "%s must be a number of degrees." % k)
+            v = round(float(v) % 360.0, 3) + 0.0
+        elif t == "index":
+            if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                raise Refusal("op", "", "%s must be a whole number, 0 or more." % k)
         elif t == "length":
             if not _num(v):
                 raise Refusal("op", "", "%s must be a number in metres." % k)
@@ -1018,9 +1078,71 @@ def _set_steps(s, op, notes):
             % (_L(new["tread"]), _L(new["side_overhang"]), _L(old["tread"]), _L(old["side_overhang"]))), ["steps"]
 
 
+def _placed(s):
+    p = s.get("placed")
+    if not isinstance(p, list):
+        p = []
+        s["placed"] = p
+    return p
+
+
+def _placed_at(s, index):
+    p = _placed(s)
+    if index >= len(p) or not isinstance(p[index], dict):
+        raise Refusal("placed_missing", str(index), "There is no placed object at index %d." % index)
+    return p, p[index]
+
+
+def _place_name(iid):
+    from . import catalogue
+    for it in catalogue.catalogue():
+        if it["id"] == iid:
+            return it["name"]
+    return iid
+
+
+def _place_add(s, op, notes):
+    from . import catalogue
+    iid = op["id"]
+    if iid not in {it["id"] for it in catalogue.catalogue()}:
+        raise Refusal("catalogue_missing", iid, "There is no catalogue object %r." % iid)
+    if _storey(s, op["storey"]) is None:
+        raise Refusal("storey_missing", op["storey"], "There is no storey %s." % op["storey"])
+    yaw = round(float(op.get("yaw", 0.0)) % 360.0, 3) + 0.0
+    _placed(s).append({"id": iid, "storey": op["storey"], "pos": list(op["pos"]), "yaw": yaw})
+    return ("Placed a %s in %s, for the picture only, not part of the design."
+            % (_place_name(iid), op["storey"])), ["placed"]
+
+
+def _place_move(s, op, notes):
+    p, e = _placed_at(s, op["index"])
+    if [_mm(c) for c in (e.get("pos") or [None, None])] == op["pos"]:
+        raise Refusal("no_change", str(op["index"]), "The object is already there.")
+    e["pos"] = list(op["pos"])
+    return "Moved the placed %s." % _place_name(e.get("id")), ["placed"]
+
+
+def _place_rotate(s, op, notes):
+    p, e = _placed_at(s, op["index"])
+    yaw = op["yaw"]
+    if round(float(e.get("yaw", 0.0)) % 360.0, 3) == yaw:
+        raise Refusal("no_change", str(op["index"]), "The object already faces that way.")
+    e["yaw"] = yaw
+    return "Turned the placed %s to %g degrees." % (_place_name(e.get("id")), yaw), ["placed"]
+
+
+def _place_delete(s, op, notes):
+    p, e = _placed_at(s, op["index"])
+    name = _place_name(e.get("id"))
+    del p[op["index"]]
+    return "Removed the placed %s." % name, ["placed"]
+
+
 HANDLERS = {"move_wall": _move_wall, "add_opening": _add_opening, "move_opening": _move_opening,
             "resize_opening": _resize_opening, "remove_opening": _remove_opening,
             "set_storey_height": _set_storey_height, "set_wall_thickness": _set_wall_thickness,
+            "place_add": _place_add, "place_move": _place_move, "place_rotate": _place_rotate,
+            "place_delete": _place_delete,
             "set_colour": _set_colour, "set_wall_colour": _set_wall_colour, "apply_palette": _apply_palette,
             "set_sunshades": _set_sunshades, "set_parapet": _set_parapet, "set_bands": _set_bands,
             "set_canopy": _set_canopy, "set_steps": _set_steps}
@@ -1077,6 +1199,8 @@ def _apply(spec, op):
                 msg = ("The palette \"%s\" is already in use." % look.PALETTE[clean["palette"]]["name"]) if clean["op"] == "apply_palette" \
                     else "That would not change anything."
                 raise Refusal("no_change", changed[0] if changed else "", msg)
+        elif clean["op"] in PLACE_OPS:
+            pass          # placed objects are for the picture only, not part of the design: do not mark the spec custom
         elif not new.get("custom"):
             new["custom"] = True
             notes.append("Marked the spec as custom: changing a field on the Design tab would rebuild it and drop this edit.")

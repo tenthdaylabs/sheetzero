@@ -2,8 +2,8 @@
 
 # SheetZero
 
-**New in 0.6.0: [describe your house](#describe-your-house) and get up to three checked plans.**
-Write one sentence (this needs an access key) or fill in a few fields (no key needed). Pick a plan and you are standing in its 3D model, with drawings, quantities and colours. This is now the first thing SheetZero does.
+**New in 0.7.0: [see the house inside and out in 360](#see-the-house-inside-and-outside), clearer Blender renders, and [an object catalogue you drag into the rooms](#objects-you-drag-in).**
+Write one sentence (this needs an access key) or fill in a few fields (no key needed). Pick a plan and you are standing in its 3D model, with drawings, quantities and colours, and you can step inside every room, drop furniture into it, and build a render that looks like a real house.
 
 > **Draftworks is now SheetZero.** Same project, same code, a new name since 10 December 2026. The old address, github.com/tenthdaylabs/draftworks, forwards here. If you used it under the old name: the command is now `sheetzero.py`, and the settings are `SHEETZERO_BLENDER`, `SHEETZERO_PROJECTS` and `SHEETZERO_PORT` (the old `DRAFTWORKS_` names still work). To point an old clone at the new address: `git remote set-url origin https://github.com/tenthdaylabs/sheetzero.git`
 
@@ -81,8 +81,8 @@ More renders: [house](docs/img/house_g1-hero.jpg), [its front view](docs/img/hou
 | Tab | What you get |
 |---|---|
 | Design | Size fields and a live drawing. Metres or feet and inches. For buildings, an optional plot with setbacks, road side and your own coverage and FSI limits. Changes save as you make them. |
-| 3D model | Buildings: a live model you can edit, with no build. Built model: orbit view of the Blender build, GLB download. |
-| Renders | Hero, rear or deck, front or side, and top views. Optional turntable video. Blender file download. |
+| 3D model | Buildings: a live model you can edit, with no build. Spin round it, step inside any room and look round, or see a cutaway of each storey. Built model: orbit view of the Blender build, GLB download. |
+| Renders | Hero, rear or deck, front or side, and top views. Optional turntable video, 360 pictures of the rooms with a viewer, a cutaway of each storey, a dusk picture and a walkthrough video. Blender file download. |
 | Drawings | Floor plan per storey with clear room sizes, the four elevations of a building (in a line style and a colour style), site plan, or bridge side elevation. Every sheet has a title block. Download as SVG, or as DXF for CAD programs. |
 | Quantities | Built-up and carpet areas, wall lengths, brickwork, plaster, slab concrete, flooring, parapet, a door and window schedule; for bridges deck, girders, piers, pylons, cables and truss members. CSV download. Type your own unit rates for a rough cost; none are built in. |
 | Checks | Rule errors and guidelines before a build, and the built model measured against the spec after it. |
@@ -100,8 +100,39 @@ For buildings, the 3D model tab shows a live model as soon as you open a design.
 - Or type it: move a wall by a distance, set an interior wall's thickness or a storey's height, add a door or window, resize or remove one.
 - Every change is one of the edit operations in [docs/EDITS.md](docs/EDITS.md). The server either refuses it with a plain reason, and nothing changes, or applies it and says what else changed and which rule findings are new.
 - The line that describes a change is in the units on the screen ("Moved wall GF_E 1' 0\" outward."), and an interior wall moves to the left or right, or towards the front or back, as seen from the front of the building.
-- The edit log lists every change with undo and redo (also Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z). "Show" hides the storeys above one, with the roof, so you can reach the inside walls.
+- The edit log lists every change with undo and redo (also Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z). "Cutaway" hides the storeys above one, with the roof, so you can reach the inside walls.
 - After an edit the drawings, quantities, checks and spec are the new design. Bridges are not edited this way yet.
+
+## See the house, inside and outside
+
+The live 3D model has a bar of its own for seeing the house. None of it needs a Blender build.
+
+<table>
+<tr>
+<td><img src="docs/img/screen-spin.png" alt="The live model turning round the house in its setting, part way through the turn"></td>
+<td><img src="docs/img/screen-inside.png" alt="Standing in the living room of the live model: sofa, low table, TV unit and dining table, a tiled floor, a white ceiling, and marks on the doors to the pooja room, outside and up the stair"></td>
+</tr>
+<tr>
+<td><img src="docs/img/screen-cutaway.png" alt="Cutaway of the ground floor seen from above: the storey above and the roof hidden, every room furnished"></td>
+<td><img src="docs/img/screen-360.png" alt="Renders tab: a 360 picture of a room rendered by Blender, with marks on its doors and a list of rooms"></td>
+</tr>
+</table>
+
+- **Spin round** first moves the camera to a view of the whole house from a little above eye level, on the side it was looking from, then turns it once round the house in its setting and stops at that whole-house view (not at the view you had before). Press it again, Escape or drag the model to stop.
+- **Step inside a room** lists the rooms by storey. Pick one and the camera comes down into it and stands at eye height, looking straight ahead (5 degrees below level) along the longest clear line of the room, with as much of the room in view as it can; a parking room open to the road is seen from its open side. The view is 75 degrees across on a wide screen (at most 90 degrees up and down on a tall phone screen). Drag (mouse or one finger) to look all the way round; the wheel or two fingers zoom. The room's name and clear size are shown. Marks on the doors step to the next room, up or down the stair, or outside; you arrive just inside that door, looking into the room. "Back outside" or Escape returns to the view you had.
+- **Cutaway** shows one storey from above with everything over it hidden, the whole floor in view. "Off" shows every storey again and goes back to the view you had before the cutaway.
+- **Furniture, for the picture only** shows simple furniture and floor tiles by room use (`shared/furnish.py`, the same pieces the Blender build draws). They are not part of the design: never picked, counted, checked, drawn in the plans or exported. Picking, dragging and Undo work as before.
+- A short clip of the three: [docs/img/inside-flow.mp4](docs/img/inside-flow.mp4) (52 s, silent, recorded with `tools/record_inside.py` on a computer with no graphics card, so the motion is not smooth).
+
+In the Renders tab, the build options "360 rooms and cutaways", "Dusk picture" and "Walkthrough video (slow)" sit beside "Turntable video". With them, the Renders tab has a 360 viewer for the room pictures (drag to look round, pick a room, marks on the doors step to the next room's picture), a cutaway of each storey, the dusk picture and the walkthrough. Furniture and finishes in them are for the picture only, not part of the design.
+
+## Objects you drag in
+
+An "Add objects" panel in the 3D-model tab holds a catalogue of furniture and fittings (`shared/catalogue.py`): seating, tables, beds, storage, kitchen, bath, lighting, appliances, decor and plants, including a ceiling fan, a wall split-AC, a shoe rack and a water dispenser. All are simple procedural 3D shapes, so there is nothing to download and they draw the same in the live view and in the Blender render.
+
+- Search by name, or pick a category, then drag an object into a room. It drops on the floor under the cursor.
+- Click a placed object to move it (drag on the floor), turn it (a floor ring, snapping to 15 degrees, or hold Shift to turn freely) or delete it. Every change is an edit, so Undo and Redo cover it. The panel and the placing work on a phone too.
+- Placed objects are **for the picture only, not part of the design**: they are never counted in quantities, checked, drawn in the plans, or written to the 3D model file or the DXF. A build with objects and the same build without them give the same model file to the byte and the same quantities.
 
 ## Colours and the elevation kit
 

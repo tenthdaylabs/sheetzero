@@ -1,7 +1,9 @@
 """Entry point. Run as:  blender -b --factory-startup -P engine/build.py -- spec.json out_dir [options]
 or, where the bpy Python module is installed:  python engine/build.py -- spec.json out_dir [options]
 
-Options: --quality draft|standard|final   --outputs stills,glb,turntable,blend,drawings   --no-gpu
+Options: --quality draft|standard|final   --outputs stills,glb,turntable,blend,drawings,inside,dusk,walkthrough   --no-gpu
+inside = the 360 room pictures (panos/, panos.json) and a cutaway of each storey; dusk = render_dusk.png;
+walkthrough = walkthrough.mp4. These and the turntable are for the picture only and are added after the checks.
 Writes report.json into out_dir. Exit code 0 means the build ran, report["ok"] says whether checks passed.
 """
 import argparse
@@ -19,6 +21,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import core  # noqa: E402
+import pictures  # noqa: E402
 import checks  # noqa: E402
 from shared.rules import validate  # noqa: E402
 from shared.quantities import quantities  # noqa: E402
@@ -81,8 +84,14 @@ def run(a, report):
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(a.out, "model.blend"))
         report["files"]["blend"] = "model.blend"
     cams = {}
-    if outputs & {"stills", "turntable"}:
+    picture_outputs = {"stills", "turntable", "inside", "dusk", "walkthrough"}
+    plot_rect = None
+    if outputs & picture_outputs:
         sun_az = -35.0
+        if spec["kind"] == "building":
+            # finishes, a floor over every enclosed floor and door handles, for the picture only (engine/dress.py)
+            import dress
+            dress.outside(spec, a.quality)
         if spec["kind"] == "building" and spec.get("plot"):
             # The setting is added only now, after the checks, the 3D model export and the .blend file: it is for the
             # picture only, not part of the design, and is never measured or exported.
@@ -97,6 +106,9 @@ def run(a, report):
                     c = setting_plan.hero_camera(spec, aspect, v)
                     if c:
                         cams[v] = c
+                F = setting_plan.Frame(spec["plot"])
+                (px0, py0), (px1, py1) = F.world(0, 0), F.world(F.W, F.D)
+                plot_rect = (min(px0, px1), min(py0, py1), max(px0, px1), max(py0, py1))
         core.setup_light(sc, sun_az)
         report["render"] = core.setup_render(sc, a.quality, {"gpu": not a.no_gpu})
     if "stills" in outputs:
@@ -134,22 +146,35 @@ def run(a, report):
                 ob.hide_render = False
         report["files"]["stills"] = stills
     if "turntable" in outputs:
-        n = {"draft": 36, "standard": 72, "final": 120}.get(a.quality, 36)
-        tdir = os.path.join(a.out, "turntable")
-        os.makedirs(tdir, exist_ok=True)
-        sc.cycles.samples = min(sc.cycles.samples, 48)
-        for i in range(n):
-            core.progress(70 + int(28 * i / n), "Turntable frame %d of %d" % (i + 1, n))
-            ang = 2 * math.pi * i / n
-            core.frame_view(sc, (math.sin(ang) * -1.0, -math.cos(ang), 0.4), lo, hi, margin=1.25)
-            core.render_still(sc, os.path.join(tdir, "f%04d.png" % i), report["render"])
-        mp4 = os.path.join(a.out, "turntable.mp4")
-        try:
-            subprocess.run([a.ffmpeg, "-y", "-framerate", "12" if n <= 36 else "24", "-i", os.path.join(tdir, "f%04d.png"),
-                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", mp4], check=True, capture_output=True)
-            report["files"]["turntable"] = "turntable.mp4"
-        except Exception as e:
-            report["turntable_error"] = "ffmpeg could not join the frames: %s" % e
+        pictures.turntable(sc, a, report, tuple(lo), tuple(hi), plot_rect)
+    if spec["kind"] == "building" and outputs & {"inside", "dusk", "walkthrough"}:
+        inside_pictures(spec, sc, a, report, outputs, cams)
+
+
+def inside_pictures(spec, sc, a, report, outputs, cams):
+    """Furniture, finishes and lights for the pictures only, then the dusk view, the 360 room pictures, the cutaways and
+    the walk. Added after the checks, the model file, the .blend and the day stills; the three volume checks are taken
+    again at the end and must come out the same."""
+    import inside
+    from shared import furnish
+    before = {c["name"]: c["got"] for c in report["checks"] if "volume" in c["name"]}
+    core.progress(66, "Furnishing the rooms for the pictures")
+    t = time.time()
+    state = inside.add(spec)
+    report["inside"] = {"note": furnish.NOTE, "rooms": len(state["rooms"]),
+                        "pieces": sum(len(r["pieces"]) for r in state["rooms"]),
+                        "lights": len(state["lights"]), "seconds_to_add": round(time.time() - t, 1)}
+    if "dusk" in outputs:
+        pictures.dusk(sc, a, report, state, cams.get("hero"), spec)
+    if "inside" in outputs:
+        pictures.panos(sc, a, report, state)
+        if not os.environ.get("SHEETZERO_NO_CUTAWAYS"):          # a quick set of 360 pictures only
+            pictures.cutaways(sc, a, report, state, spec)
+    if "walkthrough" in outputs:
+        pictures.walkthrough(sc, a, report, state, spec)
+    after_checks, _ = checks.run(spec)
+    after = {c["name"]: c["got"] for c in after_checks if "volume" in c["name"]}
+    report["volumes_after_pictures"] = {"before": before, "after": after, "equal": before == after}
 
 
 if __name__ == "__main__":

@@ -199,38 +199,156 @@ def ground(radius, z=0.0, material="grass"):
     return finish(bm, "ground", [mat(material)], "ground")
 
 
-# Daylight that keeps the picked colours. A sunlit wall gets about 1.0 of light in all (the sun about three quarters,
-# the sky the rest), so with the Standard view transform it renders close to its own colour; walls turned away from
-# the sun get the sky light only and read as shaded. The sky texture is strongly blue, so it is taken mostly grey,
-# or every wall would turn cool. The sun is a touch warm against the bounce from the ground.
-# What the camera sees is a separate, plain gradient (SKY_CAMERA): pale haze at the horizon to a soft blue overhead,
-# and the haze colour below the horizon too, so there is no dark band. It only reaches camera rays, so it does not
-# change the light on the building. The sun's disc is 4 degrees wide for soft shadow edges.
-# Measured on six wall colours, see CHANGELOG; the sunlit wall colour against the picked colour is measured again
-# for the setting, see docs/HOW-IT-WORKS.md.
-SUN_ENERGY = 2.7
-SUN_COLOUR = (1.0, 0.92, 0.93)
-SUN_ANGLE = 4.0          # degrees
-SKY_SATURATION = 0.2
-SKY_LIGHT = 0.085        # strength of the sky as light on the building
-HORIZON = "#DCE5EC"      # the sky at the horizon, and the far ground fades into it
-SKY_CAMERA = ((0.0, HORIZON), (0.12, "#C3D6E6"), (0.45, "#97B8D8"), (1.0, "#7EA4CB"))   # height of the view ray, colour
+# Daylight. The sky is Blender's physical sky (Sky Texture, multiple scattering) with the sun where the sun lamp is.
+# The camera, and anything that mirrors (glass, glossy tiles), sees that sky with its sun disc; below the horizon it sees
+# the sky just above the horizon, so there is no dark band. Everything else is lit by the same sky with its colour taken
+# part way to grey and much weaker, plus the sun lamp, which gives the sharp shadows (sunshades on the wall). A sunlit
+# wall gets about 1.0 of light in all, so with the view transform below a picked wall colour comes back close to itself;
+# walls turned away from the sun get the sky light only and read as shaded, a little cool.
+# Measured on the film house and the starting house, see docs/HOW-IT-WORKS.md.
+SUN_ENERGY = 2.9
+SUN_COLOUR = (1.0, 0.93, 0.86)
+SUN_ANGLE = 1.5          # degrees: crisp shadow edges, a little softer than the real sun (0.53)
+SKY_SATURATION = 0.45
+SKY_LIGHT = 0.075        # strength of the sky as light on the building (the sky texture is about 14 at the horizon)
+SKY_VIEW = 0.062         # strength of the sky the camera and mirrors see
+HORIZON = "#DCE5EC"      # the far ground of a bridge fades into this; a house's far ground takes the sky's own colour
+VIEW = ("Khronos PBR Neutral", "None", 0.0)     # view transform, look, exposure for the day stills
 
 
-def sky_gradient(nt):
-    """The sky the camera sees: a colour by the height of the view ray, haze at and below the horizon."""
-    tc = nt.nodes.new("ShaderNodeTexCoord")
+def _sky_texture(nt, name, sun_az, sun_el, disc):
+    sky = nt.nodes.new("ShaderNodeTexSky")
+    sky.name = sky.label = name
+    for t in ("MULTIPLE_SCATTERING", "NISHITA", "HOSEK_WILKIE"):
+        try:
+            sky.sky_type = t
+            break
+        except TypeError:
+            continue
+    try:
+        sky.sun_disc = disc
+        sky.sun_size = math.radians(1.2)
+        sky.sun_elevation = math.radians(sun_el)
+        sky.sun_rotation = math.radians(180.0 - sun_az)     # the sky's sun is at (sin r, cos r); the lamp's at (sin a, -cos a)
+        sky.air_density = 1.0
+        sky.aerosol_density = 1.6                           # a little haze, as on most days here
+    except (AttributeError, TypeError):
+        pass
+    return sky
+
+
+def above_horizon(nt, vec):
+    """The direction vec with its height kept at or above 0.02, so a ray below the horizon sees the haze at the
+    horizon in its own compass direction, not the sky model's dark ground."""
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    els = ramp.color_ramp.elements
-    while len(els) < len(SKY_CAMERA):
-        els.new(0.5)
-    for el, (pos, col) in zip(els, SKY_CAMERA):
-        el.position = pos
-        el.color = hex_rgba(col)
-    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
-    return ramp.outputs["Color"]
+    nt.links.new(vec, sep.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMath")
+    mx.operation = "MAXIMUM"
+    mx.inputs[1].default_value = 0.02
+    nt.links.new(sep.outputs["Z"], mx.inputs[0])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(sep.outputs["X"], comb.inputs["X"])
+    nt.links.new(sep.outputs["Y"], comb.inputs["Y"])
+    nt.links.new(mx.outputs[0], comb.inputs["Z"])
+    nrm = nt.nodes.new("ShaderNodeVectorMath")
+    nrm.operation = "NORMALIZE"
+    nt.links.new(comb.outputs[0], nrm.inputs[0])
+    return nrm.outputs[0]
+
+
+def sky_view_colour(nt, vec, sun_az, sun_el, strength=None, name="sky_view_mat"):
+    """The colour of the camera's sky in direction vec (kept above the horizon), for a material that fades into it."""
+    sky = _sky_texture(nt, name, sun_az, sun_el, False)
+    nt.links.new(above_horizon(nt, vec), sky.inputs[0])
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "SCALE"
+    mul.name = "sky_view_scale"
+    mul.inputs["Scale"].default_value = SKY_VIEW if strength is None else strength
+    nt.links.new(sky.outputs[0], mul.inputs[0])
+    return mul.outputs[0]
+
+
+def setup_light(sc, sun_az=-35.0, sun_el=38.0):
+    w = bpy.data.worlds.new("sky")
+    sc.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = nt.nodes.get("Background")
+    out = nt.nodes.get("World Output")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    view = _sky_texture(nt, "sky_view", sun_az, sun_el, True)
+    nt.links.new(above_horizon(nt, tc.outputs["Generated"]), view.inputs[0])
+    bg.name = "bg_view"
+    nt.links.new(view.outputs[0], bg.inputs[0])
+    bg.inputs[1].default_value = SKY_VIEW
+    # the sky as light keeps the sky model's own dull ground below the horizon: where the ground is hidden (the front
+    # view) a wall must not be lit from below by bright haze
+    lit_sky = _sky_texture(nt, "sky_light", sun_az, sun_el, False)
+    nt.links.new(tc.outputs["Generated"], lit_sky.inputs[0])
+    grey = nt.nodes.new("ShaderNodeHueSaturation")
+    grey.name = "sky_grey"
+    grey.inputs["Saturation"].default_value = SKY_SATURATION
+    nt.links.new(lit_sky.outputs[0], grey.inputs["Color"])
+    lit = nt.nodes.new("ShaderNodeBackground")
+    lit.name = "bg_light"
+    lit.inputs[1].default_value = SKY_LIGHT
+    nt.links.new(grey.outputs[0], lit.inputs[0])
+    path = nt.nodes.new("ShaderNodeLightPath")
+    seen = nt.nodes.new("ShaderNodeMath")              # camera rays and mirror rays see the sky as it is
+    seen.operation = "MAXIMUM"
+    nt.links.new(path.outputs["Is Camera Ray"], seen.inputs[0])
+    nt.links.new(path.outputs["Is Glossy Ray"], seen.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(seen.outputs[0], mix.inputs[0])
+    nt.links.new(lit.outputs[0], mix.inputs[1])
+    nt.links.new(bg.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    try:
+        w.cycles.sampling_method = "MANUAL"
+        w.cycles.sample_map_resolution = 512
+    except AttributeError:
+        pass
+    sd = bpy.data.lights.new("sun", "SUN")
+    sd.energy = SUN_ENERGY
+    sd.color = SUN_COLOUR
+    sd.angle = math.radians(SUN_ANGLE)
+    so = bpy.data.objects.new("sun", sd)
+    sc.collection.objects.link(so)
+    set_sun(sc, sun_az, sun_el)
+
+
+def sky_nodes(sc):
+    """The world's named nodes: bg_view, bg_light, sky_view, sky_light, sky_grey."""
+    nt = sc.world.node_tree
+    return {k: nt.nodes.get(k) for k in ("bg_view", "bg_light", "sky_view", "sky_light", "sky_grey")}
+
+
+def set_sky_strength(sc, view, light):
+    """The strength of the sky the camera sees (and the far ground that fades into it) and of the sky as light."""
+    n = sky_nodes(sc)
+    n["bg_view"].inputs[1].default_value = view
+    n["bg_light"].inputs[1].default_value = light
+    for m in bpy.data.materials:
+        if m.node_tree:
+            for x in m.node_tree.nodes:
+                if x.name.startswith("sky_view_scale"):
+                    x.inputs["Scale"].default_value = view
+
+
+def set_sun(sc, sun_az, sun_el):
+    """Put the sun lamp and both skies' suns at this compass angle and height (degrees)."""
+    so = next(o for o in sc.objects if o.type == "LIGHT" and o.data.type == "SUN")
+    az, el = math.radians(sun_az), math.radians(sun_el)
+    d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))  # towards the sun
+    so.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    so["sun_az"], so["sun_el"] = sun_az, sun_el
+    for m in [sc.world] + list(bpy.data.materials):
+        if not getattr(m, "node_tree", None):
+            continue
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_SKY":
+                n.sun_elevation = math.radians(sun_el)
+                n.sun_rotation = math.radians(180.0 - sun_az)
 
 
 def glass_material(key, colour):
@@ -275,51 +393,6 @@ def glass_material(key, colour):
     return m
 
 
-def setup_light(sc, sun_az=-35.0, sun_el=38.0):
-    w = bpy.data.worlds.new("sky")
-    sc.world = w
-    w.use_nodes = True
-    nt = w.node_tree
-    bg = nt.nodes.get("Background")
-    out = nt.nodes.get("World Output")
-    sky = nt.nodes.new("ShaderNodeTexSky")
-    for t in ("MULTIPLE_SCATTERING", "NISHITA", "HOSEK_WILKIE"):
-        try:
-            sky.sky_type = t
-            break
-        except TypeError:
-            continue
-    try:
-        sky.sun_elevation = math.radians(sun_el)
-        sky.sun_rotation = math.radians(sun_az)
-        sky.sun_disc = False
-    except AttributeError:
-        pass
-    grey = nt.nodes.new("ShaderNodeHueSaturation")
-    grey.inputs["Saturation"].default_value = SKY_SATURATION
-    nt.links.new(sky.outputs[0], grey.inputs["Color"])
-    nt.links.new(sky_gradient(nt), bg.inputs[0])
-    bg.inputs[1].default_value = 1.0
-    lit = nt.nodes.new("ShaderNodeBackground")
-    lit.inputs[1].default_value = SKY_LIGHT
-    nt.links.new(grey.outputs[0], lit.inputs[0])
-    path = nt.nodes.new("ShaderNodeLightPath")
-    mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(path.outputs["Is Camera Ray"], mix.inputs[0])
-    nt.links.new(lit.outputs[0], mix.inputs[1])          # every other ray: the sky as light on the building
-    nt.links.new(bg.outputs[0], mix.inputs[2])           # camera rays: the sky gradient
-    nt.links.new(mix.outputs[0], out.inputs["Surface"])
-    sd = bpy.data.lights.new("sun", "SUN")
-    sd.energy = SUN_ENERGY
-    sd.color = SUN_COLOUR
-    sd.angle = math.radians(SUN_ANGLE)
-    so = bpy.data.objects.new("sun", sd)
-    sc.collection.objects.link(so)
-    az, el = math.radians(sun_az), math.radians(sun_el)
-    d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))  # towards the sun
-    so.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-
-
 def setup_render(sc, quality, cfg):
     q = {"draft": (960, 540, 24), "standard": (1600, 900, 64), "final": (1920, 1080, 160)}.get(quality, (960, 540, 24))
     sc.render.resolution_x, sc.render.resolution_y = q[0], q[1]
@@ -328,15 +401,26 @@ def setup_render(sc, quality, cfg):
     sc.render.engine = "CYCLES"
     sc.cycles.samples = q[2]
     sc.cycles.use_adaptive_sampling = True
+    c = sc.cycles
+    # Outside, in daylight, a few bounces carry nearly all the light; more only cost time on a CPU.
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 6, 3, 3, 4
+    c.transparent_max_bounces = 8
+    c.sample_clamp_indirect = 5.0
+    c.blur_glossy = 0.5
+    c.caustics_reflective = c.caustics_refractive = False
     try:
-        sc.cycles.use_denoising = True
+        c.use_denoising = True
+        c.denoiser = "OPENIMAGEDENOISE"
+        c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        c.denoising_prefilter = "ACCURATE"
     except Exception:
         pass
-    # Standard: a colour lit by about 1.0 of light comes out as itself. (A tone-mapping view such as Filmic or AgX
-    # bends hue and saturation, so a picked wall colour would not come back as picked.)
-    sc.view_settings.view_transform = "Standard"
-    sc.view_settings.look = "None"
-    sc.view_settings.exposure = 0.0
+    # Khronos PBR Neutral: a colour lit by about 1.0 of light comes out as itself (like Standard), and only the
+    # brightest parts roll off softly instead of burning out. AgX and Filmic bend hue and saturation of the picked colours.
+    vt, lk, ex = VIEW
+    sc.view_settings.view_transform = vt
+    sc.view_settings.look = lk
+    sc.view_settings.exposure = ex
     sc.view_settings.gamma = 1.0
     device = "CPU"
     note = ""

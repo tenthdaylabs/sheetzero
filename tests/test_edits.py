@@ -8,8 +8,10 @@ import random
 
 import pytest
 
-from shared import edits, generate, look, quantities, rules, solids
+from shared import catalogue, edits, generate, look, quantities, rules, solids
 from scripts.evaluate import random_building
+
+CAT_IDS = [it["id"] for it in catalogue.catalogue()]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -71,6 +73,8 @@ def test_schema_is_complete_and_every_example_applies():
     assert len(sc["json_schema"]["oneOf"]) == len(sc["operations"])
     json.dumps(sc)
     spec = house()
+    # seed one placed object so the place_move/rotate/delete examples (index 0) have something to act on
+    spec = edits.apply(spec, {"op": "place_add", "id": "sofa_3seat", "storey": "GF", "pos": [2, 2]})["spec"]
     for o in sc["operations"]:
         assert o["summary"] and o["example"]["op"] == o["name"]
         for f in o["fields"]:
@@ -346,7 +350,12 @@ def test_random_edits_never_leave_a_broken_spec():
                   "set_parapet": lambda: {"height": rnd.choice([0, 0.9, 1.0, 1.2])},
                   "set_bands": lambda: {"on": rnd.choice([True, False]), "height": rnd.choice([0.15, 0.3])},
                   "set_canopy": lambda: {"on": rnd.choice([True, False]), "depth": rnd.choice([0.9, 1.2, 2.0])},
-                  "set_steps": lambda: {"tread": rnd.choice([0.28, 0.3, 0.35])}}[k]()
+                  "set_steps": lambda: {"tread": rnd.choice([0.28, 0.3, 0.35])},
+                  "place_add": lambda: {"id": rnd.choice(CAT_IDS), "storey": rnd.choice(spec["storeys"])["name"],
+                                        "pos": [rnd.uniform(0, 8), rnd.uniform(0, 8)], "yaw": rnd.choice([0, 30, 45, 90, 180])},
+                  "place_move": lambda: {"index": rnd.randint(0, 2), "pos": [rnd.uniform(0, 8), rnd.uniform(0, 8)]},
+                  "place_rotate": lambda: {"index": rnd.randint(0, 2), "yaw": rnd.choice([0, 45, 90, 270])},
+                  "place_delete": lambda: {"index": rnd.randint(0, 2)}}[k]()
             op["op"] = k
             before = edits.stable_dump(spec)
             r = edits.apply(spec, op)
@@ -447,3 +456,62 @@ def test_descriptions_in_feet_and_inches_and_plain_directions():
         raise AssertionError("no front to back interior wall that can move")
     # the metres default is unchanged, and the unit does not leak into the next call
     assert edits.apply(s, {"op": "move_wall", "wall": "GF_E", "distance": 0.3})["description"].startswith("Moved wall GF_E 0.30 m outward.")
+
+
+# ---------------------------------------------------------------- placement ops (for the picture only)
+def test_place_add_move_rotate_delete():
+    s = house()
+    r = ok(s, {"op": "place_add", "id": "sofa_3seat", "storey": "GF", "pos": [3.0, 2.0], "yaw": 90})
+    assert r["spec"]["placed"] == [{"id": "sofa_3seat", "storey": "GF", "pos": [3.0, 2.0], "yaw": 90.0}]
+    assert r["changed"] == ["placed"] and "for the picture only, not part of the design" in r["description"]
+    assert not r["spec"].get("custom")                 # a placement is not a design change
+    assert "placed" not in s                            # apply never changes the input spec
+    s1 = r["spec"]
+    r = ok(s1, {"op": "place_add", "id": "ceiling_fan", "storey": "GF", "pos": [1.0, 1.0]})
+    assert r["spec"]["placed"][1]["yaw"] == 0.0         # yaw defaults to 0
+    s2 = r["spec"]
+    r = ok(s2, {"op": "place_move", "index": 0, "pos": [3.4, 2.2]})
+    assert r["spec"]["placed"][0]["pos"] == [3.4, 2.2]
+    r = ok(s2, {"op": "place_rotate", "index": 1, "yaw": 405})      # wraps to 45
+    assert r["spec"]["placed"][1]["yaw"] == 45.0
+    r = ok(s2, {"op": "place_delete", "index": 0})
+    assert len(r["spec"]["placed"]) == 1 and r["spec"]["placed"][0]["id"] == "ceiling_fan"
+
+
+def test_place_refusals():
+    s = house()
+    refused(s, {"op": "place_add", "id": "not_a_thing", "storey": "GF", "pos": [0, 0]}, "catalogue_missing")
+    refused(s, {"op": "place_add", "id": "sofa_3seat", "storey": "ZZ", "pos": [0, 0]}, "storey_missing")
+    refused(s, {"op": "place_add", "id": "sofa_3seat", "storey": "GF", "pos": [0, 0, 0]}, "op")
+    refused(s, {"op": "place_move", "index": 0, "pos": [1, 1]}, "placed_missing")
+    refused(s, {"op": "place_rotate", "index": 0, "yaw": 10}, "placed_missing")
+    refused(s, {"op": "place_delete", "index": 0}, "placed_missing")
+    s1 = ok(s, {"op": "place_add", "id": "sofa_3seat", "storey": "GF", "pos": [2, 2], "yaw": 30})["spec"]
+    refused(s1, {"op": "place_move", "index": 0, "pos": [2, 2]}, "no_change")
+    refused(s1, {"op": "place_rotate", "index": 0, "yaw": 30}, "no_change")
+
+
+def test_place_ops_undo_redo():
+    s = house()
+    log = edits.new_log()
+    log, res = edits.log_apply(log, s, {"op": "place_add", "id": "armchair", "storey": "GF", "pos": [1, 1]})
+    s1 = res["spec"]
+    log, res = edits.log_apply(log, s1, {"op": "place_rotate", "index": 0, "yaw": 30})
+    s2 = res["spec"]
+    assert s2["placed"][0]["yaw"] == 30.0
+    u = edits.undo(log, s2)
+    assert u["ok"] and u["spec"]["placed"][0]["yaw"] == 0.0
+    d = edits.redo(u["log"], u["spec"])
+    assert d["ok"] and d["spec"]["placed"][0]["yaw"] == 30.0
+    u2 = edits.undo(u["log"], u["spec"])
+    assert u2["ok"] and not u2["spec"].get("placed")
+
+
+def test_schema_has_place_ops_and_types():
+    sch = edits.schema()
+    names = {o["name"] for o in sch["operations"]}
+    assert {"place_add", "place_move", "place_rotate", "place_delete"} <= names
+    for t in ("catalogue_id", "point", "angle", "index"):
+        assert t in sch["types"]
+    edits.json_schema()                                  # builds without error
+    assert set(edits.HANDLERS) == set(edits.OPS)

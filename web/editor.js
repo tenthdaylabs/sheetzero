@@ -5,6 +5,9 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { updateSetting } from "./setting.js";
+import { furnitureGroup, disposeGroup, wayWords } from "./inside.js";
+// Placed objects from the catalogue, for the picture only, not part of the design. The web draws them from their
+// local-frame solids under one pivot per object, so move and rotate are smooth.
 
 // Brand colours for the selection. The model's own colours come with each solid (shared/solids.py works them out
 // from the spec), so this file knows no colour rules. No red and no yellow.
@@ -136,6 +139,37 @@ function prismGeom(s) {
 }
 
 // ---------------------------------------------------------------- the view
+// Door marks on screen, each centred on its door. Marks that would cover each other are moved apart by the least
+// amount, each pair sharing the move along the shorter way out, so every mark stays as near its own door as it can.
+export function spreadMarks(items, gap = 4) {
+  for (let it = 0; it < 40; it++) {
+    let moved = false;
+    for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
+      const p = items[a], q = items[b];
+      const ox = (p.w + q.w) / 2 + gap - Math.abs(p.x - q.x), oy = (p.h + q.h) / 2 + gap - Math.abs(p.y - q.y);
+      if (ox <= 0 || oy <= 0) continue;
+      moved = true;
+      if (ox < oy) { const s = p.x < q.x || (p.x === q.x && a < b) ? -1 : 1; p.x += s * ox / 2; q.x -= s * ox / 2; }
+      else { const s = p.y < q.y || (p.y === q.y && a < b) ? -1 : 1; p.y += s * oy / 2; q.y -= s * oy / 2; }
+    }
+    if (!moved) break;
+  }
+  return items;
+}
+export function placeAll(layer, el, cam, pointOf) {
+  const wd = el.clientWidth, ht = el.clientHeight, v = new THREE.Vector3(), items = [];
+  for (const b of layer.children) {
+    v.copy(pointOf(b)).project(cam);
+    const on = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
+    b.hidden = !on;
+    if (on) items.push({ b, x: (v.x + 1) / 2 * wd, y: (1 - v.y) / 2 * ht, w: b.offsetWidth || 120, h: b.offsetHeight || 30 });
+  }
+  // a mark near the edge stays whole on screen
+  const clamp = () => { for (const it of items) { it.x = Math.min(Math.max(it.x, it.w / 2 + 2), wd - it.w / 2 - 2); it.y = Math.min(Math.max(it.y, it.h / 2 + 2), ht - it.h / 2 - 2); } };
+  clamp(); spreadMarks(items); clamp();
+  for (const it of items) it.b.style.transform = `translate(${it.x.toFixed(1)}px, ${it.y.toFixed(1)}px) translate(-50%, -50%)`;
+}
+
 export function openEditor(el, opt = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!opt.keepBuffer });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -204,10 +238,17 @@ export function openEditor(el, opt = {}) {
 
   let model = null, spec = null, meshes = [], byElement = new Map(), sel = null, cutZ = Infinity, frame = null;
   let selDecor = [];
+  // furniture and floor finishes (web/inside.js), for the picture only
+  let furn = null, furnOn = opt.furniture !== false;
+  // placed catalogue objects: one pivot group per object, in spec coordinates under root
+  let placedG = null, placedPivots = [], placedSel = null, placedHandles = null;
 
   function clear() {
     for (const m of meshes) { m.geometry.dispose(); if (m.userData.edges) m.userData.edges.geometry.dispose(); }
     for (const d of selDecor) d.geometry.dispose();
+    disposeGroup(furn); furn = null;
+    disposePlaced();
+    disposePlacedHandles();
     root.clear();
     meshes = []; byElement = new Map(); selDecor = [];
   }
@@ -238,6 +279,9 @@ export function openEditor(el, opt = {}) {
       if (!byElement.has(s.element)) byElement.set(s.element, []);
       byElement.get(s.element).push(m);
     }
+    furn = furnitureGroup(model);
+    root.add(furn);
+    buildPlaced();
     for (const ms of joined.values()) {
       // the edges hang on the lowest box, so they move with a dragged wall and hide with its storey
       const host = ms.reduce((a, b) => (b.userData.minZ < a.userData.minZ ? b : a));
@@ -300,13 +344,22 @@ export function openEditor(el, opt = {}) {
   // ------------------------------------------------ storeys above a cut are hidden, with the roof
   function applyCut() {
     for (const m of meshes) m.visible = m.userData.kind === "context" || m.userData.minZ < cutZ - 1e-4;
+    if (furn) for (const m of furn.children) m.visible = (furnOn || m.userData.always) && m.userData.minZ < cutZ - 1e-4;
+    // placed objects show whenever the furniture shows (they are the person's own choices), and hide above a cut
+    if (placedPivots.length) for (const p of placedPivots) p.visible = furnOn && p.userData.minZ < cutZ - 1e-4;
+    if (placedSel != null) { const pv = pivotFor(placedSel); if (pv && !pv.visible) { placedSel = null; if (opt.onPlacePick) opt.onPlacePick(null); } }
+    if (placedHandles) { const pv = pivotFor(placedSel); placedHandles.visible = !!(pv && pv.visible); }
     if (sel && !(byElement.get(sel.element) || []).some(m => m.visible)) select(null, true);
   }
-  function setCut(storeyName) {
+  const cutOf = storeyName => {
     const st = spec && (spec.storeys || []).find(s => s.name === storeyName);
-    cutZ = st ? st.elevation + st.height - (st.slab_thickness ?? 0.15) : Infinity;
-    applyCut();
-    paintSelection();
+    return st ? st.elevation + st.height - (st.slab_thickness ?? 0.15) : Infinity;
+  };
+  function setCutZ(z) { cutZ = z; applyCut(); paintSelection(); }
+  function setCut(storeyName) {
+    // inside a room every storey is shown; the cut comes back when the person steps outside
+    if (mode === "inside" || inside) { cutBefore = cutOf(storeyName); return; }
+    setCutZ(cutOf(storeyName));
   }
 
   // ------------------------------------------------ selection
@@ -362,6 +415,102 @@ export function openEditor(el, opt = {}) {
     if (!quiet && opt.onPick) opt.onPick(sel);
   }
 
+  // ------------------------------------------------ placed catalogue objects (for the picture only)
+  let placedMatList = [];
+  const placedMat = (colour, sel) => {
+    const hex = /^#[0-9A-Fa-f]{6}$/.test(colour || "") ? colour : "#BFBAB0";
+    const base = new THREE.Color(hex);
+    const c = sel ? base.clone().lerp(new THREE.Color(MINT), 0.4) : base;
+    const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, metalness: 0 });
+    placedMatList.push(m);
+    return m;
+  };
+  function placedMeshGeom(s) {
+    try { return s.shape === "prism" && s.base && s.extrude ? prismGeom(s) : boxGeom(s); }
+    catch (e) { return boxGeom(s); }
+  }
+  function disposePlaced() {
+    if (placedG) {
+      placedG.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+      placedG.removeFromParent();
+    }
+    for (const m of placedMatList) m.dispose();
+    placedMatList = [];
+    placedG = null;
+    placedPivots = [];
+  }
+  function buildPlaced() {
+    disposePlaced();
+    placedG = new THREE.Group();
+    placedG.name = "placed";
+    const items = (opt.placedItems ? opt.placedItems() : []) || [];
+    for (const it of items) {
+      if (!it || !Array.isArray(it.solids) || !it.solids.length) continue;
+      const pivot = new THREE.Group();
+      pivot.position.set(it.pos[0], it.pos[1], it.floorZ || 0);
+      pivot.rotation.z = (Number(it.yaw) || 0) * Math.PI / 180;
+      pivot.userData = { placedIndex: it.index, id: it.id, storey: it.storey, floorZ: it.floorZ || 0, half: it.half || [0.3, 0.3], minZ: it.floorZ || 0 };
+      let top = it.floorZ || 0;
+      const sel = placedSel === it.index;
+      for (const s of it.solids) {
+        const m = new THREE.Mesh(placedMeshGeom(s), placedMat(s.colour, sel));
+        m.castShadow = true; m.receiveShadow = true;
+        m.userData = { placedIndex: it.index };
+        pivot.add(m);
+        if (s.max) top = Math.max(top, (it.floorZ || 0) + s.max[2]);
+      }
+      pivot.userData.top = top;
+      placedG.add(pivot);
+      placedPivots.push(pivot);
+    }
+    root.add(placedG);
+    applyCut();
+    if (placedSel != null && !placedPivots.some(p => p.userData.placedIndex === placedSel)) placedSel = null;
+    drawPlacedHandles();
+  }
+  function pivotFor(index) { return placedPivots.find(p => p.userData.placedIndex === index) || null; }
+  function disposePlacedHandles() {
+    if (!placedHandles) return;
+    placedHandles.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    placedHandles.removeFromParent();
+    placedHandles = null;
+  }
+  // a thin floor ring round the selected object and a grab knob at its front; drag the body to move, the knob to turn
+  const HANDLE_R = 0.18;
+  function drawPlacedHandles() {
+    disposePlacedHandles();
+    if (placedSel == null) return;
+    const pivot = pivotFor(placedSel);
+    if (!pivot || !pivot.visible) return;
+    const half = pivot.userData.half || [0.3, 0.3];
+    const rad = Math.hypot(half[0], half[1]) + 0.12;
+    placedHandles = new THREE.Group();
+    placedHandles.position.copy(pivot.position);
+    placedHandles.rotation.z = pivot.rotation.z;
+    const ringMat = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.6 });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(rad - 0.015, rad + 0.015, 48), ringMat);
+    ring.raycast = () => {};
+    placedHandles.add(ring);
+    const knobMat = new THREE.MeshBasicMaterial({ color: MINT });
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(HANDLE_R, 16, 12), knobMat);
+    knob.position.set(0, rad, 0.02);
+    knob.userData = { rotateKnob: true };
+    placedHandles.add(knob);
+    const stalk = new THREE.Mesh(new THREE.BoxGeometry(0.02, rad, 0.012), ringMat);
+    stalk.position.set(0, rad / 2, 0.01);
+    stalk.raycast = () => {};
+    placedHandles.add(stalk);
+    placedHandles.userData = { knob, rad };
+    root.add(placedHandles);
+  }
+  // pick a placed object (or clear). A rebuild re-tints the meshes towards mint and draws the handles.
+  function selectPlaced(index, quiet) {
+    if (index != null) select(null, true);        // clear any structural pick
+    placedSel = index;
+    buildPlaced();
+    if (!quiet && opt.onPlacePick) opt.onPlacePick(placedSel);
+  }
+
   // ------------------------------------------------ picking and dragging
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function hitAt(ev) {
@@ -372,7 +521,116 @@ export function openEditor(el, opt = {}) {
     return hits[0] || null;
   }
   const toWorldDir = d => new THREE.Vector3(d[0], d[1], d[2] || 0).applyQuaternion(root.quaternion);
-  let down = null, drag = null;
+  let down = null, drag = null, pdrag = null;
+
+  // ---- placed objects: hit test, floor point, move and rotate
+  // a point in spec [x, y] where the pointer ray meets the horizontal floor plane at spec z = floorZ
+  function floorPointWorld(ev, floorZ) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -floorZ);   // world y = floorZ
+    const p = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(plane, p)) return null;
+    return [p.x, -p.z];   // world (x, y, z) -> spec (x = world x, y = -world z)
+  }
+  function footprintBounds() {
+    const fp = (spec && spec.footprint) || [];
+    if (!fp.length) return null;
+    const xs = fp.map(p => p[0]), ys = fp.map(p => p[1]);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  }
+  function clampToPlot(pos, half) {
+    const b = footprintBounds();
+    if (!b) return pos;
+    const hx = Math.min(half[0], (b.x1 - b.x0) / 2), hy = Math.min(half[1], (b.y1 - b.y0) / 2);
+    return [Math.min(Math.max(pos[0], b.x0 + hx), b.x1 - hx), Math.min(Math.max(pos[1], b.y0 + hy), b.y1 - hy)];
+  }
+  // nearest visible placed object under the pointer, and whether the rotate knob was hit
+  function placedHit(ev) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    if (placedSel != null && placedHandles && placedHandles.visible && placedHandles.userData.knob) {
+      const kh = ray.intersectObject(placedHandles.userData.knob, false);
+      if (kh.length) return { knob: true, index: placedSel, dist: kh[0].distance };
+    }
+    const bodies = placedPivots.filter(p => p.visible).flatMap(p => p.children);
+    const hits = ray.intersectObjects(bodies, false);
+    if (!hits.length) return null;
+    return { knob: false, index: hits[0].object.userData.placedIndex, dist: hits[0].distance };
+  }
+  const yawDeg = rad => { let a = (rad * 180 / Math.PI) % 360; if (a < 0) a += 360; return a; };
+  function startPlacedDrag(ev, kind, index) {
+    const pivot = pivotFor(index);
+    if (!pivot) return false;
+    const floorZ = pivot.userData.floorZ || 0;
+    const fp = floorPointWorld(ev, floorZ);
+    if (!fp) return false;
+    if (kind === "move") {
+      pdrag = { kind: "move", index, pivot, floorZ, half: pivot.userData.half, base: pivot.position.clone(),
+        grab: [fp[0] - pivot.position.x, fp[1] - pivot.position.y], baseYaw: yawDeg(pivot.rotation.z), moved: false, value: null };
+    } else {
+      pdrag = { kind: "rotate", index, pivot, floorZ, base: pivot.position.clone(), baseRot: pivot.rotation.z, moved: false, value: null };
+    }
+    ctl.enabled = false;
+    canvas.setPointerCapture(ev.pointerId);
+    return true;
+  }
+  function movePlacedDrag(ev) {
+    const d = pdrag, r = canvas.getBoundingClientRect();
+    const fp = floorPointWorld(ev, d.floorZ);
+    if (!fp) return;
+    let text;
+    if (d.kind === "move") {
+      let pos = [fp[0] - d.grab[0], fp[1] - d.grab[1]];
+      const step = ev.shiftKey || (opt.snap && !opt.snap()) ? 0.001 : (opt.units && opt.units() === "ft" ? 0.0254 : 0.05);
+      pos = pos.map(v => Math.round(v / step) * step);
+      pos = clampToPlot(pos, d.half);
+      d.pivot.position.set(pos[0], pos[1], d.floorZ);
+      if (placedHandles) placedHandles.position.copy(d.pivot.position);
+      d.value = [Math.round(pos[0] * 1000) / 1000, Math.round(pos[1] * 1000) / 1000];
+      d.moved = d.moved || Math.hypot(pos[0] - d.base.x, pos[1] - d.base.y) > 0.005;
+      text = "x " + showLen(pos[0]) + ", y " + showLen(pos[1]);
+    } else {
+      const ang = Math.atan2(fp[1] - d.base.y, fp[0] - d.base.x);   // spec-plane angle to the pointer
+      let yaw = yawDeg(ang - Math.PI / 2);                          // the object faces local +y
+      const free = ev.shiftKey;
+      if (!free) yaw = Math.round(yaw / 15) * 15;
+      yaw = ((yaw % 360) + 360) % 360;
+      d.pivot.rotation.z = yaw * Math.PI / 180;
+      if (placedHandles) placedHandles.rotation.z = d.pivot.rotation.z;
+      d.value = Math.round(yaw * 10) / 10;
+      d.moved = d.moved || Math.abs(d.value - d.baseRot * 180 / Math.PI) > 0.5;
+      text = d.value.toFixed(free ? 1 : 0) + "°" + (free ? "  free" : "");
+    }
+    label.textContent = text;
+    label.hidden = false;
+    label.style.left = (ev.clientX - r.left + 14) + "px";
+    label.style.top = (ev.clientY - r.top - 34) + "px";
+  }
+  function revertPlaced() {
+    if (!pdrag) return;
+    if (pdrag.kind === "move") { pdrag.pivot.position.copy(pdrag.base); if (placedHandles) placedHandles.position.copy(pdrag.base); }
+    else { pdrag.pivot.rotation.z = pdrag.baseRot; if (placedHandles) placedHandles.rotation.z = pdrag.baseRot; }
+    label.hidden = true;
+  }
+  function endPlacedDrag(ev) {
+    const d = pdrag;
+    pdrag = null;
+    ctl.enabled = true;
+    label.hidden = true;
+    try { canvas.releasePointerCapture(ev.pointerId); } catch (e) { /* already released */ }
+    if (!d.moved || d.value == null) { revertFromSnapshot(d); return; }
+    const op = d.kind === "move" ? { op: "place_move", index: d.index, pos: d.value } : { op: "place_rotate", index: d.index, yaw: d.value };
+    const undoPreview = () => revertFromSnapshot(d);
+    if (opt.onPlaceOp) opt.onPlaceOp(op, undoPreview); else undoPreview();
+  }
+  function revertFromSnapshot(d) {
+    if (d.kind === "move") { d.pivot.position.copy(d.base); if (placedHandles) placedHandles.position.copy(d.base); }
+    else { d.pivot.rotation.z = d.baseRot; if (placedHandles) placedHandles.rotation.z = d.baseRot; }
+  }
+  const showLen = v => { const x = Math.round(v * 1000) / 1000; return (opt.units && opt.units() === "ft") ? x.toFixed(2) + " m" : x.toFixed(2) + " m"; };
 
   function startDrag(ev, hit) {
     const w = sel.type === "wall" ? (spec.walls || []).find(x => x.id === sel.element) : null;
@@ -446,24 +704,290 @@ export function openEditor(el, opt = {}) {
   canvas.addEventListener("pointerdown", ev => {
     if (ev.button !== 0 && ev.pointerType === "mouse") return;
     down = { x: ev.clientX, y: ev.clientY, id: ev.pointerId };
+    // a selected placed object: its knob turns it, its body moves it (orbit view only)
+    if (mode === "orbit" && !tw && placedSel != null) {
+      const ph = placedHit(ev);
+      if (ph && ph.index === placedSel) { if (startPlacedDrag(ev, ph.knob ? "rotate" : "move", placedSel)) return; }
+    }
     if (!sel || !["wall", "opening"].includes(sel.type)) return;
     const hit = hitAt(ev);
     if (hit && hit.object.userData.element === sel.element) startDrag(ev, hit);
   }, { capture: true });
-  canvas.addEventListener("pointermove", ev => { if (drag) moveDrag(ev); });
+  canvas.addEventListener("pointermove", ev => { if (drag) moveDrag(ev); else if (pdrag) movePlacedDrag(ev); });
   canvas.addEventListener("pointerup", ev => {
+    if (pdrag) { endPlacedDrag(ev); down = null; return; }
     if (drag) { endDrag(ev); down = null; return; }
     if (!down || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 5) { down = null; return; }
     down = null;
     const hit = hitAt(ev);
-    if (!hit) { select(null); return; }
+    const ph = mode === "orbit" ? placedHit(ev) : null;
+    // pick the nearest of a placed object and a structural part; a placed object is the person's own, so a tie goes to it
+    if (ph && (!hit || ph.dist <= hit.distance + 1e-4)) { selectPlaced(ph.index); return; }
+    if (!hit) { select(null); if (placedSel != null) selectPlaced(null); return; }
+    if (placedSel != null) selectPlaced(null, true);
     const u = hit.object.userData;
     // a sill, sunshade, canopy or steps picks its door or window; a floor band picks the floor it belongs to
     const type = u.kind === "wall" && u.element !== "roof" ? "wall" : OPENING_PARTS.has(u.kind) ? "opening"
       : (u.kind === "slab" || u.kind === "band") ? "storey" : "other";
     select({ type, element: u.element, kind: u.kind, storey: u.storey });
   });
-  canvas.addEventListener("pointercancel", ev => { if (drag) { revert(); drag = null; ctl.enabled = true; } down = null; });
+  canvas.addEventListener("pointercancel", ev => {
+    if (pdrag) { revertPlaced(); pdrag = null; ctl.enabled = true; }
+    if (drag) { revert(); drag = null; ctl.enabled = true; }
+    down = null;
+  });
+
+  // ------------------------------------------------ the camera: spin, step inside a room, cutaway
+  // mode: "orbit" (OrbitControls), "spin" (one turn round the house), "inside" (standing in a room, drag to look round).
+  // A flight (tw) moves the camera smoothly between any two of these; nothing can be picked or orbited during it.
+  let mode = "orbit", tw = null, spinS = null, inside = null, outsideView = null, cutBefore = Infinity, cutView = null;
+  const look = { yaw: 0, pitch: 0 };
+  // Inside: 75 degrees across on a wide screen, so walls do not stretch; on a tall screen at most 90 degrees up and down.
+  const FOV_OUT = 40, FOV_ACROSS = 75, FOV_TALL = 90;
+  const fovIn = () => {
+    const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
+    const v = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV_ACROSS / 2)) / aspect));
+    return Math.min(FOV_TALL, v);
+  };
+  const W = p => new THREE.Vector3(p[0], p[2], -p[1]);          // spec (x, y, z up) to three.js (y up)
+  const ease = k => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+  const roomLight = new THREE.PointLight(0xfbf6ee, 0, 9, 1.6);
+  roomLight.visible = false;
+  scene.add(roomLight);
+  const marks = document.createElement("div");
+  marks.className = "waymarks";
+  el.append(marks);
+
+  function lookDir() {
+    const c = Math.cos(look.pitch);
+    return new THREE.Vector3(c * Math.cos(look.yaw), Math.sin(look.pitch), c * Math.sin(look.yaw));
+  }
+  function setLookFrom(dir) {
+    const d = dir.clone().normalize();
+    look.yaw = Math.atan2(d.z, d.x);
+    look.pitch = Math.asin(Math.max(-1, Math.min(1, d.y)));
+  }
+  function lookTarget() {
+    if (mode === "inside") return cam.position.clone().add(lookDir());
+    return ctl.target.clone();
+  }
+  // a flight: from where the camera is to (pos, target), bending through via when given
+  function fly(pos, target, o = {}) {
+    const p0 = cam.position.clone(), t0 = lookTarget();
+    // the look target is kept at the same distance in front of the camera all the way, so the view turns smoothly
+    tw = { p0, p1: pos.clone(), pc: o.via ? o.via.clone() : null, d0: t0.clone().sub(p0), d1: target.clone().sub(pos),
+      start: performance.now(), dur: o.dur || 1700, fov0: cam.fov, fov1: o.fov || cam.fov, done: o.done };
+    ctl.enabled = false;
+    if (opt.reduceMotion && opt.reduceMotion()) tw.dur = 1;
+  }
+  function stepFlight(now) {
+    const k = ease((now - tw.start) / tw.dur), j = 1 - k;
+    const p = tw.pc ? tw.p0.clone().multiplyScalar(j * j).add(tw.pc.clone().multiplyScalar(2 * j * k)).add(tw.p1.clone().multiplyScalar(k * k))
+      : tw.p0.clone().lerp(tw.p1, k);
+    const L0 = tw.d0.length(), L1 = tw.d1.length();
+    const d = tw.d0.clone().normalize().lerp(tw.d1.clone().normalize(), k).normalize().multiplyScalar(L0 + (L1 - L0) * k);
+    cam.position.copy(p);
+    cam.fov = tw.fov0 + (tw.fov1 - tw.fov0) * k;
+    cam.updateProjectionMatrix();
+    cam.lookAt(p.clone().add(d));
+    if (k >= 1) { const done = tw.done; tw = null; if (done) done(p.clone().add(d)); }
+  }
+
+  // ---- one turn round the house: the camera keeps its height and distance, eases in and out, ends where it started
+  function spin(seconds = 14) {
+    if (!frame) return;
+    if (inside) { leaveRoom(() => spin(seconds)); return; }
+    if (tw) return;
+    // first, from where the camera looks now, to a little above eye level with the whole house in frame (as viewFrom);
+    // then one turn, which ends where it began
+    const { c, r: rad, minY } = frame;
+    const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
+    const half = THREE.MathUtils.degToRad(FOV_OUT / 2), halfH = Math.atan(Math.tan(half) * aspect);
+    const dist = rad / Math.sin(Math.min(half, halfH)) * 0.95;
+    const target = new THREE.Vector3(c.x, c.y * 0.9 + minY * 0.1, c.z);
+    const hz = cam.position.clone().sub(target); hz.y = 0;
+    if (hz.lengthSq() < 1e-6) hz.set(0, 0, 1);
+    hz.normalize();
+    const pos = target.clone().add(hz.multiplyScalar(dist)).setY(minY + 1.7 + rad * 0.45);
+    const begin = () => {
+      ctl.target.copy(target);
+      spinS = { off: cam.position.clone().sub(target), start: performance.now(), dur: seconds * 1000 };
+      mode = "spin";
+      ctl.enabled = false;
+      if (opt.onMode) opt.onMode(mode);
+    };
+    if (cam.position.distanceTo(pos) < 0.05 * dist) { begin(); return; }
+    fly(pos, target, { fov: FOV_OUT, dur: 900, done: begin });
+  }
+  function stepSpin(now) {
+    const k = Math.min(1, (now - spinS.start) / spinS.dur);
+    const a = 2 * Math.PI * (k - Math.sin(2 * Math.PI * k) / (2 * Math.PI));
+    const o = spinS.off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+    cam.position.copy(ctl.target).add(k >= 1 ? spinS.off : o);
+    cam.lookAt(ctl.target);
+    if (k >= 1) stopSpin();
+  }
+  function stopSpin() {
+    if (mode !== "spin") return;
+    spinS = null;
+    mode = "orbit";
+    ctl.enabled = true;
+    if (opt.onMode) opt.onMode(mode);
+  }
+
+  // ---- step inside a room: model.rooms (shared/inside.py) gives each room's standing point and its ways on
+  const roomBy = i => ((model && model.rooms) || []).find(r => r.index === i) || null;
+  // shared/inside.py works out each view: level, from eye height, along the longest clear line of the room
+  const viewOf = v => ({ eye: W(v.eye), target: W([v.eye[0] + v.dir[0], v.eye[1] + v.dir[1], v.eye[2] + Math.tan(THREE.MathUtils.degToRad(v.pitch || 0))]) });
+  function enterRoom(index, way) {
+    const r = roomBy(index);
+    if (!r || tw) return false;
+    if (mode === "spin") stopSpin();
+    const from = inside;
+    if (!from) { outsideView = { pos: cam.position.clone(), target: ctl.target.clone() }; cutBefore = cutZ; }
+    select(null);
+    // the door on this room's side that leads back where we came from
+    const v = viewOf(from && way && way.arrive ? way.arrive : r.view || { eye: r.eye, dir: [1, 0] });
+    let via = null;
+    if (!from) {
+      // in from above, with the storeys over this one out of the way; the ceiling comes back on arrival
+      setCutZ(cutOf(r.storey));
+      via = W([(r.box[0] + r.box[2]) / 2, (r.box[1] + r.box[3]) / 2, r.ceiling + 5]);
+    } else if (way && (way.kind === "up" || way.kind === "down")) {
+      const lower = way.kind === "up" ? from : r;
+      setCutZ(cutOf(lower.storey));
+      via = W([way.at[0], way.at[1], (from.floor + r.floor) / 2 + 1.6]);
+    } else if (way && way.at) via = W([way.at[0], way.at[1], r.eye[2]]);
+    inside = r;
+    marks.replaceChildren();
+    roomLight.visible = false;
+    fly(v.eye, v.target, { via, fov: fovIn(), dur: from ? 1300 : 1900, done: tgt => {
+      mode = "inside";
+      cam.near = 0.05; cam.updateProjectionMatrix();
+      setLookFrom(tgt.clone().sub(cam.position));
+      setCutZ(Infinity);
+      roomLight.position.copy(W([r.eye[0], r.eye[1], r.ceiling - 0.25]));
+      roomLight.intensity = 9; roomLight.visible = true;
+      buildMarks();
+      if (opt.onMode) opt.onMode(mode);
+    } });
+    if (opt.onRoom) opt.onRoom(r);
+    return true;
+  }
+  function leaveRoom(then) {
+    if (!inside || tw) return;
+    const r = inside;
+    marks.replaceChildren();
+    roomLight.visible = false;
+    const back = outsideView || (() => { reset(); return { pos: cam.position.clone(), target: ctl.target.clone() }; })();
+    setCutZ(cutOf(r.storey));
+    mode = "orbit";
+    inside = null;
+    if (opt.onRoom) opt.onRoom(null);
+    fly(back.pos, back.target, { via: W([(r.box[0] + r.box[2]) / 2, (r.box[1] + r.box[3]) / 2, r.ceiling + 5]), fov: FOV_OUT, dur: 1700, done: () => {
+      ctl.target.copy(back.target);
+      cam.near = frame ? frame.r / 200 : 0.1; cam.updateProjectionMatrix();
+      setCutZ(cutBefore);
+      ctl.enabled = true;
+      if (opt.onMode) opt.onMode(mode);
+      if (then) then();
+    } });
+  }
+  function buildMarks() {
+    marks.replaceChildren();
+    if (!inside) return;
+    for (const w of inside.ways || []) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "waymark " + w.kind;
+      b.textContent = wayWords(w);
+      b.title = w.kind === "outside" ? "Back outside" : "Step to " + w.to_name;
+      b.dataset.to = w.to == null ? "" : String(w.to);
+      b.addEventListener("click", ev => { ev.stopPropagation(); if (w.kind === "outside") leaveRoom(); else enterRoom(w.to, w); });
+      b._at = W(w.at);
+      marks.append(b);
+    }
+  }
+  function placeMarks() {
+    el.classList.toggle("inside", !!inside);
+    if (!marks.firstChild) return;
+    placeAll(marks, el, cam, b => b._at);
+  }
+
+  // ---- cutaway: one storey from above, everything over it hidden, the whole floor in view from the road side
+  function cutaway(storeyName) {
+    if (!frame || tw) return;
+    if (mode === "spin") stopSpin();
+    const st = spec && (spec.storeys || []).find(s => s.name === storeyName);
+    if (!st) {
+      // "Off": every storey again, and back to the view the person had before the cutaway
+      if (inside) { cutBefore = Infinity; leaveRoom(); return; }
+      setCutZ(Infinity);
+      const back = cutView;
+      cutView = null;
+      if (back) fly(back.pos, back.target, { fov: FOV_OUT, dur: 1400, done: () => {
+        ctl.target.copy(back.target); cam.near = frame.r / 200; cam.updateProjectionMatrix(); ctl.enabled = true; mode = "orbit";
+        if (opt.onMode) opt.onMode(mode);
+      } });
+      return;
+    }
+    if (!cutView) cutView = inside ? (outsideView ? { pos: outsideView.pos.clone(), target: outsideView.target.clone() } : null)
+      : { pos: cam.position.clone(), target: ctl.target.clone() };
+    const goIn = () => {
+      setCutZ(cutOf(storeyName));
+      const fp = spec.footprint || [];
+      const xs = fp.map(p => p[0]), ys = fp.map(p => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const c = W([(x0 + x1) / 2, (y0 + y1) / 2, st.elevation + 0.6]);
+      const rr = Math.hypot(x1 - x0, y1 - y0) / 2 + 0.6;
+      const side = (spec.plot || {}).road || "front";
+      const dir = { front: [0, 1], rear: [0, -1], left: [-1, 0], right: [1, 0] }[side] || [0, 1];
+      const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
+      const half = THREE.MathUtils.degToRad(FOV_OUT / 2), halfH = Math.atan(Math.tan(half) * aspect);
+      const dist = rr / Math.sin(Math.min(half, halfH)) * 1.02;
+      const up = THREE.MathUtils.degToRad(58), side2 = 0.28;
+      const hz = new THREE.Vector3(dir[0] + dir[1] * side2, 0, dir[1] - dir[0] * side2).normalize();
+      const pos = c.clone().add(hz.multiplyScalar(dist * Math.cos(up))).add(new THREE.Vector3(0, dist * Math.sin(up), 0));
+      fly(pos, c, { fov: FOV_OUT, dur: 1500, done: () => {
+        ctl.target.copy(c); cam.near = frame.r / 200; cam.updateProjectionMatrix(); ctl.enabled = true; mode = "orbit";
+        if (opt.onMode) opt.onMode(mode);
+      } });
+    };
+    if (inside) { cutBefore = cutOf(storeyName); leaveRoom(goIn); } else goIn();
+  }
+
+  // ---- looking round inside: drag (mouse or one finger), wheel or two fingers to zoom
+  const pts = new Map();
+  let pinch = null;
+  canvas.addEventListener("pointerdown", ev => {
+    if (mode === "spin") { stopSpin(); return; }
+    if (mode !== "inside" || drag || tw) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), fov: cam.fov }; }
+  });
+  canvas.addEventListener("pointermove", ev => {
+    if (mode !== "inside" || drag || !pts.has(ev.pointerId)) return;
+    const p = pts.get(ev.pointerId), dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      cam.fov = Math.min(100, Math.max(30, pinch.fov * pinch.d / Math.max(d, 1))); cam.updateProjectionMatrix();
+      return;
+    }
+    // the picture follows the pointer, as in a panorama
+    const k = THREE.MathUtils.degToRad(cam.fov) / Math.max(el.clientHeight, 1);
+    look.yaw -= dx * k;
+    look.pitch = Math.max(-1.35, Math.min(1.35, look.pitch + dy * k));
+  });
+  const lift = ev => { pts.delete(ev.pointerId); if (pts.size < 2) pinch = null; };
+  canvas.addEventListener("pointerup", lift);
+  canvas.addEventListener("pointercancel", lift);
+  canvas.addEventListener("wheel", ev => {
+    if (mode !== "inside") return;
+    ev.preventDefault();
+    cam.fov = Math.min(100, Math.max(30, cam.fov + Math.sign(ev.deltaY) * 4)); cam.updateProjectionMatrix();
+  }, { passive: false });
+  function applyLook() { cam.lookAt(cam.position.clone().add(lookDir())); }
 
   function fit() {
     const w = el.clientWidth, hgt = el.clientHeight;
@@ -475,7 +999,17 @@ export function openEditor(el, opt = {}) {
   ro.observe(el);
   fit();
   let alive = true;
-  (function loop() { if (!alive) return; ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+  (function loop() {
+    if (!alive) return;
+    const now = performance.now();
+    if (tw) stepFlight(now);
+    else if (mode === "spin") stepSpin(now);
+    else if (mode === "inside") applyLook();
+    else ctl.update();
+    placeMarks();
+    renderer.render(scene, cam);
+    requestAnimationFrame(loop);
+  })();
 
   return {
     setModel(m, s, keepView) {
@@ -486,11 +1020,34 @@ export function openEditor(el, opt = {}) {
       updateSetting({ el, scene, sun, ground, frame, spec, model });   // the setting, for the picture only (web/setting.js)
       if (sel && !byElement.has(sel.element)) select(null);
       if (first) reset();
+      if (inside) {
+        // after an edit, stay in the same room if it is still there, with its marks worked out again
+        const r = roomBy(inside.index);
+        if (r && r.name === inside.name) { inside = r; setCutZ(Infinity); if (mode === "inside") buildMarks(); if (opt.onRoom) opt.onRoom(r); }
+        else { const back = outsideView; inside = null; mode = "orbit"; marks.replaceChildren(); roomLight.visible = false; setCutZ(cutBefore);
+          if (back) { cam.position.copy(back.pos); ctl.target.copy(back.target); } cam.fov = FOV_OUT; cam.near = frame.r / 200; cam.updateProjectionMatrix();
+          ctl.enabled = true; if (opt.onRoom) opt.onRoom(null); if (opt.onMode) opt.onMode(mode); }
+      }
     },
-    select(s) { select(s, true); },
+    spin, stopSpin, enterRoom, leaveRoom, cutaway,
+    setFurniture(on) { furnOn = !!on; applyCut(); drawPlacedHandles(); },
+    get mode() { return tw ? "flying" : mode; },
+    get room() { return inside; },
+    select(s) { select(s, true); if (placedSel != null) selectPlaced(null, true); },
     selected: () => sel,
     setCut, reset, revert, viewFrom,
-    get dragging() { return !!drag; },
+    get dragging() { return !!drag || !!pdrag; },
+    // placed catalogue objects (for the picture only)
+    selectPlaced(index) { selectPlaced(index == null ? null : index); },
+    placedSelected: () => placedSel,
+    placedCount: () => placedPivots.length,
+    // the spec [x, y] on a storey's floor under a screen point, clamped to the plot; null if the point misses the floor
+    floorPoint(clientX, clientY, storeyName, half) {
+      const st = (spec && (spec.storeys || []).find(s => s.name === storeyName)) || null;
+      const z = st ? (st.elevation || 0) : 0;
+      const p = floorPointWorld({ clientX, clientY }, z);
+      return p ? clampToPlot(p, half || [0, 0]) : null;
+    },
     // where a part, or a point in spec coordinates, is on screen (used by browser checks)
     screenOf(element) {
       // a point where a ray from the camera meets this part first, so a click there picks it
@@ -518,7 +1075,7 @@ export function openEditor(el, opt = {}) {
     // one frame as a PNG data URL (used for the small pictures of AI options)
     snapshot() { fit(); ctl.update(); renderer.render(scene, cam); return canvas.toDataURL("image/png"); },
     dispose(loseContext) {
-      alive = false; ro.disconnect(); ctl.dispose(); clear(); renderer.dispose(); canvas.remove(); label.remove();
+      alive = false; ro.disconnect(); ctl.dispose(); clear(); renderer.dispose(); canvas.remove(); label.remove(); marks.remove();
       for (const m of Object.values(mats)) m.dispose();
       if (loseContext) renderer.forceContextLoss();
     },
